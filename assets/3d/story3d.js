@@ -27,7 +27,11 @@
       function size() { const w = stage.clientWidth, h = stage.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, -w * (w > 700 ? .09 : 0), h * (w > 700 ? .03 : .06), w, h); cam.updateProjectionMatrix(); }
       addEventListener('resize', size); size();
       const A = {}; let L = new THREE.Vector3(0, 0, 1), S = new THREE.Vector3(1, 0, 0), U = new THREE.Vector3(0, 1, 0), len = 20, ready = false;
-      new GLTFLoader().load(cfg.glb, g => {
+      const onErr = () => { load.textContent = 'Модель не загрузилась'; };
+      const loadGLB = (url, ok) => { if (!/\.js$/.test(url)) return new GLTFLoader().load(url, ok, undefined, onErr);
+        const k = url.split('/').pop().replace(/\.glb\.js$/, ''), sc = document.createElement('script'); sc.src = url; sc.onerror = onErr;
+        sc.onload = () => { const s = atob(window.GLB64[k]), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); new GLTFLoader().parse(u.buffer, '', ok, onErr); }; document.head.appendChild(sc); };
+      loadGLB(cfg.glb, g => {
         const m = g.scene; scene.add(m);
         m.traverse(o => { if (cfg.hide && cfg.hide.some(h => o.name.startsWith(h))) o.visible = false; if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
         m.updateMatrixWorld(true);
@@ -67,7 +71,7 @@
         const sc = key.shadow.camera; sc.left = sc.bottom = -len * .8; sc.right = sc.top = len * .8; sc.near = .5; sc.far = len * 4; sc.updateProjectionMatrix();
         rim.position.copy(c).add(S.clone().multiplyScalar(-len)).add(L.clone().multiplyScalar(-len * .4)).add(new THREE.Vector3(0, len * .5, 0));
         ready = true; load.hidden = true; go(0, true); box.classList.add('ready');
-      }, undefined, () => { load.textContent = 'Модель не загрузилась'; });
+      });
       function nameOf(o) { let n = o.name, p = o; while (p && !/^(Wheel|Connecting|Coupling|Locomotive_body|Tender|Body_|Turntable)/.test(n)) { p = p.parent; n = p ? p.name : o.name; } return n || ''; }
       function isShown(o) { let p = o; while (p) { if (!p.visible) return false; p = p.parent; } return true; }
       // главы
