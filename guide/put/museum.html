@@ -7,27 +7,28 @@
   <meta name="site-kind" content="tech">
   <link rel="icon" href="data:,">
   <title>Музей в 3D · Музей железных дорог России</title>
-  <script type="module" crossorigin src="/rzd-museum/guide/put/assets/museum-BKoddeUM.js"></script>
-  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/type-comparison-X3Oyun61.js">
-  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/guide-tabs-C0I9DkIH.js">
-  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/guide-nav-BOjPlcvj.js">
-  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/er200-ftR-1AQG.js">
-  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/catalog-photos-CDstxl_Y.js">
-  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/GLTFLoader-BDbjnucl.js">
-  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/archive-stories-DjEN3R7U.js">
-  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/meshopt_decoder.module-D6ReAWPT.js">
-  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/gallery-stock-RZO6i2jo.js">
-  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/RoomEnvironment-BqAM208N.js">
-  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/depot-materials-Di847WTP.js">
-  <link rel="stylesheet" crossorigin href="/rzd-museum/guide/put/assets/type-comparison-Dl5Cqb1M.css">
-  <link rel="stylesheet" crossorigin href="/rzd-museum/guide/put/assets/guide-nav-DFcQQfct.css">
-  <link rel="stylesheet" crossorigin href="/rzd-museum/guide/put/assets/archive-stories-BC2KE4-D.css">
-  <link rel="stylesheet" crossorigin href="/rzd-museum/guide/put/assets/museum-oCT9A8OA.css">
+  <script type="module" crossorigin src="../assets/museum-DtTH79fd.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="../assets/type-comparison-BUJstjwT.js">
+  <link rel="modulepreload" crossorigin href="../assets/guide-tabs-C0I9DkIH.js">
+  <link rel="modulepreload" crossorigin href="../assets/guide-nav-B-fWtFHz.js">
+  <link rel="modulepreload" crossorigin href="../assets/er200-mSz0RtVX.js">
+  <link rel="modulepreload" crossorigin href="../assets/catalog-photos-DNWPLK1z.js">
+  <link rel="modulepreload" crossorigin href="../assets/GLTFLoader-BSRJKu2S.js">
+  <link rel="modulepreload" crossorigin href="../assets/archive-stories-DE1u-CaG.js">
+  <link rel="modulepreload" crossorigin href="../assets/model-transfer-DF6jhR0t.js">
+  <link rel="modulepreload" crossorigin href="../assets/meshopt_decoder.module-D6ReAWPT.js">
+  <link rel="modulepreload" crossorigin href="../assets/museum-verified-stock-Rm9TYpuq.js">
+  <link rel="modulepreload" crossorigin href="../assets/RoomEnvironment-BPfmIDYK.js">
+  <link rel="modulepreload" crossorigin href="../assets/depot-materials-DftJhqMo.js">
+  <link rel="stylesheet" crossorigin href="../assets/type-comparison-BkpX475o.css">
+  <link rel="stylesheet" crossorigin href="../assets/guide-nav-DdR7MYVr.css">
+  <link rel="stylesheet" crossorigin href="../assets/archive-stories-BC2KE4-D.css">
+  <link rel="stylesheet" crossorigin href="../assets/museum-6F92HsvS.css">
 </head>
 <body class="map-type-page">
   <header class="mast">
-    <a class="brand" href="./index.html"><img src="/rzd-museum/guide/put/assets/museum-logo-Djn89Ymv.svg" alt="Музей железных дорог России"></a>
+    <a class="brand" href="./index.html"><img src="../assets/museum-logo-Djn89Ymv.svg" alt="Музей железных дорог России"></a>
     <nav aria-label="Разделы сайта"><a href="./index.html">Главная</a><a href="./catalog.html">Экспозиция</a><a href="./museum.html" aria-current="page">3D-схема</a></nav>
     <a class="buy-ticket" href="https://tickets.rzd-museum.ru/ru/">Купить билеты ↗</a>
   </header>
@@ -38,11 +39,12 @@
     </div>
     <div class="map-heading-row"><nav class="map-crumbs" aria-label="Где вы на схеме"></nav>
       <label class="light-picker" hidden><span>Стиль</span><select id="map-light" aria-label="Стиль 3D-карты"></select></label></div>
+    <nav class="campus-tabs" aria-label="Части музея" hidden></nav>
     <div class="atlas">
       <section class="viewport" aria-label="Трёхмерная карта музея">
         <div class="canvas"></div>
         <div class="route-markers" hidden><span>1 · Вход</span><span>2 · Галерея</span><button type="button" class="route-target" aria-label="Рассмотреть Эр-791-81 в депо">Эр-791-81</button></div>
-        <div class="map-labels"></div>
+        <div class="map-labels"><button type="button" class="main-entry-label" hidden>Главный вход</button></div>
         <button type="button" class="map-smoke" aria-pressed="false" hidden><i data-ui-icon="smoke"></i><span>Пустить дым</span></button>
         <button type="button" class="cutaway-toggle" aria-pressed="false" hidden>Открыть оба корпуса</button>
         <div class="map-turn" role="group" aria-label="Ракурс в зале" hidden>
@@ -97,10 +99,17 @@
         </article>
       </aside>
     </div>
+    <section class="campus-card" aria-label="Выбранная часть музея" hidden>
+      <div><p class="campus-stations" hidden></p><h2></h2><p class="campus-note"></p></div>
+      <div class="campus-actions"><button type="button" class="campus-enter" hidden></button><button type="button" class="campus-listen" hidden></button>
+      <audio controls preload="none" hidden></audio></div>
+      <details class="campus-inventory" hidden><summary>Экспонаты на карте</summary><ul></ul></details>
+    </section>
     <footer class="map-credit"><details class="visit-resources"><summary>План и панорамы</summary><nav aria-label="На сайте музея">
         <a href="https://rzd-museum.ru/uploads/static/RMW14vqRhzGZfz8dl3F09A35CX9zoJbf.pdf">План музея (PDF) ↗</a>
         <a href="https://rzd-museum.ru/expositions/tours">Виртуальный тур по залам ↗</a>
         <a href="https://rzd-museum.ru/visiting/contacts">Как добраться до музея ↗</a>
+        <a href="https://www.openstreetmap.org/copyright">Координаты открытых путей © OpenStreetMap contributors ↗</a>
       </nav></details><details class="map-settings"><summary>Вид карты</summary>
         <div class="map-settings-panel">
           <span>Шрифт карты</span><div data-type-comparison></div>
@@ -117,12 +126,17 @@
     <div class="map-card-bar"><span class="map-card-bar-label"></span><span class="map-card-room"></span><button type="button" class="map-card-expand" aria-expanded="false">Развернуть</button><button type="button" class="map-card-close" aria-label="Закрыть карточку и вернуться к карте" autofocus><i data-ui-icon="close"></i></button></div>
     <div class="map-card-body">
       <header class="map-card-title"><p class="map-card-kind"></p><h2 id="map-card-name"></h2><p class="map-card-date" hidden></p></header>
+      <div class="map-model-bar"><button type="button" class="map-card-model" aria-pressed="false"></button></div>
+      <section class="map-model-panel" aria-label="Трёхмерная миниатюра" hidden>
+        <div class="map-model-orbit"><div class="map-model-stage"></div><p class="map-model-status" role="status" hidden></p></div>
+        <p>Поверните пальцем · Два пальца для масштаба</p>
+      </section>
       <figure class="map-card-figure">
         <div class="map-card-picture"><img class="map-card-photo" alt=""></div>
         <figcaption class="map-card-caption"></figcaption>
       </figure>
       <div class="photo-views" role="group" aria-label="Изображение экспоната" hidden><button type="button" data-media="print">Рисунок</button><button type="button" data-media="photo">Фото</button><button type="button" data-media="wheels">Ведущие колёса</button></div>
-      <article class="map-card-copy"><p class="map-card-lead" hidden></p><p class="map-card-text"></p><a class="map-card-model" hidden><i data-ui-icon="orbit"></i>Рассмотреть в 3D</a></article>
+      <article class="map-card-copy"><p class="map-card-lead" hidden></p><p class="map-card-text"></p></article>
       <section class="exhibit-biography" aria-label="Биография экспоната" hidden></section>
       <section class="archive-panel" hidden></section>
       <nav class="map-card-related" aria-label="Материалы об экспонате"></nav>
