@@ -1,4 +1,4 @@
-@font-face{font-family:'DIN PT';src:url(b/9b02ec9a5456e7adb3b714685abc40e6.otf) format('opentype');font-weight:500}
+@font-face{font-family:'DIN PT';src:url(b/9b02ec9a5456e7adb3b714685abc40e6.woff2) format('woff2');font-weight:500}
 *{box-sizing:border-box}
 html,body{margin:0;background:#F4F2EE;color:#1C1C1E;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 html{scrollbar-width:none}::-webkit-scrollbar{display:none}
