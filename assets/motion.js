@@ -8,7 +8,7 @@
     'html.mo-out body{opacity:0;transform:translateY(-6px);transition:opacity .22s ease,transform .22s ease}' +
     '.mo-rv{opacity:0;transform:translateY(26px) scale(.985);will-change:opacity,transform}' +
     '.mo-rv.mo-in{opacity:1;transform:none;transition:opacity .7s ' + EASE + ' var(--mo-d,0s),transform .8s ' + EASE + ' var(--mo-d,0s)}' +
-    '.mo-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}' +
+    '.mo-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.12em 0 .2em;margin:-.12em 0 -.2em}' +
     '.mo-w>span{display:inline-block;transform:translateY(105%);transition:transform .8s ' + EASE + ' var(--mo-d,0s)}' +
     '.mo-in-h .mo-w>span{transform:none}' +
     '.mo-hv{transition:transform .35s ' + EASE + ',box-shadow .35s ' + EASE + ',filter .35s}' +
@@ -74,7 +74,7 @@
     }
     // заголовки: слова выезжают
     var heads = [].slice.call(document.querySelectorAll('h1,h2')).filter(function (h) {
-      var fs = parseFloat(getComputedStyle(h).fontSize); return fs >= 26 && !h.closest('.s3d') && h.offsetParent;
+      var cs = getComputedStyle(h), fs = parseFloat(cs.fontSize); return fs >= 26 && !/flex|grid/.test(cs.display) && !h.closest('.s3d') && h.offsetParent;
     });
     heads.forEach(splitWords);
     // карточки и блоки

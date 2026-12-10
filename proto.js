@@ -1,6 +1,6 @@
 (function(){
 var st=document.getElementById('stage'),W=+st.dataset.w,phone=document.body.classList.contains('phone');
-var MOB={'index.html':'phone.html','':'phone.html','expo.html':'m-expo.html','calendar.html':'m-calendar.html','map.html':'m-map.html','exhibit.html':'m-exhibit-so17.html','exhibit-s68.html':'m-exhibit-s68.html','exhibit-p36.html':'m-exhibit-p36.html','exhibit-tep80.html':'m-exhibit-tep80.html'};
+var MOB={'index.html':'phone.html','':'phone.html','expo.html':'m-expo.html','calendar.html':'m-calendar.html','tickets.html':'m-tickets.html','map.html':'m-map.html','exhibit.html':'m-exhibit-so17.html','exhibit-s68.html':'m-exhibit-s68.html','exhibit-p36.html':'m-exhibit-p36.html','exhibit-tep80.html':'m-exhibit-tep80.html'};
 var pg=location.pathname.split('/').pop();
 var SW=Math.min(innerWidth,screen.width||innerWidth);if(SW<700&&!phone&&MOB[pg]!==undefined&&!/desktop/.test(location.search)){location.replace(MOB[pg]+location.hash);return}
 function fit(){ if(phone){if(Math.min(innerWidth,screen.width||innerWidth)<500){st.style.zoom=Math.min(innerWidth,screen.width)/W;document.body.style.padding='0';st.style.borderRadius='0'}else st.style.zoom=Math.min(1,(innerWidth-24)/W);return} st.style.zoom=innerWidth/W; }
