@@ -12,7 +12,7 @@
     '.mo-w>span{display:inline-block;transform:translateY(105%);transition:transform .8s ' + EASE + ' var(--mo-d,0s)}' +
     '.mo-in-h .mo-w>span{transform:none}' +
     '.mo-hv{transition:transform .35s ' + EASE + ',box-shadow .35s ' + EASE + ',filter .35s}' +
-    '.mo-hv:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(20,22,26,.35)}' +
+    '@media (hover:hover){.mo-hv:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(20,22,26,.35)}}' +
     '.mo-hv:active{transform:translateY(-1px) scale(.99)}' +
     '.mo-hv img{transition:transform .7s ' + EASE + '}.mo-hv:hover img{transform:scale(1.035)}' +
     '.mo-bt{transition:transform .2s ' + EASE + ',filter .2s}.mo-bt:hover{filter:brightness(1.08)}.mo-bt:active{transform:scale(.96)}' +
@@ -102,6 +102,10 @@
       if (!big) return;
       for (var k = 0; k < picked.length; k++) if (picked[k].contains(el)) return;
       if (hasTransform(el)) return;
+      // Inside a horizontal strip, cards come in sideways: no rise-from-below.
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var ox = getComputedStyle(a).overflowX; if (ox === 'auto' || ox === 'scroll') return;
+      }
       picked.push(el);
     });
     picked.forEach(function (el) {

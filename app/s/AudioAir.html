@@ -7,9 +7,9 @@
 .ch.on .chn{color:#D72E2E}.ch.on .cht::after{content:"";display:inline-block;width:6px;height:6px;border-radius:3px;background:#D72E2E;margin-left:8px;vertical-align:middle}
 .ch.done .cht{color:rgba(255,255,255,.5)}</style></head><body>
 <div class="scr"><div class="top"><a class="rb" data-go="back" aria-label="Свернуть"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l5 5 5-5"/></svg></a><span style="font:500 13px Inter;color:rgba(255,255,255,.6)">Станция 3 из [ ]</span><button class="rb" id="tx" aria-label="Текст главы"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4h12M3 8h12M3 12h8"/></svg></button></div>
-<div class="eye" style="color:rgba(255,255,255,.6)"><i style="background:#D72E2E"></i>Аудиогид · обзорная экскурсия</div>
+<div class="eye" style="color:rgba(255,255,255,.6)"><i style="background:#D72E2E"></i>Аудиогид / обзорная экскурсия</div>
 <h1 class="din h1" style="font-size:50px">СО17-2286</h1>
-<p class="sub" id="cht" style="color:rgba(255,255,255,.75)">Глава 1 · Знакомство</p>
+<p class="sub" id="cht" style="color:rgba(255,255,255,.75)">Глава 1 / Знакомство</p>
 <div class="circ" style="width:260px;height:260px;margin-top:26px"><img src="../b/ph_so17.jpg" alt="" style="filter:grayscale(1) contrast(1.1)"></div>
 <div style="margin-top:22px"><div id="bar" style="position:relative;height:28px;cursor:pointer"><div style="position:absolute;left:0;right:0;top:13px;height:2px;background:rgba(255,255,255,.18)"></div><div id="fill" style="position:absolute;left:0;top:13px;height:2px;width:0;background:#fff"></div><div id="knob" style="position:absolute;top:7px;left:0;width:14px;height:14px;margin-left:-7px;border-radius:7px;background:#fff"></div>
 <div id="marks"></div></div>
@@ -25,7 +25,7 @@
 <div class="eye" style="color:rgba(255,255,255,.6);margin:16px 0 6px"><i></i>Главы</div>
 <div id="chs"><button class="ch on" data-i="0"><span class="chn">01</span><span class="cht">Знакомство</span><span class="chd">[ ] мин</span></button><button class="ch" data-i="1"><span class="chn">02</span><span class="cht">Серия СО</span><span class="chd">[ ] мин</span></button><button class="ch" data-i="2"><span class="chn">03</span><span class="cht">Как устроен</span><span class="chd">[ ] мин</span></button><button class="ch" data-i="3"><span class="chn">04</span><span class="cht">Люди и заводы</span><span class="chd">[ ] мин</span></button></div>
 <a data-go="App2Map" style="display:flex;align-items:center;gap:14px;margin-top:28px;padding:16px;border-radius:22px;border:1px solid rgba(255,255,255,.25)">
-<img src="../b/r_p36.webp" alt="" style="width:84px;height:60px;object-fit:contain;background:#F4F2EE;border-radius:14px"><div style="flex:1;min-width:0"><div style="font:500 12px Inter;color:rgba(255,255,255,.55)">Следующая станция · № 15</div><div class="din" style="font-size:20px;margin-top:4px">П36-0251</div><div style="font:400 12px Inter;color:rgba(255,255,255,.55);margin-top:2px">Современный корпус · [ ] мин пешком</div></div><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h19M15 1l5 5-5 5"/></svg></a>
+<img src="../b/r_p36.webp" alt="" style="width:84px;height:60px;object-fit:contain;background:#F4F2EE;border-radius:14px"><div style="flex:1;min-width:0"><div style="font:500 12px Inter;color:rgba(255,255,255,.55)">Следующая станция / № 15</div><div class="din" style="font-size:20px;margin-top:4px">П36-0251</div><div style="font:400 12px Inter;color:rgba(255,255,255,.55);margin-top:2px">Современный корпус / [ ] мин пешком</div></div><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h19M15 1l5 5-5 5"/></svg></a>
 <script>
 (function(){
 var P='<svg viewBox="0 0 15 16" width="26" height="28" style="margin-left:4px"><path d="M3 2.4c0-1.1 1.2-1.8 2.1-1.2l8.4 5.6c.8.5.8 1.8 0 2.4l-8.4 5.6c-.9.6-2.1-.1-2.1-1.2z" fill="currentColor"/></svg>';
@@ -36,7 +36,7 @@ var pp=document.getElementById('pp'),fill=document.getElementById('fill'),knob=d
 function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 function draw(){var p=t/LEN*100;fill.style.width=p+'%';knob.style.left=p+'%';cur.textContent=fmt(t);pp.innerHTML=playing?Z:P;pp.setAttribute('aria-label',playing?'Пауза':'Слушать');
  document.querySelectorAll('.ch').forEach(function(b,i){b.classList.toggle('on',i===ch);b.classList.toggle('done',i<ch)});
- document.getElementById('cht').textContent='Глава '+(ch+1)+' · '+NAMES[ch];}
+ document.getElementById('cht').textContent='Глава '+(ch+1)+' / '+NAMES[ch];}
 function go(i){ch=Math.max(0,Math.min(NAMES.length-1,i));t=0;draw()}
 setInterval(function(){if(!playing)return;t+=0.25*spd[si];if(t>=LEN){if(ch<NAMES.length-1)go(ch+1);else{t=LEN;playing=false}}draw()},250);
 pp.onclick=function(){playing=!playing;draw()};
