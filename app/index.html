@@ -55,7 +55,7 @@ var TOC=[
  ['Map','3D-карта корпусов'],['CatalogAir','Экспонаты'],['ExhibitAir','Страница экспоната'],['AudioAir','Аудиогид'],
  ['App2Stamp','Отметиться'],['App6Get','Новая марка'],['App6Album','Кляссер'],['App2Profile','Профиль'],['AppTicket','Билет'],['Museum360','Музей 360°'],['AppMenuTrain','Меню']
 ];
-var V='13',START='App2Onb',f=document.getElementById('f'),toc=document.getElementById('toc');
+var V='14',START='App2Onb',f=document.getElementById('f'),toc=document.getElementById('toc');
 TOC.forEach(function(x,i){var a=document.createElement('a');a.href='#'+x[0];a.dataset.id=x[0];a.innerHTML=x[1]+'<span>'+String(i+1).padStart(2,'0')+'</span>';toc.appendChild(a);});
 function cur(){return decodeURIComponent(location.hash.slice(1))||START;}
 function show(){
@@ -70,11 +70,12 @@ addEventListener('hashchange',show);
 function fit(){
   var s=document.getElementById('scr');
   if(matchMedia('(max-width:820px),(max-height:700px)').matches){
-    var W=innerWidth,H=innerHeight,k=Math.min(W/390,H/844);
-    s.style.transform='scale('+k+')';s.style.height='844px';f.style.height='844px';
-    s.style.position='absolute';s.style.left=((W-390*k)/2)+'px';s.style.top=((H-844*k)/2)+'px';
+    var W=innerWidth,H=(window.visualViewport?visualViewport.height:innerHeight),k=W/390;
+    s.style.transform='scale('+k+')';s.style.height=(H/k)+'px';f.style.height=(H/k)+'px';
+    s.style.position='absolute';s.style.left='0';s.style.top='0';
   }else{s.style.transform='';s.style.height='';f.style.height='';s.style.position='';s.style.left='';s.style.top='';}
 }
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,200)});fit();
 show();
 </script>
