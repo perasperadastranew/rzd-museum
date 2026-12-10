@@ -46,3 +46,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nav2{display:flex;justify-content:space-between;margin-top:36px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .toast{display:none}
+
+.circ{width:320px;height:320px;border-radius:50%;overflow:hidden;margin:36px auto 0;position:relative}
+.circ img{width:100%;height:100%;object-fit:cover;object-position:42% 50%;display:block}
+.emerge{margin:30px -24px 0;display:flex;justify-content:center}
+@keyframes emerge{to{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){}
+.emerge .pan{transform:translateX(26px);animation:pan 1.8s cubic-bezier(.2,.7,.2,1) .3s forwards}@keyframes pan{to{transform:none}}
+@media (prefers-reduced-motion:reduce){.emerge .pan{animation:none;transform:none}}
