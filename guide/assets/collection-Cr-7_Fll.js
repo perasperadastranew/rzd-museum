@@ -1,0 +1,1 @@
+const s="museum.collection.v1";function n(){try{const e=JSON.parse(localStorage.getItem(s)||"[]");return Array.isArray(e)?e.filter(t=>t&&typeof t.id=="string"&&Number.isFinite(t.time)):[]}catch{return[]}}function i(e){const t=n(),a=t.some(r=>r.id===e)?t.filter(r=>r.id!==e):[{id:e,time:Date.now()},...t];localStorage.setItem(s,JSON.stringify(a))}export{n as s,i as t};

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="tech">
+  <link rel="icon" href="data:,">
+  <title>Паровозное депо · Музей железных дорог России</title>
+  <script type="module" crossorigin src="/rzd-museum/guide/put/assets/depot-ChEDMtAO.js"></script>
+  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/GLTFLoader-IFaTSfIX.js">
+  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/er-791-81-tripo-CNwlgxw3.js">
+  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/RoomEnvironment-_ic-MHf4.js">
+  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/depot-materials-CPr3giFn.js">
+  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/meshopt_decoder.module-D6ReAWPT.js">
+  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/locomotive-BHqld9A1.js">
+  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/guide-tabs-QtVKBw0C.js">
+  <link rel="modulepreload" crossorigin href="/rzd-museum/guide/put/assets/guide-nav-Dw3vBNT3.js">
+  <link rel="stylesheet" crossorigin href="/rzd-museum/guide/put/assets/guide-nav-DFcQQfct.css">
+  <link rel="stylesheet" crossorigin href="/rzd-museum/guide/put/assets/depot-B8MFSGKQ.css">
+</head>
+<body>
+  <header class="mast">
+    <a href="./museum.html" class="brand">← <span>Карта музея</span></a>
+    <a href="https://rzd-museum.ru/expositions/tours">Панорамы музея ↗</a>
+  </header>
+  <main>
+    <div class="intro">
+      <p>Современный корпус / Блок Н</p>
+      <h1>Паровозное депо</h1>
+    </div>
+    <div class="explorer">
+      <section class="scene" aria-label="Интерактивная модель паровозного депо">
+        <div class="viewport"></div>
+        <div class="pins"></div>
+        <div class="modes" role="group" aria-label="Режим просмотра">
+          <button type="button" data-mode="model" aria-pressed="true">Изометрия</button>
+          <button type="button" data-mode="plan" aria-pressed="false">План</button>
+          <button type="button" data-mode="walk" aria-pressed="false">Прогулка</button>
+        </div>
+        <p class="status" role="status">Загружаем депо…</p>
+        <label class="approach" hidden>Подойти ближе <input type="range" min="0" max="100" value="0" aria-label="Подойти ближе к паровозу"></label>
+        <p class="hint">Выберите точку маршрута</p>
+        <div class="steps" hidden>
+          <button type="button" class="prev" aria-label="Предыдущая точка">←</button>
+          <button type="button" class="next" aria-label="Следующая точка">→</button>
+        </div>
+      </section>
+      <aside class="guide" aria-label="Маршрут и экспонаты">
+        <div class="mini">
+          <h2>Маршрут по залу</h2>
+          <svg viewBox="0 0 250 172" role="img" aria-label="План поворотного круга и веера путей">
+            <g class="drawing"></g>
+          </svg>
+          <div class="mini-stops"></div>
+        </div>
+        <nav class="station-list" aria-label="Точки маршрута"></nav>
+        <article class="card" aria-live="polite">
+          <p class="type"></p>
+          <h2 class="name"></h2>
+          <p class="description"></p>
+          <a class="listen-er" href="./player.html?from=depot" hidden><i data-ui-icon="headphones"></i>Слушать аудиогид</a>
+          <a class="source" href="">Подробнее ↗</a>
+        </article>
+      </aside>
+    </div>
+    <footer><span>3D-реконструкция по схеме и фотографиям</span><a href="https://studio44.ru/project/muzej-zeleznyh-dorog-rossii-2/">Архитектура корпуса ↗</a><a href="https://rzd-museum.ru/uploads/static/RMW14vqRhzGZfz8dl3F09A35CX9zoJbf.pdf">Схема музея ↗</a><span>Иллюстративные модели <a href="https://vinish.dev/free-3d-models/trains">Tank Engine</a>, Decapod Heavy Freight и Goods Engine — <a href="https://vinish.dev/free-3d-models/steam-locomotives">Vinish</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://tevy.dev/models/steam-locomotive">tevy, CC0</a></span></footer>
+  </main>
+</body>
+</html>

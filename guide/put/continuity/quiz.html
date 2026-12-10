@@ -1,0 +1,118 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проездные и квиз</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Inter;src:url(img/inter-cyrillic-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Inter;src:url(img/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
+@font-face{font-family:DIN;src:url(img/din-pt-medium.otf);font-weight:500}@font-face{font-family:DIN;src:url(img/din-pt-regular.otf);font-weight:400}
+:root{--r:#D72E2E;--ink:#1C1C1E;--mute:#6E6E73;--mono:ui-monospace,'SF Mono',Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:#E6E6E8;color:var(--ink);font:400 15px/1.4 Inter,sans-serif}img{display:block;max-width:100%}
+.page{max-width:1300px;margin:auto;padding:40px 24px 100px}h1{font:500 56px/.95 DIN;margin:0 0 10px}.sub{color:#4a4a4f;max-width:820px;margin:0 0 26px}
+.row{display:flex;flex-wrap:wrap;gap:26px}.cap{max-width:380px;font-size:13px;color:#4a4a4f;margin:10px 6px 0}.lbl{font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 8px 14px}
+.ph{width:390px;height:844px;border:9px solid #111;border-radius:48px;overflow:hidden;position:relative;background:#fff}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.din{font-family:DIN;font-weight:500}
+/* A проездные */
+.a{position:absolute;inset:0;background:linear-gradient(#F3F1EC,#ECEAE4);padding:62px 0 0}
+.a h2{margin:0 18px;font:500 46px/.92 DIN;letter-spacing:-.01em}.a h2 span{color:#fff;-webkit-text-stroke:0;text-shadow:none}.a h2 em{font-style:normal;color:#BDB8AE}
+.cards{display:flex;gap:12px;padding:22px 18px 0;overflow:hidden}
+.pass{flex:none;width:250px;height:390px;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%);border-radius:24px 24px 0 24px;position:relative}
+.pass .n{font:500 118px/.8 DIN;letter-spacing:-.04em}.pass .n sup{font-size:60px;vertical-align:top}
+.pass .t{font:500 22px/1.02 DIN;color:#ffffffb3}.pass .t b{color:#fff;font-weight:500}
+.pass .f{display:flex;justify-content:space-between;align-items:flex-end}.pass .f b{font:500 26px DIN}
+.pass .ill{position:absolute;left:0;right:0;bottom:0;width:100%;height:55%;object-fit:cover;opacity:.9;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.2)}
+.pass>div,.pass>.f{position:relative;z-index:1}
+.dock{position:absolute;left:12px;right:12px;bottom:30px;display:grid;grid-template-columns:70px 1fr;gap:8px}
+.dock span{height:56px;border-radius:28px;display:grid;place-items:center;font-size:15px}
+/* B меню */
+.b{position:absolute;inset:0;background:linear-gradient(#F3F1EC,#fff);padding:0 22px}
+.b ul{list-style:none;margin:0;padding:250px 0 0}.b li{font:500 46px/1.05 DIN;color:#D9D5CC;letter-spacing:-.01em}.b li.on{color:var(--ink)}.b li small{font:400 12px var(--mono);color:var(--r);margin-left:8px;vertical-align:super}
+.back{position:absolute;left:22px;bottom:34px;width:84px;height:50px;border-radius:25px;background:var(--r);color:#fff;display:grid;place-items:center;font-size:20px}
+/* C квиз */
+.c{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,#E8463E 0%,#C42127 45%,#7D1016 100%);color:#fff;padding:58px 18px 0}
+.top{display:flex;justify-content:space-between;align-items:center}.top img{height:34px;filter:brightness(0) invert(1)}.top span{padding:9px 14px;border-radius:14px;background:#ffffff26;font-size:13px}
+.q{font:500 40px/.98 DIN;margin:22px 0 0;letter-spacing:-.01em}
+.trackline{position:relative;height:300px;margin-top:20px}
+.trackline::before{content:'';position:absolute;left:50%;top:0;bottom:44px;width:2px;background:#ffffffb3}
+.tri{position:absolute;left:50%;top:-6px;margin-left:-14px;border:14px solid transparent;border-top:18px solid #fff}
+.ans{position:absolute;top:26px;width:150px;height:170px;border-radius:18px;background:#ffffff26;backdrop-filter:blur(6px);padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 1px #ffffff33}
+.ans i{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--r);display:grid;place-items:center;font:600 11px Inter;font-style:normal}
+.ans b{font:500 17px/1.1 DIN}.ans b span{color:#ffffffa6;font-weight:500}
+.arrows{position:absolute;top:210px;font-size:14px;letter-spacing:2px;color:#ffffffb3}
+.stops{position:absolute;left:0;right:0;bottom:20px;display:flex;align-items:center}
+.stops span{flex:1;height:2px;background:#ffffff99}.stops i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff;flex:none}.stops i.done{background:#fff}
+.stops .cur{width:66px;height:66px;border-radius:50%;background:#1C1C1E;display:grid;place-items:center;box-shadow:0 0 0 4px #ffffff40}
+.stops .cur b{width:20px;height:20px;border-radius:50%;background:var(--r);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--r)}
+.bigdock{position:absolute;left:10px;right:10px;bottom:10px;height:190px;border-radius:28px 28px 34px 34px;background:#111;color:#fff;padding:16px 18px}
+.bigdock .h{display:flex;justify-content:space-between;font-size:13px;color:#c9c9ce}.bigdock .h b{color:#fff;font-weight:500}
+.bigdock .go{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:30px;font:400 64px/1 Inter;letter-spacing:-.04em}
+.bigdock .go span{width:44px;height:44px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:20px;letter-spacing:0}
+/* D результат */
+.d{position:absolute;inset:0;background:radial-gradient(130% 90% at 50% 10%,#3A3A40 0%,#1C1C1E 55%,#0E0E10 100%);color:#fff;padding:58px 18px 0}
+.d .res{font:500 54px/.92 DIN;margin:18px 0 0}
+.orb{position:absolute;left:50%;top:300px;width:330px;height:330px;margin-left:-165px;border-radius:50%;background:radial-gradient(circle,#D72E2E33 0,#D72E2E10 55%,transparent 70%)}
+.pulse{position:absolute;left:50%;top:370px;width:240px;height:190px;margin-left:-120px;display:flex;align-items:center;justify-content:center;gap:4px}
+.pulse i{width:2px;border-radius:2px;background:#fff;display:block}
+.d .lab{position:absolute;font-size:15px;color:#ffffffa6}.d .lab b{color:#fff;font-weight:500}.d .lab::before{content:'▲';font-size:11px;display:block;margin-bottom:6px;color:#fff}
+/* E экскурсия-проездной детально */
+.e{position:absolute;inset:0;background:#F3F1EC}
+.e .hero{position:relative;height:420px;background:var(--r);color:#fff;clip-path:polygon(0 0,100% 0,100% 86%,84% 100%,0 100%);padding:62px 18px 0;overflow:hidden}
+.e .hero img{position:absolute;right:-40px;bottom:0;width:330px;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.2);opacity:.9}
+.e .hero .n{font:500 150px/.8 DIN;letter-spacing:-.05em}.e .hero .n sup{font-size:70px;vertical-align:top}
+.e .stopsv{padding:18px}
+.e .sv{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #E2DED5}
+.e .sv b{font:500 18px DIN}.e .sv .m{font:500 22px DIN;color:var(--r)}
+.e .sv i{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font:500 14px DIN;font-style:normal;box-shadow:inset 0 0 0 2px var(--ink)}
+</style></head><body><div class="page">
+<h1>Проездные и квиз</h1>
+<p class="sub">По двум новым рефам: экскурсии как проездные билеты с огромным числом минут и квест как квиз с линией пути. Названия, номера и факты — из материалов музея и прототипа. Длительности 12 и 7 минут — из приложения музея.</p>
+<div class="row">
+
+<div><p class="lbl">A · Экскурсии-проездные</p><div class="ph"><div class="a">
+<h2>Добрый вечер<br><em>Экскурсии</em></h2>
+<div class="cards">
+<div class="pass" style="background:var(--r)"><img class="ill" src="img/exc-obzor.webp" alt=""><div><div class="n">12<sup>′</sup></div><div class="t" style="margin-top:12px"><b>Обзорная.</b><br>Исторические залы</div></div><div class="f"><span class="mono">аудио · экскурсия</span></div></div>
+<div class="pass" style="background:#1C1C1E"><div><div class="n">7<sup>′</sup></div><div class="t" style="margin-top:12px"><b>Развитие быта</b><br>на железной дороге</div></div><div class="f"><span class="mono">аудио</span></div></div>
+</div>
+<div class="dock"><span style="background:#E2DED5">☰</span><span style="background:var(--ink);color:#fff">Все экскурсии</span></div>
+</div></div><p class="cap">Минуты — главное число карточки: «12′» крупно, как время поездки. Срезанный угол — край билета. Иллюстрация приложения — фоном в красном.</p></div>
+
+<div><p class="lbl">B · Меню словами</p><div class="ph"><div class="b">
+<ul><li class="on">Экскурсии</li><li>Экспонаты<small>23</small></li><li>Карта</li><li>Квесты</li><li>Коллекция<small>2</small></li><li>Настройки</li></ul>
+<span class="back">←</span>
+</div></div><p class="cap">Меню из «⋯» — крупный список: текущий раздел тёмный, остальные приглушены. Счётчики — моноширинным красным. Кнопка «назад» — красная капсула.</p></div>
+
+<div><p class="lbl">C · Задание квеста</p><div class="ph"><div class="c">
+<div class="top"><img src="img/museum-logo.svg" alt=""><span>Позже</span></div>
+<p class="mono" style="margin:20px 0 0;opacity:.8">Квест «Как устроено депо» · у Эр-791-81</p>
+<p class="q">Куда уходят газы из топки?</p>
+<div class="trackline"><span class="tri"></span>
+<div class="ans" style="left:0"><i>1</i><b><span>Через трубы</span><br>в дымовую коробку</b></div>
+<div class="ans" style="right:0"><i>2</i><b><span>Прямо</span><br>в будку машиниста</b></div>
+<span class="arrows" style="left:52px">◀◀◀</span><span class="arrows" style="right:52px">▶▶▶</span>
+<div class="stops"><i class="done"></i><span></span><i class="done"></i><span></span><span class="cur"><b></b></span><span></span><i></i></div></div>
+<div class="bigdock"><div class="h"><span>● ● ○ &nbsp;<b>2 / 3</b></span><span style="text-align:right">Как устроено<br>депо</span></div><div class="go">Дальше <span>→</span></div></div>
+</div></div><p class="cap">Линия пути сверху вниз, как стрелка выбора. Остановки квеста — точки на рельсе, текущая — «точка интереса» в чёрном круге. Ответ — по рассказу об Эр-791-81. Огромное «Дальше» в чёрной панели.</p></div>
+
+<div><p class="lbl">D · Итог квеста</p><div class="ph"><div class="d">
+<div class="top"><img src="img/museum-logo.svg" alt=""><span>Закрыть</span></div>
+<p style="margin:22px 0 0;font-size:15px;color:#c9c9ce">Ваша роль в депо</p>
+<p class="res">Инженер<br>котла</p>
+<span class="orb"></span>
+<div class="pulse">
+<i style="height:4px;opacity:0.36"></i><i style="height:4px;opacity:0.37"></i><i style="height:4px;opacity:0.37"></i><i style="height:4px;opacity:0.38"></i><i style="height:4px;opacity:0.39"></i><i style="height:4px;opacity:0.40"></i><i style="height:4px;opacity:0.42"></i><i style="height:4px;opacity:0.44"></i><i style="height:4px;opacity:0.46"></i><i style="height:6px;opacity:0.49"></i><i style="height:8px;opacity:0.52"></i><i style="height:16px;opacity:0.55"></i><i style="height:14px;opacity:0.59"></i><i style="height:30px;opacity:0.63"></i><i style="height:35px;opacity:0.67"></i><i style="height:46px;opacity:0.72"></i><i style="height:68px;opacity:0.77"></i><i style="height:55px;opacity:0.81"></i><i style="height:102px;opacity:0.86"></i><i style="height:92px;opacity:0.90"></i><i style="height:123px;opacity:0.93"></i><i style="height:139px;opacity:0.96"></i><i style="height:117px;opacity:0.98"></i><i style="height:167px;opacity:1.00"></i><i style="height:116px;opacity:1.00"></i><i style="height:159px;opacity:1.00"></i><i style="height:140px;opacity:0.98"></i><i style="height:121px;opacity:0.96"></i><i style="height:134px;opacity:0.93"></i><i style="height:72px;opacity:0.90"></i><i style="height:101px;opacity:0.86"></i><i style="height:69px;opacity:0.81"></i><i style="height:61px;opacity:0.77"></i><i style="height:52px;opacity:0.72"></i><i style="height:29px;opacity:0.67"></i><i style="height:31px;opacity:0.63"></i><i style="height:16px;opacity:0.59"></i><i style="height:15px;opacity:0.55"></i><i style="height:10px;opacity:0.52"></i><i style="height:5px;opacity:0.49"></i><i style="height:4px;opacity:0.46"></i><i style="height:4px;opacity:0.44"></i><i style="height:4px;opacity:0.42"></i><i style="height:4px;opacity:0.40"></i><i style="height:4px;opacity:0.39"></i><i style="height:4px;opacity:0.38"></i><i style="height:4px;opacity:0.37"></i><i style="height:4px;opacity:0.37"></i><i style="height:4px;opacity:0.36"></i></div>
+<span class="lab" style="right:20px;top:330px">Лучше всего<br><b>в устройстве машин</b></span>
+<span class="lab" style="left:20px;top:560px">3 из 3 ответов —<br><b>марка ваша</b></span>
+<div class="bigdock"><div class="h"><span>● ● ● &nbsp;<b>Финиш</b></span><span style="text-align:right">Как устроено<br>депо</span></div><div class="go">Получить <span>→</span></div></div>
+</div></div><p class="cap">Результат — роль, а не баллы: «Инженер котла». Пульс в центре — как волна аудиогида. «Получить» ведёт к экрану с маркой. Роли придумываются под каждый квест.</p></div>
+
+<div><p class="lbl">E · Экскурсия-проездной</p><div class="ph"><div class="e">
+<div class="hero"><img src="img/exc-obzor.webp" alt=""><p class="mono" style="margin:0;opacity:.85">Экскурсия · аудио</p><div class="n" style="margin-top:14px">12<sup>′</sup></div><p class="din" style="font-size:28px;line-height:1;margin:14px 0 0;max-width:230px">Обзорная. Исторические залы</p></div>
+<div class="stopsv"><p class="mono" style="color:var(--mute);margin:0 0 6px">Остановки</p>
+<div class="sv"><i>02</i><div><b>Вагон № 3249</b><br><small style="color:var(--mute)">пригородный вагон</small></div><span class="m">·</span></div>
+<div class="sv"><i>03</i><div><b>С.68</b><br><small style="color:var(--mute)">пассажирский паровоз</small></div><span class="m">·</span></div>
+<div class="sv"><i>04</i><div><b>Вагон-салон КВЖД</b><br><small style="color:var(--mute)">служебный вагон</small></div><span class="m">·</span></div>
+<p class="mono" style="color:var(--mute);margin:10px 0 0">Состав остановок — пример по залу, уточнить у музея</p></div>
+<div class="dock"><span style="background:#E2DED5">♡</span><span style="background:var(--r);color:#fff">Слушать · 12′</span></div>
+</div></div><p class="cap">Внутри экскурсии — тот же проездной: огромные минуты, срезанный угол, остановки списком с номерами на плане. Главная кнопка — «Слушать · 12′».</p></div>
+
+</div></div></body></html>

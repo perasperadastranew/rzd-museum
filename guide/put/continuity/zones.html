@@ -1,0 +1,300 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Залы и награды — Музей железных дорог России</title>
+<style>
+@font-face{font-family:Inter;src:url(img/inter-cyrillic-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Inter;src:url(img/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
+@font-face{font-family:DIN;src:url(img/din-pt-medium.otf);font-weight:500}
+@font-face{font-family:DIN;src:url(img/din-pt-regular.otf);font-weight:400}
+:root{--red:#D72E2E;--ink:#1C1C1E;--grey:#6B6D70;--field:#F2F2F3;--rule:#DCDDE0;--gold:#C9A45C}
+*{box-sizing:border-box}body{margin:0;background:#E9E9EB;color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif}
+.page{max-width:1240px;margin:0 auto;padding:48px 28px 80px}
+.page>h1{font:500 56px/.95 DIN,sans-serif;margin:0 0 12px}
+.lead{max-width:720px;color:#444;margin:0 0 40px}
+h2{font:500 32px/1 DIN,sans-serif;margin:64px 0 8px}h2 small{font:500 12px ui-monospace,Menlo,monospace;color:var(--red);display:block;margin-bottom:10px;letter-spacing:.04em}
+.sub{color:#555;max-width:760px;margin:0 0 24px}
+.mono{font:500 11px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.03em}
+svg.ic{--i:var(--ink);--p:#fff;--a:var(--red);display:block;overflow:visible}
+/* sheet */
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px;background:var(--rule);border-radius:20px;overflow:hidden}
+.sheet>div{background:#fff;padding:22px 18px 16px}
+.sheet svg{width:100%;height:auto}
+.sheet .rail{height:2px;background:var(--ink);margin:2px 0 12px;border-radius:2px}
+.sheet b{display:block;font:500 15px/1.15 DIN,sans-serif}
+.sheet span{color:var(--grey)}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.note{flex:1 1 300px;max-width:440px}
+.note li{margin:0 0 8px}
+/* phone */
+.phone{width:390px;flex:none;background:#fff;border:8px solid #111;border-radius:48px;overflow:hidden;position:relative}
+.scr{padding:18px 16px 96px}
+.stat{display:flex;justify-content:space-between;font:600 14px Inter;padding:0 10px 14px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}
+.top h3{font:500 30px/1 DIN,sans-serif;margin:0}
+.seg{display:flex;gap:6px;margin:14px 0 6px;flex-wrap:wrap}.seg span{padding:7px 12px;border-radius:14px;background:var(--field);font-size:13px}.seg span.on{background:var(--ink);color:#fff}
+.zone{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 10px}
+.zone h4{font:500 21px/1 DIN,sans-serif;margin:0}.zone .mono{color:var(--grey)}
+.halls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hall{position:relative;background:var(--field);border-radius:20px;padding:14px 14px 13px;min-height:158px;display:flex;flex-direction:column}
+.hall .n{position:absolute;top:13px;right:14px;color:var(--grey)}
+.hall svg{width:84px;height:auto;margin:8px 0 0}
+.hall .tr{height:2px;background:var(--ink);opacity:.9;margin:1px 0 0;border-radius:2px;position:relative}
+.hall .tr:after{content:"";position:absolute;left:0;right:0;top:4px;height:0;border-top:2px dotted #b9babd}
+.hall b{font:500 16px/1.1 DIN,sans-serif;margin-top:auto;padding-top:16px}
+.hall .era{color:var(--grey);margin-top:5px}
+.hall .pr{display:flex;gap:3px;margin-top:9px}.hall .pr i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #b9babd}.hall .pr i.f{background:var(--red);box-shadow:none}
+.hall.here{background:var(--ink);color:#fff}.hall.here svg{--i:#fff;--p:var(--ink)}.hall.here .tr{background:#fff}.hall.here .n,.hall.here .era{color:#a9aaae}
+.hall.here .here-l{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;padding:4px 8px;border-radius:10px}
+.hall.wide{grid-column:span 2;flex-direction:row;align-items:center;gap:16px;min-height:96px}
+.hall.wide b{padding:0;margin:0}.hall.wide svg{margin:0;width:70px}
+.hall.done .n{color:var(--red)}
+.tabs{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);display:flex;justify-content:space-around;padding:10px 0 22px;font-size:11px;color:var(--grey)}.tabs .on{color:var(--red)}
+/* rewards */
+.ladder{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.rw{background:#fff;border-radius:22px;padding:20px}
+.rw .vis{height:170px;display:grid;place-items:center;background:var(--field);border-radius:16px;margin-bottom:16px}
+.rw h3{font:500 22px/1.05 DIN,sans-serif;margin:8px 0 6px}.rw p{margin:0;color:#444;font-size:14px}
+.rw .mono{color:var(--red)}
+.rw .k{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--grey)}
+/* stamp mini */
+.stamp{width:104px;height:128px;background:#fff;padding:7px;filter:drop-shadow(0 6px 10px #0002);
+-webkit-mask:radial-gradient(circle at 4px 4px,#0000 2.6px,#000 3px) -4px -4px/8px 8px;mask:radial-gradient(circle at 4px 4px,#0000 2.6px,#000 3px) -4px -4px/8px 8px}
+.stamp .in{height:100%;background:#2D4E8F;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:7px}
+.stamp .in svg{--i:#fff;--p:#2D4E8F;width:100%}
+.stamp .in .mono{color:#fff;font-size:9px}
+/* badge */
+.badge{width:118px;height:132px;position:relative;filter:drop-shadow(0 8px 12px #0003)}
+.badge .rim{position:absolute;inset:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(135deg,#F4E3B5,#B68C3E 45%,#F1DCA4 60%,#8C6A2C)}
+.badge .en{position:absolute;inset:7px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle at 35% 30%,#E8524F,#A81D1D 70%);display:grid;place-items:center}
+.badge .en svg{--i:#F6E7BF;--p:#B42222;width:74px;margin-top:6px}
+.badge .en:after{content:"";position:absolute;left:18px;right:18px;bottom:24px;height:2px;background:#F6E7BF}
+.badge .rb{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--ink);color:#F6E7BF;padding:3px 8px;border-radius:6px;font:500 9px ui-monospace,Menlo,monospace;white-space:nowrap}
+.badge.off{filter:grayscale(1) opacity(.35)}
+/* chevron */
+.chev{width:120px;height:120px;position:relative}
+.chev i{position:absolute;left:10px;right:10px;height:22px;background:var(--red);clip-path:polygon(0 0,50% 60%,100% 0,100% 40%,50% 100%,0 40%)}
+.chev i:nth-child(1){top:22px}.chev i:nth-child(2){top:46px}.chev i:nth-child(3){top:70px;background:var(--gold)}
+/* rank */
+.rank{display:flex;gap:6px;align-items:flex-end}
+.rank .pl{width:34px;border-radius:8px 8px 3px 3px;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:6px 0}
+.rank .pl s{width:20px;height:3px;background:var(--gold);text-decoration:none}
+.rank .pl.dim{background:#c9cacd}.rank .pl.dim s{background:#e7e7e9}
+/* chain */
+.chain{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border-radius:22px;padding:22px}
+.chain .st{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:120px;text-align:center;font-size:13px}
+.chain .ar{color:var(--red);font:500 22px DIN}
+/* profile */
+.pp .card{background:var(--ink);color:#fff;border-radius:24px;padding:16px;position:relative;overflow:hidden}
+.pp .card .mono{color:#a9aaae}
+.pp .card h5{font:500 26px/1 DIN,sans-serif;margin:8px 0 4px}
+.pp .bar{display:flex;gap:3px;margin:14px 0 6px}.pp .bar i{flex:1;height:6px;border-radius:3px;background:#3a3a3d}.pp .bar i.f{background:var(--red)}
+.pp .lbl{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 10px}.pp .lbl b{font:500 19px DIN,sans-serif}
+.pp .bdg{display:flex;gap:6px;overflow:hidden}
+.pp .bdg .badge{transform:scale(.62);transform-origin:top left;width:74px;height:84px;flex:none}
+.pp .bdg .badge .rim,.pp .bdg .badge .en{width:118px;height:132px}
+.pp .bdg .badge .en{width:104px;height:118px}
+
+.fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.fx .rw .vis{height:auto;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.fx svg.ic{width:100%}
+.eng{--i:url(#hatch)!important;stroke:#1C1C1E;stroke-width:.55}
+.ras{--i:url(#dots)!important;stroke:#1C1C1E;stroke-width:.5}
+.mis{position:relative}.mis svg{position:absolute;inset:0}.mis svg.r{--i:var(--red)!important;--p:var(--red);--a:var(--red);transform:translate(3px,2px);mix-blend-mode:multiply;opacity:.55}.mis svg.k{--i:url(#hatch)!important;--a:var(--ink)}
+.mis{aspect-ratio:64/40;width:100%;align-self:start;justify-self:stretch}
+.dark .vis{background:var(--ink)!important}.dark svg.ic{--i:url(#hatchw)!important;--p:var(--ink);stroke:#fff;stroke-width:.5}
+.ui{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:var(--rule);border-radius:20px;overflow:hidden}
+.ui>div{background:#fff;padding:18px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:12px;color:var(--grey)}
+.ui svg{width:36px;height:36px;--i:var(--ink);--f:none;--b:var(--ink)}
+.ui .on svg{--f:url(#uh);--b:var(--red)}
+.ui .row2{display:flex;gap:16px}
+.bar2{margin-top:16px;width:390px;background:#fff;border-radius:28px;display:flex;justify-content:space-around;padding:12px 6px 14px;box-shadow:0 8px 24px #0001}
+.bar2 div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--grey)}
+.bar2 svg{width:28px;height:28px;--i:var(--grey);--f:none;--b:var(--grey)}
+.bar2 .on{color:var(--ink)}.bar2 .on svg{--i:var(--ink);--f:url(#uh);--b:var(--red)}
+/* quiz */
+.qz{background:radial-gradient(120% 70% at 30% 0,#D94A40,#B3241F 55%,#8E1B19);color:#fff}
+.qz .scr{padding:18px 20px 30px;min-height:720px;display:flex;flex-direction:column}
+.qz .hd{display:flex;justify-content:space-between;align-items:center}
+.qz .hd .later{padding:8px 14px;border-radius:14px;background:#ffffff26;font-size:14px}
+.qz .prog{display:flex;align-items:center;gap:0;margin:22px 0 0}
+.qz .prog i{width:10px;height:10px;border-radius:50%;background:#fff;flex:none}.qz .prog i.o{background:none;box-shadow:inset 0 0 0 2px #ffffff80}.qz .prog i.c{width:14px;height:14px;box-shadow:0 0 0 4px #ffffff40}
+.qz .prog b{flex:1;height:2px;background:#fff}.qz .prog b.o{background:#ffffff50}
+.qz .k{margin:18px 0 0;color:#ffd9d4}
+.qz h3{font:500 34px/1.02 DIN,sans-serif;margin:10px 0 0}
+.qz .stage{position:relative;margin-top:auto;padding-left:52px}
+.qz .stage svg.tr{position:absolute;left:0;top:0;width:52px;height:100%;overflow:visible}
+.qz .ans{height:132px;border-radius:22px;padding:16px 16px 16px;margin-bottom:12px;background:#ffffff1c;box-shadow:inset 0 0 0 1px #ffffff40;display:grid;grid-template-columns:1fr 84px;gap:10px;align-items:end;min-height:118px}
+.qz .ans .l{color:#ffd9d4}
+.qz .ans b{display:block;font:500 19px/1.1 DIN,sans-serif;margin-top:14px}
+.qz .ans svg.ic{--i:#fff;--p:#B3241F;--a:#fff;width:84px}
+.qz .ans.sel{background:#fff;color:var(--ink);box-shadow:0 10px 24px #0003}.qz .ans.sel .l{color:var(--red)}.qz .ans.sel svg.ic{--i:var(--ink);--p:#fff;--a:var(--red)}
+.qz .go{display:flex;align-items:center;justify-content:space-between;background:var(--ink);border-radius:20px;padding:16px 18px;margin-top:6px;font:500 17px DIN,sans-serif}
+.qz .go span.mono{color:#a9aaae}
+</style></head><body><div class="page">
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<pattern id="hatch" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="1.15" fill="#1C1C1E"/></pattern>
+<pattern id="hatchw" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="1.15" fill="#fff"/></pattern>
+<pattern id="dots" width="1.7" height="1.7" patternUnits="userSpaceOnUse"><circle cx=".85" cy=".85" r=".62" fill="#1C1C1E"/></pattern>
+<pattern id="uh" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="2" height=".9" fill="var(--red)"/></pattern>
+<!-- UI icons 32x32 -->
+<symbol id="u-home" viewBox="0 0 32 32"><path d="M5 27V14L16 5l11 9v13" fill="none" stroke="var(--i)" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 27v-7a4 4 0 0 1 8 0v7z" fill="var(--f)"/><path d="M3 27h26" stroke="var(--i)" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="u-map" viewBox="0 0 32 32"><g fill="none" stroke="var(--i)" stroke-width="2.2" stroke-linecap="round"><path d="M4 26h8c4 0 6-3 8-7l1.5-3c1.5-3 3.5-5 6.5-5"/><path d="M4 26h24"/></g><circle cx="16" cy="11" r="4.5" fill="var(--f)"/><circle cx="16" cy="11" r="1.6" fill="var(--b)"/></symbol>
+<symbol id="u-audio" viewBox="0 0 32 32"><path d="M5 13h5l8-6v18l-8-6H5z" fill="var(--f)" stroke="var(--i)" stroke-width="2.2" stroke-linejoin="round"/><g fill="none" stroke="var(--i)" stroke-width="2.2" stroke-linecap="round"><path d="M22 12.5c1.5 2 1.5 5 0 7"/><path d="M25.5 9c3 4 3 10 0 14"/></g></symbol>
+<symbol id="u-ticket" viewBox="0 0 32 32"><path d="M4 9h24v4.5a2.5 2.5 0 0 0 0 5V23H4v-4.5a2.5 2.5 0 0 0 0-5z" fill="var(--f)" stroke="var(--i)" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 10v12" stroke="var(--b)" stroke-width="1.6" stroke-dasharray="1.6 2.2"/></symbol>
+<symbol id="u-cap" viewBox="0 0 32 32"><path d="M4 15c0-4 6-7 12-7s12 3 12 7z" fill="var(--f)" stroke="var(--i)" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 15h20v4H6z" fill="none" stroke="var(--i)" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 19c3 4 17 4 20 0" fill="none" stroke="var(--i)" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="11.5" r="1.8" fill="var(--b)"/></symbol>
+<symbol id="u-scan" viewBox="0 0 32 32"><g fill="none" stroke="var(--i)" stroke-width="2.2" stroke-linecap="round"><path d="M4 10V5h5M23 5h5v5M28 22v5h-5M9 27H4v-5"/></g><rect x="9" y="10" width="14" height="12" rx="2" fill="var(--f)" stroke="var(--i)" stroke-width="2.2"/><circle cx="16" cy="16" r="2.2" fill="var(--b)"/></symbol>
+<symbol id="u-route" viewBox="0 0 32 32"><rect x="11" y="3" width="10" height="20" rx="5" fill="var(--f)" stroke="var(--i)" stroke-width="2.2"/><circle cx="16" cy="8.5" r="2" fill="var(--b)"/><circle cx="16" cy="17.5" r="2" fill="none" stroke="var(--i)" stroke-width="1.6"/><path d="M16 23v6M11 29h10" stroke="var(--i)" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="u-360" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="var(--i)" stroke-width="2.2"/><rect x="5" y="14" width="22" height="4" rx="2" fill="var(--f)" stroke="var(--i)" stroke-width="2" transform="rotate(-25 16 16)"/><circle cx="16" cy="16" r="1.8" fill="var(--b)"/></symbol>
+<!-- all: 64x40, wheels sit on y=35 -->
+<symbol id="i-entry" viewBox="0 0 64 40"><path fill="var(--i)" d="M8 17 32 5l24 12v18H8z"/><rect x="6" y="15.5" width="52" height="3" rx="1" fill="var(--i)"/><circle cx="32" cy="12" r="3" fill="var(--p)"/><path d="M32 10.2V12h1.4" stroke="var(--i)" stroke-width="1" fill="none"/><path fill="var(--p)" d="M27 35v-8a5 5 0 0 1 10 0v8z"/><rect x="13" y="22" width="5" height="8" rx="2.5" fill="var(--p)"/><rect x="46" y="22" width="5" height="8" rx="2.5" fill="var(--p)"/><path fill="var(--a)" d="M20 5h3v-3h-3z" opacity="0"/></symbol>
+
+<symbol id="i-historic" viewBox="0 0 64 40"><path fill="var(--i)" d="M41 5h10l-3 10h-4z"/><rect x="16" y="15" width="32" height="11" rx="5.5" fill="var(--i)"/><rect x="47" y="14" width="5" height="13" rx="1.5" fill="var(--i)"/><path fill="var(--i)" d="M29 15a3.5 3.5 0 0 1 7 0z"/><path fill="var(--i)" d="M5 7h16v2h-2v18H8V9H5z"/><rect x="10.5" y="12" width="6" height="6" rx="1" fill="var(--p)"/><rect x="4" y="26" width="52" height="2.4" rx="1" fill="var(--i)"/><path fill="var(--i)" d="M52 28h3l5 7h-8z"/><circle cx="29" cy="28" r="7" fill="var(--i)"/><circle cx="29" cy="28" r="4.6" fill="var(--p)"/><circle cx="29" cy="28" r="1.7" fill="var(--i)"/><path d="M29 23.4v9.2M24.4 28h9.2" stroke="var(--i)" stroke-width="1"/><circle cx="12" cy="32" r="3" fill="var(--i)"/><circle cx="45" cy="32" r="3" fill="var(--i)"/></symbol>
+
+<symbol id="i-early" viewBox="0 0 64 40"><rect x="15" y="5.5" width="34" height="4" rx="1.5" fill="var(--i)"/><rect x="5" y="9" width="54" height="3.5" rx="1.7" fill="var(--i)"/><rect x="4" y="11.5" width="56" height="18" rx="2" fill="var(--i)"/><g fill="var(--p)"><rect x="9" y="15" width="4" height="6" rx="1"/><rect x="16" y="15" width="4" height="6" rx="1"/><rect x="23" y="15" width="4" height="6" rx="1"/><rect x="37" y="15" width="4" height="6" rx="1"/><rect x="44" y="15" width="4" height="6" rx="1"/><rect x="51" y="15" width="4" height="6" rx="1"/><rect x="30" y="15" width="4" height="11" rx="1"/></g><rect x="4" y="24" width="56" height="1.2" fill="var(--p)" opacity=".5"/><g fill="var(--i)"><circle cx="11" cy="32" r="3"/><circle cx="18" cy="32" r="3"/><circle cx="46" cy="32" r="3"/><circle cx="53" cy="32" r="3"/></g></symbol>
+
+<symbol id="i-turntable" viewBox="0 0 64 40"><g stroke="var(--i)" stroke-width="2" stroke-linecap="round" fill="none"><path d="M44 20h18M42 12l14-8M42 28l14 8M20 20H2"/><circle cx="32" cy="20" r="13"/></g><rect x="16" y="17.6" width="32" height="4.8" rx="2.4" fill="var(--i)" transform="rotate(-18 32 20)"/><circle cx="32" cy="20" r="2.6" fill="var(--a)"/></symbol>
+
+<symbol id="i-steam" viewBox="0 0 64 40"><circle cx="51" cy="5" r="2.4" fill="var(--i)" opacity=".28"/><circle cx="56.5" cy="2.8" r="1.6" fill="var(--i)" opacity=".18"/><rect x="44.5" y="8" width="5" height="9" rx="1" fill="var(--i)"/><rect x="18" y="14.5" width="31" height="12" rx="6" fill="var(--i)"/><rect x="47" y="13.5" width="6" height="14" rx="2" fill="var(--i)"/><path fill="var(--i)" d="M30 14.5a3.5 4 0 0 1 7 0z"/><path fill="var(--i)" d="M3 6h18v2.5h-1.5V27H6V8.5H3z"/><rect x="9" y="11" width="7" height="7" rx="1.2" fill="var(--p)"/><rect x="3" y="26" width="54" height="2.4" rx="1" fill="var(--i)"/><path fill="var(--i)" d="M53 28.4h3.5l4.5 6.6h-8z"/><g fill="var(--i)"><circle cx="21" cy="30.5" r="4.5"/><circle cx="31" cy="30.5" r="4.5"/><circle cx="41" cy="30.5" r="4.5"/><circle cx="50" cy="32" r="3"/><circle cx="10" cy="32" r="3"/></g><g fill="var(--p)"><circle cx="21" cy="30.5" r="1.4"/><circle cx="31" cy="30.5" r="1.4"/><circle cx="41" cy="30.5" r="1.4"/></g><path d="M21 32h20" stroke="var(--p)" stroke-width="1.3" stroke-linecap="round"/></symbol>
+
+<symbol id="i-diesel" viewBox="0 0 64 40"><path fill="var(--i)" d="M4 13h40c8 0 13.5 4 15.5 10.5V29.5H4z"/><path fill="var(--p)" d="M46 15.5h2.5c3 0 5.6 2.2 6.6 5H46z"/><rect x="38" y="15.5" width="5" height="5" rx="1" fill="var(--p)"/><g fill="var(--p)" opacity=".85"><rect x="9" y="16" width="24" height="1.2"/><rect x="9" y="18.4" width="24" height="1.2"/><rect x="9" y="20.8" width="24" height="1.2"/></g><rect x="4" y="24" width="55.5" height="1.6" fill="var(--a)"/><rect x="21" y="10.5" width="10" height="3" rx="1" fill="var(--i)"/><g fill="var(--i)"><circle cx="11" cy="32" r="3"/><circle cx="18" cy="32" r="3"/><circle cx="25" cy="32" r="3"/><circle cx="39" cy="32" r="3"/><circle cx="46" cy="32" r="3"/><circle cx="53" cy="32" r="3"/></g></symbol>
+
+<symbol id="i-electric" viewBox="0 0 64 40"><g stroke="var(--i)" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M17 13l6-7 6 7M44 13l-6-7-6 7"/><path d="M19.5 4.5h7M34.5 4.5h7"/></g><rect x="5" y="13" width="54" height="16.5" rx="2.5" fill="var(--i)"/><rect x="8" y="16" width="6" height="5" rx="1.2" fill="var(--p)"/><rect x="50" y="16" width="6" height="5" rx="1.2" fill="var(--p)"/><g fill="var(--p)"><rect x="19" y="16" width="3" height="5" rx=".8"/><rect x="25" y="16" width="3" height="5" rx=".8"/><rect x="36" y="16" width="3" height="5" rx=".8"/><rect x="42" y="16" width="3" height="5" rx=".8"/></g><rect x="5" y="24" width="54" height="1.6" fill="var(--a)"/><g fill="var(--i)"><circle cx="11" cy="32" r="3"/><circle cx="18" cy="32" r="3"/><circle cx="25" cy="32" r="3"/><circle cx="39" cy="32" r="3"/><circle cx="46" cy="32" r="3"/><circle cx="53" cy="32" r="3"/></g></symbol>
+
+<symbol id="i-postwar" viewBox="0 0 64 40"><rect x="44" y="8" width="5" height="5" rx="1" fill="var(--i)"/><path fill="var(--i)" d="M14 12.5h34c7 0 11 4.5 11 10.5v4.5H14z"/><path fill="var(--i)" d="M3 6h15v2.5h-1V27.5H5V8.5H3z"/><rect x="7.5" y="11" width="6" height="7" rx="1.2" fill="var(--p)"/><path d="M15 21h43" stroke="var(--p)" stroke-width="1.4"/><path fill="var(--a)" d="m52.5 14.3.9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.2z"/><g fill="var(--i)"><circle cx="22" cy="30.5" r="4.5"/><circle cx="32" cy="30.5" r="4.5"/><circle cx="42" cy="30.5" r="4.5"/><circle cx="52" cy="32" r="3"/><circle cx="9" cy="32" r="3"/></g><g fill="var(--p)"><circle cx="22" cy="30.5" r="1.4"/><circle cx="32" cy="30.5" r="1.4"/><circle cx="42" cy="30.5" r="1.4"/></g><path d="M22 32h20" stroke="var(--p)" stroke-width="1.3" stroke-linecap="round"/></symbol>
+
+<symbol id="i-passenger" viewBox="0 0 64 40"><rect x="3" y="9.5" width="58" height="20" rx="4" fill="var(--i)"/><g fill="var(--p)"><rect x="12" y="14" width="5" height="5" rx="1"/><rect x="19.5" y="14" width="5" height="5" rx="1"/><rect x="27" y="14" width="5" height="5" rx="1"/><rect x="34.5" y="14" width="5" height="5" rx="1"/><rect x="42" y="14" width="5" height="5" rx="1"/><rect x="6" y="13.5" width="3.4" height="13" rx="1"/><rect x="54.6" y="13.5" width="3.4" height="13" rx="1"/></g><rect x="3" y="22.5" width="58" height="2" fill="var(--a)"/><g fill="var(--i)"><circle cx="11" cy="32" r="3"/><circle cx="18" cy="32" r="3"/><circle cx="46" cy="32" r="3"/><circle cx="53" cy="32" r="3"/></g></symbol>
+
+<symbol id="i-mainline" viewBox="0 0 64 40"><path fill="var(--i)" d="M2 18c0-3.5 2.5-5 6-5h23v16.5H2z"/><path fill="var(--i)" d="M62 18c0-3.5-2.5-5-6-5H33v16.5h29z"/><path fill="var(--p)" d="M4 18.5c0-2 1.2-2.6 3-2.6h3v4H4z"/><path fill="var(--p)" d="M60 18.5c0-2-1.2-2.6-3-2.6h-3v4h6z"/><g fill="var(--p)" opacity=".85"><rect x="14" y="16" width="13" height="1.1"/><rect x="14" y="18.2" width="13" height="1.1"/><rect x="37" y="16" width="13" height="1.1"/><rect x="37" y="18.2" width="13" height="1.1"/></g><rect x="2" y="24" width="60" height="1.6" fill="var(--a)"/><g fill="var(--i)"><circle cx="8" cy="32" r="2.8"/><circle cx="14" cy="32" r="2.8"/><circle cx="23" cy="32" r="2.8"/><circle cx="41" cy="32" r="2.8"/><circle cx="50" cy="32" r="2.8"/><circle cx="56" cy="32" r="2.8"/></g></symbol>
+
+<symbol id="i-military" viewBox="0 0 64 40"><path d="M40 16 61 9" stroke="var(--i)" stroke-width="2.6" stroke-linecap="round"/><path fill="var(--i)" d="M22 21v-4c0-3 2-5 5-5h9c3 0 5 2 5 5v4z"/><path fill="var(--i)" d="M6 29.5 9 20h46l3 9.5z"/><g fill="var(--p)"><rect x="14" y="23" width="4" height="2" rx="1"/><rect x="46" y="23" width="4" height="2" rx="1"/></g><path fill="var(--a)" d="m31.5 14.6.8 1.6 1.7.2-1.3 1.2.3 1.7-1.5-.8-1.5.8.3-1.7-1.3-1.2 1.7-.2z"/><g fill="var(--i)"><circle cx="13" cy="32" r="3"/><circle cx="20" cy="32" r="3"/><circle cx="44" cy="32" r="3"/><circle cx="51" cy="32" r="3"/></g></symbol>
+
+<symbol id="i-rolling" viewBox="0 0 64 40"><g stroke="var(--i)" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M12 11l5-6 5 6"/><path d="M14 3.6h6"/></g><path fill="var(--i)" d="M3 11h42c9 0 15 6 15 13.5v5H3z"/><path fill="var(--p)" d="M46 14h1.5c4.5 0 8.4 3 9.8 7H46z"/><g fill="var(--p)"><rect x="7" y="15" width="6" height="5" rx="1"/><rect x="16" y="15" width="6" height="5" rx="1"/><rect x="25" y="15" width="6" height="5" rx="1"/><rect x="36" y="14.5" width="4" height="11" rx="1"/></g><path fill="var(--a)" d="M45 24h15v2.5H45z"/><g fill="var(--i)"><circle cx="10" cy="32" r="3"/><circle cx="17" cy="32" r="3"/><circle cx="43" cy="32" r="3"/><circle cx="50" cy="32" r="3"/></g></symbol>
+
+<symbol id="i-freight" viewBox="0 0 64 40"><path d="M24 15 56 4" stroke="var(--i)" stroke-width="3" stroke-linecap="round"/><path d="M28 13.5 56 4" stroke="var(--p)" stroke-width=".9" stroke-dasharray="2 2.4"/><path d="M56 4v13" stroke="var(--i)" stroke-width="1.2"/><path d="M56 17v2.6a2 2 0 1 1-2.6-1.9" stroke="var(--i)" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="11" y="13" width="17" height="13" rx="2" fill="var(--i)"/><rect x="5" y="17" width="7" height="9" rx="1" fill="var(--i)"/><rect x="20" y="16" width="5" height="5" rx="1" fill="var(--p)"/><rect x="3" y="26" width="44" height="3.5" rx="1" fill="var(--i)"/><g fill="var(--i)"><circle cx="10" cy="32" r="3"/><circle cx="17" cy="32" r="3"/><circle cx="33" cy="32" r="3"/><circle cx="40" cy="32" r="3"/></g></symbol>
+</defs></svg>
+
+<h1>Залы и награды</h1>
+<p class="lead">13 иконок залов в одной системе: вид сбоку, один масштаб, общая линия рельса, одна красная деталь. Иконка зала — это и эмблема его значка в профиле. Награды устроены как в приложении Музея космонавтики: марка → значок → звание.</p>
+
+<h2><small>01 · ИКОНКИ</small>Набор залов</h2>
+<p class="sub">Что изменилось против прошлых: силуэты нарисованы по технике конкретного зала (пантограф у электровоза, открытая кабина у дореволюционного паровоза, кран у грузового пути). Все стоят на рельсе, колёса одного размера, белые детали — «прорези» в силуэте, а не наклейки. Красный — одна деталь на иконку: полоса, звезда, центр круга.</p>
+<div class="sheet" id="sheet"></div>
+
+<h2><small>02 · ЭКРАН</small>Залы по зонам</h2>
+<div class="row">
+<div class="phone"><div class="stat"><span>9:41</span><span>●●● ▮</span></div><div class="scr">
+<div class="top"><h3>Залы</h3><span class="mono" style="color:var(--grey)">13 ЗАЛОВ · 3 ЗОНЫ</span></div>
+<div class="seg"><span class="on">Все</span><span>Историческое депо</span><span>Корпус</span><span>Улица</span></div>
+<div id="zones"></div>
+</div><div class="tabs"><span>Главная</span><span class="on">Залы</span><span>Аудиогид</span><span>Профиль</span></div></div>
+<ul class="note">
+<li><b>Две колонки, а не три.</b> Названия больше не обрезаются («Военные и послевоенны…»), иконке хватает места.</li>
+<li><b>Эпоха — мелкой подписью,</b> а не красным заголовком: красный в карточке остаётся только у прогресса и «Вы здесь».</li>
+<li><b>Точки под названием — марки зала:</b> сколько собрано. Полный зал = номер становится красным и выдаётся значок.</li>
+<li><b>Поворотный круг и вестибюль — широкие плашки:</b> это узлы, а не залы с экспонатами.</li>
+<li><b>Номер зала</b> совпадает с номером на карте — связь со схемой без слов.</li>
+</ul>
+</div>
+
+<h2><small>03 · НАГРАДЫ</small>Как в Музее космонавтики, только про железную дорогу</h2>
+<p class="sub">Та же лестница из трёх ступеней, что уже работает в «Музее в кармане»: мелкая награда за каждое действие, средняя за набор, крупная за уровень. Меняется только материал — вместо космических медалей железнодорожная атрибутика.</p>
+<div class="ladder">
+<div class="rw"><div class="vis"><div class="stamp"><div class="in"><span class="mono">№ 05 · 1955</span><svg class="ic" viewBox="0 0 64 40"><use href="#i-steam"/></svg><span class="mono">ЭР-791-81</span></div></div></div><span class="mono">ЗА ЭКСПОНАТ · 23</span><h3>Марка</h3><p>Отметился у экспоната — марка в альбом. Гравюра по фото экспоната, перфорация, номер с плана.</p><div class="k">В космонавтике: марка за QR у экспоната</div></div>
+<div class="rw"><div class="vis"><div class="badge"><div class="rim"></div><div class="en"><svg class="ic" viewBox="0 0 64 40"><use href="#i-steam"/></svg></div><span class="rb">ПАРОВОЗНОЕ ДЕПО</span></div></div><span class="mono">ЗА ЗАЛ · 13</span><h3>Значок зала</h3><p>Все марки зала собраны — эмалевый значок с иконкой зала. Получение: удар пресса, эмаль заливается, блик — анимация уже есть.</p><div class="k">В космонавтике: значок за набор марок</div></div>
+<div class="rw"><div class="vis"><div class="chev"><i></i><i></i><i></i></div></div><span class="mono">ЗА ЭКСКУРСИЮ · 2+</span><h3>Шеврон</h3><p>Прошёл экскурсию или квест целиком — нашивка на рукав. Золотая полоса — за квест без подсказок.</p><div class="k">В космонавтике: медаль за маршрут</div></div>
+<div class="rw"><div class="vis"><div class="rank"><div class="pl" style="height:44px"><s></s></div><div class="pl" style="height:58px"><s></s><s></s></div><div class="pl" style="height:72px"><s></s><s></s><s></s></div><div class="pl dim" style="height:86px"><s></s><s></s><s></s><s></s></div><div class="pl dim" style="height:100px"><s></s><s></s><s></s><s></s><s></s></div></div></div><span class="mono">ЗА ВСЁ ВМЕСТЕ · 6</span><h3>Звание</h3><p>Пассажир → Проводник → Помощник машиниста → Машинист → Машинист I класса → Начальник депо. Растёт от числа марок.</p><div class="k">В космонавтике: уровень космонавта</div></div>
+</div>
+
+<h2><small>04 · ЦЕПОЧКА</small>Что видит посетитель у последнего экспоната зала</h2>
+<div class="chain">
+<div class="st"><div class="stamp" style="transform:scale(.8)"><div class="in"><span class="mono">№ 15</span><svg class="ic" viewBox="0 0 64 40"><use href="#i-postwar"/></svg><span class="mono">П36-0251</span></div></div>Марка П36<br><span class="mono" style="color:var(--grey)">ЗАБРАТЬ В АЛЬБОМ</span></div>
+<span class="ar">→</span>
+<div class="st"><div class="badge" style="transform:scale(.8)"><div class="rim"></div><div class="en"><svg class="ic" viewBox="0 0 64 40"><use href="#i-postwar"/></svg></div><span class="rb">ПОСЛЕВОЕННЫЕ</span></div>Зал собран — значок<br><span class="mono" style="color:var(--grey)">АВТОМАТИЧЕСКИ</span></div>
+<span class="ar">→</span>
+<div class="st"><div class="rank"><div class="pl" style="height:44px"><s></s></div><div class="pl" style="height:58px"><s></s><s></s></div><div class="pl" style="height:72px"><s></s><s></s><s></s></div><div class="pl" style="height:86px;background:var(--red)"><s></s><s></s><s></s><s></s></div></div>Новое звание: Машинист<br><span class="mono" style="color:var(--grey)">ЕСЛИ ПОРОГ ПРОЙДЕН</span></div>
+<span class="ar">→</span>
+<div class="st" style="max-width:180px">Страница экспоната<br><span class="mono" style="color:var(--grey)">КАК В КОСМОНАВТИКЕ: МАРКА → МЕДАЛЬ → ЗНАЧОК → ЭКСПОНАТ</span></div>
+</div>
+
+<h2><small>05 · ПРОФИЛЬ</small>Паспорт пассажира</h2>
+<div class="row">
+<div class="phone pp"><div class="stat"><span>9:41</span><span>●●● ▮</span></div><div class="scr">
+<div class="top"><h3>Профиль</h3><span class="mono" style="color:var(--grey)">ЕЩЁ</span></div>
+<div class="card" style="margin-top:14px"><span class="mono">ЗВАНИЕ · 3 ИЗ 6</span><h5>Помощник машиниста</h5><span style="font-size:13px;color:#c9c9ce">ещё 3 марки до «Машиниста»</span><div class="bar"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div>
+<div style="display:flex;gap:18px;margin-top:14px"><div><b style="font:500 24px DIN">12</b><br><span class="mono">МАРОК</span></div><div><b style="font:500 24px DIN">2</b><br><span class="mono">ЗНАЧКА</span></div><div><b style="font:500 24px DIN">1</b><br><span class="mono">ШЕВРОН</span></div></div></div>
+<div class="lbl"><b>Значки · 2 из 13</b><span class="mono" style="color:var(--red)">ВСЕ →</span></div>
+<div class="bdg" id="pbadges"></div>
+<div class="lbl"><b>Марки · 12 из 23</b><span class="mono" style="color:var(--red)">АЛЬБОМ →</span></div>
+<div style="display:flex;gap:8px">
+<div class="stamp" style="width:78px;height:96px"><div class="in"><span class="mono">№05</span><svg class="ic" viewBox="0 0 64 40"><use href="#i-steam"/></svg></div></div>
+<div class="stamp" style="width:78px;height:96px"><div class="in" style="background:#8F2D2D"><span class="mono">№17</span><svg class="ic" viewBox="0 0 64 40" style="--p:#8F2D2D"><use href="#i-passenger"/></svg></div></div>
+<div class="stamp" style="width:78px;height:96px"><div class="in" style="background:#2F5E4E"><span class="mono">№15</span><svg class="ic" viewBox="0 0 64 40" style="--p:#2F5E4E"><use href="#i-postwar"/></svg></div></div>
+<div class="stamp" style="width:78px;height:96px;opacity:.35"><div class="in" style="background:#999"><span class="mono">№03</span></div></div>
+</div>
+</div><div class="tabs"><span>Главная</span><span>Залы</span><span>Аудиогид</span><span class="on">Профиль</span></div></div>
+<ul class="note">
+<li><b>Блоки идут в том же порядке, что в космонавтике:</b> карточка уровня, значки, марки. Разработчикам почти нечего придумывать — меняются данные и картинки.</li>
+<li><b>Закрытый значок</b> — серый и полупрозрачный, по нажатию показывает условие: «Соберите марки зала: 1 из 3».</li>
+<li><b>Звания</b> — настоящие железнодорожные должности. Названия стоит показать музею: им будет приятно, а может, предложат свои.</li>
+<li><b>Что нужно от музея:</b> только согласие на названия званий. Значки и шевроны рисуем сами из иконок залов.</li>
+</ul>
+</div>
+
+
+<h2><small>06 · ФИРМЕННЫЙ ЭФФЕКТ</small>Иконка как гравюра на марке</h2>
+<p class="sub">Эффект берём из марок, которые уже есть в наградах: силуэт заполнен тонкими горизонтальными линиями, как на гравюре, и обведён. Плоский силуэт остаётся для мелких размеров (до 32 px), гравюра — для крупных: карточки залов, награды, пустые состояния, онбординг.</p>
+<div class="fx">
+<div class="rw"><div class="vis"><svg class="ic eng" viewBox="0 0 64 40"><use href="#i-steam"/></svg><svg class="ic eng" viewBox="0 0 64 40"><use href="#i-electric"/></svg><svg class="ic eng" viewBox="0 0 64 40"><use href="#i-turntable"/></svg><svg class="ic eng" viewBox="0 0 64 40"><use href="#i-passenger"/></svg></div><span class="mono">A · РЕКОМЕНДУЮ</span><h3>Гравюра</h3><p>Линии как на марке и банкноте. Тянется из марок в профиле — у приложения появляется своя фактура, которую не спутаешь с иконками из набора.</p></div>
+<div class="rw"><div class="vis"><div class="mis"><svg class="ic r" viewBox="0 0 64 40"><use href="#i-steam"/></svg><svg class="ic k" viewBox="0 0 64 40"><use href="#i-steam"/></svg></div><div class="mis"><svg class="ic r" viewBox="0 0 64 40"><use href="#i-electric"/></svg><svg class="ic k" viewBox="0 0 64 40"><use href="#i-electric"/></svg></div><div class="mis"><svg class="ic r" viewBox="0 0 64 40"><use href="#i-turntable"/></svg><svg class="ic k" viewBox="0 0 64 40"><use href="#i-turntable"/></svg></div><div class="mis"><svg class="ic r" viewBox="0 0 64 40"><use href="#i-passenger"/></svg><svg class="ic k" viewBox="0 0 64 40"><use href="#i-passenger"/></svg></div></div><span class="mono">B</span><h3>Печать со сдвигом</h3><p>Красный оттиск под гравюрой, сдвинутый на пару пикселей, как у плаката, отпечатанного в два прогона. Для наград и экрана «Марка ваша».</p></div>
+<div class="rw"><div class="vis"><svg class="ic ras" viewBox="0 0 64 40"><use href="#i-steam"/></svg><svg class="ic ras" viewBox="0 0 64 40"><use href="#i-electric"/></svg><svg class="ic ras" viewBox="0 0 64 40"><use href="#i-turntable"/></svg><svg class="ic ras" viewBox="0 0 64 40"><use href="#i-passenger"/></svg></div><span class="mono">C</span><h3>Растр</h3><p>Точки, как в газетной печати. Мягче гравюры, но хуже читается на мелких размерах.</p></div>
+<div class="rw dark"><div class="vis"><svg class="ic " viewBox="0 0 64 40"><use href="#i-steam"/></svg><svg class="ic " viewBox="0 0 64 40"><use href="#i-electric"/></svg><svg class="ic " viewBox="0 0 64 40"><use href="#i-turntable"/></svg><svg class="ic " viewBox="0 0 64 40"><use href="#i-passenger"/></svg></div><span class="mono">A · НА ТЁМНОМ</span><h3>Гравюра на чёрном</h3><p>Для карточки «Вы здесь» и тёмной темы — белые линии на чёрном.</p></div>
+</div>
+
+<h2><small>07 · ИКОНКИ ИНТЕРФЕЙСА</small>Те же правила для кнопок и меню</h2>
+<p class="sub">Обводка 2,2 px, скруглённые концы, и у каждой иконки одна железнодорожная деталь: вход-арка вокзала, рельс с поворотом, рупор, билет с вырезами, фуражка, рамка компостера, светофор, поворотный круг. Активное состояние — та же гравюра, только косая и красная: фирменный эффект работает и в 28 px.</p>
+<div class="ui"><div class=""><svg viewBox="0 0 32 32"><use href="#u-home"/></svg>Главная</div><div class="on"><svg viewBox="0 0 32 32"><use href="#u-map"/></svg>Карта</div><div class=""><svg viewBox="0 0 32 32"><use href="#u-audio"/></svg>Аудиогид</div><div class="on"><svg viewBox="0 0 32 32"><use href="#u-ticket"/></svg>Билеты</div><div class=""><svg viewBox="0 0 32 32"><use href="#u-cap"/></svg>Профиль</div><div class="on"><svg viewBox="0 0 32 32"><use href="#u-scan"/></svg>Отметиться</div><div class=""><svg viewBox="0 0 32 32"><use href="#u-route"/></svg>Маршрут</div><div class="on"><svg viewBox="0 0 32 32"><use href="#u-360"/></svg>Панорама</div></div>
+<div class="bar2"><div class=""><svg viewBox="0 0 32 32"><use href="#u-home"/></svg>Главная</div><div class="on"><svg viewBox="0 0 32 32"><use href="#u-map"/></svg>Карта</div><div class=""><svg viewBox="0 0 32 32"><use href="#u-audio"/></svg>Аудиогид</div><div class=""><svg viewBox="0 0 32 32"><use href="#u-ticket"/></svg>Билеты</div><div class=""><svg viewBox="0 0 32 32"><use href="#u-cap"/></svg>Профиль</div></div>
+
+<h2><small>08 · КВЕСТ</small>Красный экран вопроса, пересобранный</h2>
+<div class="row">
+<div class="phone qz"><div class="scr">
+<div class="hd"><span class="mono">КВЕСТ «КАК УСТРОЕНО ДЕПО»</span><span class="later">Позже</span></div>
+<div class="prog"><i></i><b></b><i></i><b></b><i class="c"></i><b class="o"></b><i class="o"></i><b class="o"></b><i class="o"></i></div>
+<div class="k mono">ВОПРОС 3 ИЗ 5 · У ЭР-791-81</div>
+<h3>Куда уходят газы из&nbsp;топки?</h3>
+<div class="stage">
+<svg class="tr" viewBox="0 0 52 400" style="height:400px" preserveAspectRatio="xMinYMin meet"><g fill="none" stroke-linecap="round"><path d="M18 290V244C18 222 26 210 52 210" stroke="#ffffff66" stroke-width="2.5" stroke-dasharray="3 5"/><path d="M18 400V106C18 80 28 66 52 66" stroke="#fff" stroke-width="3.5"/></g><path d="M12 282h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="340" r="7" fill="#fff"/><circle cx="18" cy="340" r="2.6" fill="#B3241F"/></svg>
+<div class="ans sel"><div><span class="mono l">А · ВЫБРАНО</span><b>Через трубы в&nbsp;дымовую коробку</b></div><svg class="ic " viewBox="0 0 64 40"><use href="#i-steam"/></svg></div>
+<div class="ans"><div><span class="mono l">Б</span><b>Прямо в&nbsp;будку машиниста</b></div><svg class="ic " viewBox="0 0 64 40"><use href="#i-historic"/></svg></div>
+<div style="height:62px"></div>
+<div class="go"><span>Перевести стрелку</span><span class="mono">ПРОВЕРИТЬ →</span></div>
+</div>
+</div></div>
+<ul class="note">
+<li><b>Что было не так:</b> три системы спорили друг с другом — карточки, вертикальный указатель и горизонтальный ползунок с тремя стрелками. Карточки были пустыми сверху, ответ терялся внизу.</li>
+<li><b>Теперь одна метафора — стрелочный перевод.</b> Путь идёт снизу и расходится к ответам. Выбрал ответ — стрелка переведена, ветка становится сплошной, вторая гаснет пунктиром.</li>
+<li><b>Ответы во всю ширину,</b> текст сверху, иконка-гравюра справа: читается сразу, нет пустых полей.</li>
+<li><b>Прогресс квеста — станции наверху:</b> пройденные залиты, текущая с ореолом. Вместо «◀◀◀ ▶▶▶».</li>
+<li><b>Одна кнопка внизу,</b> тёмная, как в остальном приложении: «Перевести стрелку → проверить».</li>
+</ul>
+</div>
+</div>
+<script>
+const H=[
+['Историческое депо',[['entry','Вход и вестибюль','','w'],['historic','Историческая экспозиция','до 1917','w']]],
+['Современный корпус',[['turntable','Поворотный круг','центр корпуса','w'],['early','Первые десятилетия XX века','1920–40-е'],['steam','Паровозное депо','1940–50-е','here'],['diesel','Тепловозное депо','1950–60-е'],['electric','Электровозное депо','1960–70-е'],['postwar','Военные и послевоенные годы','1940–50-е','done'],['passenger','Пассажирские перевозки','1960–2010-е']]],
+['Под открытым небом',[['mainline','Магистральные локомотивы','1940–70-е'],['military','Военная техника','1940–80-е'],['rolling','Локомотивы и электропоезда','1940–80-е'],['freight','Грузовые вагоны и краны','XX век']]]];
+const ic=id=>`<svg class="ic" viewBox="0 0 64 40"><use href="#i-${id}"/></svg>`;
+let n=0,sheet='',z='';
+const prog=[[0,0],[1,3],[0,0],[1,4],[2,3],[0,3],[1,2],[3,3],[0,4],[0,2],[0,2],[0,3],[0,2]];
+H.forEach(([g,hs])=>{z+=`<div class="zone"><h4>${g}</h4><span class="mono">${hs.length} ${g.includes('небом')?'ПУТИ':hs.length>4?'ЗАЛОВ':'ЗАЛА'}</span></div><div class="halls">`;
+hs.forEach(([id,nm,era,f])=>{n++;const num=String(n).padStart(2,'0');const [have,all]=prog[n-1];
+sheet+=`<div>${ic(id)}<div class="rail"></div><span class="mono">${num}</span><b>${nm}</b></div>`;
+const dots=all?`<div class="pr">${Array.from({length:all},(_,i)=>`<i class="${i<have?'f':''}"></i>`).join('')}</div>`:'';
+if(f==='w')z+=`<div class="hall wide">${ic(id)}<div><b>${nm}</b>${era?`<div class="era mono">${era.toUpperCase()}</div>`:''}</div><span class="n mono">${num}</span></div>`;
+else z+=`<div class="hall ${f||''}">${f==='here'?'<span class="here-l mono">ВЫ ЗДЕСЬ</span>':`<span class="n mono">${num}</span>`}${ic(id)}<div class="tr"></div><b>${nm}</b><div class="era mono">${era.toUpperCase()}</div>${dots}</div>`});z+='</div>'});
+document.getElementById('sheet').innerHTML=sheet;document.getElementById('zones').innerHTML=z;
+const pb=[['postwar',1],['steam',1],['diesel',0],['electric',0],['passenger',0]];
+document.getElementById('pbadges').innerHTML=pb.map(([id,on])=>`<div class="badge ${on?'':'off'}"><div class="rim"></div><div class="en">${ic(id)}</div></div>`).join('');
+</script></body></html>

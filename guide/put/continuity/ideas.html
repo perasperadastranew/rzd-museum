@@ -1,0 +1,112 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Карта, шрифт, метафоры, минуты</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Inter;src:url(img/inter-cyrillic-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Inter;src:url(img/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
+@font-face{font-family:DIN;src:url(img/din-pt-medium.otf);font-weight:500}@font-face{font-family:DIN;src:url(img/din-pt-regular.otf);font-weight:400}
+:root{--r:#D72E2E;--ink:#1C1C1E;--g1:#F4F4F5;--mute:#6E6E73;--mono:ui-monospace,'SF Mono',Menlo,monospace;--paper:#FBF8F2}
+*{box-sizing:border-box}body{margin:0;background:#E6E6E8;color:var(--ink);font:400 15px/1.4 Inter,sans-serif}img{display:block;max-width:100%}
+.page{max-width:1120px;margin:auto;padding:40px 24px 100px}
+h1{font:500 56px/.95 DIN;margin:0 0 12px;letter-spacing:-.01em}
+h2{font:500 36px/1 DIN;margin:72px 0 6px;padding-top:16px;border-top:2px solid var(--ink)}
+.sub{color:#4a4a4f;max-width:780px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.box{background:#fff;border-radius:22px;padding:14px}.box h3{font:500 19px/1.1 DIN;margin:0 0 4px}.box p{margin:0 0 10px;font-size:13.5px;color:#4a4a4f}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.tag{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:8px;font:500 12px var(--mono)}.ok{background:#E3F1E6;color:#1d6b33}.mid{background:#FFF2D6;color:#7a5300}.no{background:#FBE4E4;color:#9b1c1c}
+/* карта */
+.mph{position:relative;height:430px;border-radius:26px;overflow:hidden;border:6px solid #111}
+.mph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mph .t{position:absolute;left:14px;top:14px;font:500 22px DIN}
+.mph .pin{position:absolute;left:34%;top:52%;padding:5px 9px 5px 24px;border-radius:12px;background:#fff;font-size:12px;font-weight:600;box-shadow:0 2px 10px #0003}
+.mph .pin::before{content:'';position:absolute;left:7px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--r);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--r)}
+.mph svg{position:absolute;inset:0;width:100%;height:100%}
+.mph .sh{position:absolute;left:0;right:0;bottom:0;padding:12px 14px 14px;border-radius:18px 18px 0 0;background:#fff}
+.mph .sh b{font:500 18px DIN}.dark .sh{background:#1C1C1E;color:#fff}.dark .t{color:#fff}.dark .pin{background:#2c2c2f;color:#fff}
+/* шрифт */
+.tp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.spec{background:#fff;border-radius:22px;padding:18px}
+.spec .a{font:500 40px/1 DIN}.spec .b{font:500 40px/1 DIN;text-transform:uppercase}
+/* метафоры */
+.shape{height:150px;margin:6px 0 4px;position:relative}
+.s-ticket{height:120px;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 1px #e5dece;-webkit-mask:radial-gradient(circle at 0 62%,#0000 11px,#000 11.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 62%,#0000 11px,#000 11.5px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 62%,#0000 11px,#000 11.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 62%,#0000 11px,#000 11.5px) right/51% 100% no-repeat;position:relative}
+.s-ticket::after{content:'';position:absolute;left:16px;right:16px;top:62%;border-top:2px dashed #d9d1c1}
+.s-window{height:130px;border-radius:44px 44px 12px 12px;background:#DCE5E9;box-shadow:inset 0 0 0 8px #fff,0 0 0 1px #ddd}
+.s-wagon{height:110px;border-radius:22px 22px 8px 8px;background:var(--r);position:relative;margin-top:10px}
+.s-wagon::before{content:'';position:absolute;left:14px;right:14px;top:16px;height:36px;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 44px);border-radius:8px;opacity:.9}
+.s-wagon::after{content:'';position:absolute;left:30px;right:30px;bottom:-12px;height:24px;background:radial-gradient(circle,#1C1C1E 10px,transparent 11px) 0 0/50px 24px repeat-x}
+.s-sign{height:70px;margin-top:30px;background:#1C5FA8;color:#fff;border-radius:10px;clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%);display:flex;align-items:center;padding-left:16px;font:500 20px DIN}
+.s-plate{height:110px;margin-top:16px;border-radius:14px;background:#2A2A2D;color:#F2F2F3;display:grid;place-items:center;font:500 30px DIN;box-shadow:inset 0 0 0 3px #2A2A2D,inset 0 0 0 5px #8a8a8f}
+.s-edge{height:120px;border-radius:16px 16px 0 0;background:#fff;box-shadow:inset 0 0 0 1px #e3e3e6;border-bottom:12px solid #F2C230;position:relative}
+.s-edge::after{content:'';position:absolute;left:0;right:0;bottom:-12px;height:12px;background:repeating-linear-gradient(90deg,transparent 0 18px,#1C1C1E22 18px 20px)}
+.s-sema{display:flex;gap:10px;align-items:center;margin-top:34px}.s-sema span{width:44px;height:44px;border-radius:50%;background:#2A2A2D;box-shadow:inset 0 0 0 6px #2A2A2D}.s-sema .g{background:#2EB872}.s-sema .y{background:#F2C230}.s-sema .rr{background:var(--r)}
+.s-buf{display:flex;justify-content:space-between;margin-top:30px;padding:0 6px}.s-buf span{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#fafafa 0 8px,#cfcfd3 9px,#f2f2f3 16px,#a5a5aa 26px,#e9e9eb 34px,#8d8d92 36px)}
+/* минуты */
+.mm{height:150px;display:grid;place-items:center;position:relative}
+.clock{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--r) 0 72deg,#eee 72deg);display:grid;place-items:center;position:relative}
+.clock::after{content:'';position:absolute;inset:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #e3e3e6}
+.clock b{position:relative;z-index:1;font:500 34px/1 DIN;text-align:center}.clock small{display:block;font:400 11px Inter;color:var(--mute)}
+.ticks{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#1C1C1E 0 1deg,transparent 1deg 30deg);-webkit-mask:radial-gradient(circle,transparent 52px,#000 53px 58px,transparent 59px);mask:radial-gradient(circle,transparent 52px,#000 53px 58px,transparent 59px)}
+.travel{width:100%;background:var(--paper);border-radius:14px;padding:12px;box-shadow:inset 0 0 0 1px #e5dece}
+.travel .row{display:flex;justify-content:space-between;align-items:baseline}.travel b{font:500 22px DIN}
+.line{display:flex;align-items:center;width:100%}.line i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--ink);flex:none}.line i.r{background:var(--r);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--r)}.line span{flex:1;height:3px;background:var(--ink)}
+.segs{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;width:100%}.segs span{height:26px;border-radius:4px;background:#e6e6e8}.segs span.on{background:var(--r)}
+.punch{display:flex;gap:6px}.punch span{width:22px;height:22px;border-radius:50%;background:#E6E6E8;box-shadow:inset 0 2px 3px #0002}
+.flap{display:flex;gap:3px}.flap span{width:44px;height:60px;border-radius:6px;background:#1C1C1E;color:#fff;display:grid;place-items:center;font:500 36px DIN;position:relative}.flap span::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
+</style></head><body><div class="page">
+<h1>Карта, шрифт, метафоры, минуты</h1>
+<p class="sub">Четыре темы из обсуждения, на тех же материалах музея.</p>
+
+<h2>1. Цвет карты</h2>
+<p class="sub">Сейчас тёплый бежевый спорит с белым прохладным интерфейсом. Всё одной светлоты, выбранное место не выделяется, красной точке не на чем звучать. Ниже одна и та же карта в шести гаммах с одинаковым интерфейсом.</p>
+<div class="grid">
+<div class="box"><h3>1. Тёплая печать</h3><p>Как сейчас. Красиво само по себе, но «из другого продукта».</p><div class="mph"><img src="img/mapc-1.webp" alt=""><span class="t">Карта музея</span><span class="pin">Эр-791-81 · № 5</span><div class="sh"><b>До Эр-791-81</b></div></div><span class="tag mid">точка тонет</span></div>
+<div class="box"><h3>2. Холодная бумага</h3><p>Нейтральный светло-серый, как план в приложении, но с остатком зелени. Красный звучит.</p><div class="mph"><img src="img/mapc-2.webp" alt=""><span class="t">Карта музея</span><span class="pin">Эр-791-81 · № 5</span><div class="sh"><b>До Эр-791-81</b></div></div><span class="tag ok">преемственность</span></div>
+<div class="box"><h3>3. Фокус на корпусе</h3><p>Район серый, выбранный корпус в цвете. Цвет становится навигацией: «ты здесь, идём сюда».</p><div class="mph"><img src="img/mapc-3.webp" alt=""><span class="t">Карта музея</span><span class="pin">Эр-791-81 · № 5</span><div class="sh"><b>До Эр-791-81</b></div></div><span class="tag ok">рекомендую</span></div>
+<div class="box"><h3>4. Графит</h3><p>Тёмная карта для тёмной темы и полутёмных залов. Маршрут красным видно издалека.</p><div class="mph dark"><img src="img/mapc-4.webp" alt=""><span class="t">Карта музея</span><span class="pin">Эр-791-81 · № 5</span><div class="sh"><b>До Эр-791-81</b></div></div><span class="tag mid">как режим</span></div>
+<div class="box"><h3>5. Синька</h3><p>Чертёж, отсылка к фонам App Store. Хорош для раздела «Как устроено», холоден для навигации.</p><div class="mph"><img src="img/mapc-5.webp" alt=""><span class="t" style="color:#fff">Карта музея</span><span class="pin">Эр-791-81 · № 5</span><div class="sh"><b>До Эр-791-81</b></div></div><span class="tag mid">для разделов</span></div>
+<div class="box"><h3>6. Графит и бумага</h3><p>Бренд-монохром: чёрно-белая печать, красный — только маршрут и точка.</p><div class="mph"><img src="img/mapc-6.webp" alt=""><span class="t">Карта музея</span><span class="pin">Эр-791-81 · № 5</span><div class="sh"><b>До Эр-791-81</b></div></div><span class="tag ok">самый строгий</span></div>
+</div>
+
+<h3 style="font:500 26px DIN;margin:40px 0 6px">Под красноватый</h3>
+<p class="sub">Отсылка к розоватой главной приложения, но без градиента. Чтобы точка не утонула, маршрут и точка — насыщенный красный, а фон — только тень красного.</p>
+<div class="grid">
+<div class="box"><h3>7. Розоватая бумага</h3><p>Холодная бумага с лёгким розовым тоном. Тихо и узнаваемо, точку видно.</p><div class="mph"><img src="img/mapc-7.webp" alt=""><span class="t">Карта музея</span><span class="pin">Эр-791-81 · № 5</span><div class="sh"><b>До Эр-791-81</b></div></div><span class="tag ok">мягкий вариант</span></div>
+<div class="box"><h3>8. Красный дуотон</h3><p>Вся карта в оттенках бренда. Ярко и фирменно, но красная точка начинает сливаться.</p><div class="mph"><img src="img/mapc-8.webp" alt=""><span class="t">Карта музея</span><span class="pin">Эр-791-81 · № 5</span><div class="sh"><b>До Эр-791-81</b></div></div><span class="tag no">точка тонет</span></div>
+<div class="box"><h3>9. Холодная + красный корпус</h3><p>Район холодно-серый, выбранный корпус в красноватом тоне. Цвет = «куда идём».</p><div class="mph"><img src="img/mapc-9.webp" alt=""><span class="t">Карта музея</span><span class="pin">Эр-791-81 · № 5</span><div class="sh"><b>До Эр-791-81</b></div></div><span class="tag ok">рекомендую</span></div>
+</div>
+<p class="sub" style="margin-top:16px">Предложение: основа — 2 «холодная бумага», при выборе корпуса включается 3 «фокус». Графит — тёмная тема. Текущие тёплые варианты «Гуашь» и «Офорт» остаются для иллюстраций, а не для навигации.</p>
+
+<h2>2. Шрифт и уход от капса</h2>
+<p class="sub">В заголовках приложения — корпоративный шрифт РЖД RussianRail G Pro: он лежит в установочном файле Android вместе с DIN PT. В карточках поездов — DIN PT. Капс делал экран «кричащим». Предложение: те же шрифты, но заголовки строчными, капс оставить только мелким моноширинным подписям.</p>
+<div class="tp">
+<div class="spec"><p class="mono" style="color:var(--mute)">Было</p><div class="b">Исследуй музей онлайн</div><div class="b" style="font-size:24px;margin-top:14px">Пассажирский паровоз С 68</div><div class="b" style="font-size:18px;margin-top:14px">Экскурсии недели</div></div>
+<div class="spec"><p class="mono" style="color:var(--mute)">Стало</p><div class="a">Исследуй музей онлайн</div><div style="margin-top:14px"><span style="color:var(--mute);font:400 16px Inter">Пассажирский паровоз</span><div class="a" style="font-size:44px">С.68</div></div><div class="a" style="font-size:22px;margin-top:10px">Экскурсии недели</div><p class="mono" style="color:var(--mute);margin:10px 0 0">№ 3 · Историческая экспозиция</p></div>
+</div>
+<p class="sub" style="margin-top:14px">Нужно уточнить у музея лицензию на RussianRail G Pro для веба. Если её нет — заголовки DIN PT, он есть у нас и в приложении. В образцах выше DIN PT.</p>
+
+<h2>3. Метафоры: форма карточек</h2>
+<p class="sub">Метафора работает, когда за формой стоит смысл. Здесь у каждой формы своя роль, а не одна форма на всё.</p>
+<div class="grid">
+<div class="box"><h3>Билет — экскурсия</h3><p>Надрезы и перфорация. Экскурсия — это поездка, у неё есть время в пути.</p><div class="shape"><div class="s-ticket"></div></div></div>
+<div class="box"><h3>Вагонное окно — фото</h3><p>Скруглённый верх и рамка. Фото экспоната «смотришь из окна».</p><div class="shape"><div class="s-window"></div></div></div>
+<div class="box"><h3>Вагон — картотека</h3><p>Сохранённый экспонат — вагон с окнами и колёсами, их сцепляют в состав.</p><div class="shape"><div class="s-wagon"></div></div></div>
+<div class="box"><h3>Указатель — маршрут</h3><p>Табличка со стрелкой, как на вокзале. Шаги маршрута и «следующая остановка».</p><div class="shape"><div class="s-sign">→ Паровозное депо</div></div></div>
+<div class="box"><h3>Номерная табличка — № на плане</h3><p>Тёмная табличка с двойной окантовкой, как на борту локомотива. Только для номера.</p><div class="shape"><div class="s-plate">№ 05</div></div></div>
+<div class="box"><h3>Край платформы — нижняя панель</h3><p>Жёлтая линия и плиты по краю закреплённой панели. «Не заходите за линию» — граница экрана.</p><div class="shape"><div class="s-edge"></div></div></div>
+<div class="box"><h3>Светофор — статусы</h3><p>Зелёный — пройдено, жёлтый — сейчас, красный — закрыто. Для квеста и залов.</p><div class="shape"><div class="s-sema"><span class="g"></span><span class="y"></span><span class="rr"></span><span></span></div></div></div>
+<div class="box"><h3>Буфера — назад и дальше</h3><p>Две круглые кнопки из шлифованного металла, как у Impact. Листалка глав и соседних экспонатов.</p><div class="shape"><div class="s-buf"><span></span><span></span></div></div></div>
+</div>
+
+<h2>4. Минуты экскурсии</h2>
+<p class="sub">Сейчас — красный кружок «12 мин». Его оставляем как знак, но можно рассказывать больше, чем число.</p>
+<div class="grid">
+<div class="box"><h3>Вокзальные часы</h3><p>Круг с делениями, красный сектор — длительность. Тот же круг из приложения, только с циферблатом.</p><div class="mm"><div class="clock"><span class="ticks"></span><b>12<small>мин</small></b></div></div></div>
+<div class="box"><h3>Время в пути</h3><p>Поле билета: «Отправление — Прибытие — В пути». Говорит, откуда и куда.</p><div class="mm"><div class="travel"><div class="row"><span class="mono" style="color:var(--mute)">Вход → Депо</span><span class="mono" style="color:var(--mute)">в пути</span></div><div class="row"><b>6 остановок</b><b style="color:var(--r)">12 мин</b></div></div></div></div>
+<div class="box"><h3>Линия маршрута</h3><p>Время раскладывается по остановкам, как ветка метро. Видно, где задержишься дольше.</p><div class="mm"><div style="width:100%"><div class="line"><i></i><span></span><i></i><span style="flex:2"></span><i></i><span></span><i class="r"></i></div><div style="display:flex;justify-content:space-between;margin-top:8px" class="mono"><span>0</span><span>3</span><span>9</span><span>12 мин</span></div></div></div></div>
+<div class="box"><h3>Шпалы-минуты</h3><p>12 шпал — 12 минут. Пройденные краснеют, если экскурсия начата.</p><div class="mm"><div style="width:100%"><div class="segs"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p class="mono" style="color:var(--mute);margin:8px 0 0">4 из 12 мин</p></div></div></div>
+<div class="box"><h3>Компостер</h3><p>Каждая отметка — пробитая дырка в билете: 1 = 2 минуты. Тактильно и смешно.</p><div class="mm"><div><div class="punch"><span></span><span></span><span></span><span></span><span></span><span></span></div><p class="mono" style="color:var(--mute);margin:10px 0 0">12 мин · 6 отметок</p></div></div></div>
+<div class="box"><h3>Табло</h3><p>Перекидные цифры. Для «Экскурсии недели» на главной — живое ощущение вокзала.</p><div class="mm"><div class="flap"><span>1</span><span>2</span><span style="background:var(--r);font-size:16px">мин</span></div></div></div>
+</div>
+<p class="sub" style="margin-top:16px">Число остановок и разбивку по минутам нужно брать из данных экскурсий музея — в примерах цифры условные. В карточке: круг-часы как значок, «время в пути» в самой экскурсии, шпалы — прогресс прослушивания.</p>
+</div></body></html>

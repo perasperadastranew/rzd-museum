@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Гид РЖД-музея · шесть направлений</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Inter;src:url(img/inter-cyrillic-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Inter;src:url(img/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
+@font-face{font-family:DIN;src:url(img/din-pt-medium.otf);font-weight:500}
+@font-face{font-family:DIN;src:url(img/din-pt-regular.otf);font-weight:400}
+:root{--red:#C60C30;--ink:#181818;--field:#F1F1F2;--mono:ui-monospace,'SF Mono',Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:#D9D9DB;color:var(--ink);font:400 15px/1.4 Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.page{max-width:1000px;margin:auto;padding:40px 24px 80px}
+.page>h1{font:500 64px/.9 DIN,Inter,sans-serif;text-transform:uppercase;margin:0 0 12px}
+.page>p{max-width:640px;margin:0 0 8px;color:#4a4b4d}
+.row{margin-top:64px}
+.row header{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:end;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:22px}
+.row header b{font:500 44px/.9 DIN,sans-serif;text-transform:uppercase}
+.row header span{color:#4a4b4d;max-width:560px}
+.row header i{font:400 12px var(--mono);font-style:normal;color:#6b6d70;grid-column:1/-1}
+.pair{display:flex;gap:28px;flex-wrap:wrap}
+.ph{width:390px;height:844px;flex:none;border:10px solid #111;border-radius:46px;overflow:hidden;position:relative;background:#fff}
+.sc{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
+.cap{font:400 12px var(--mono);color:#6b6d70;margin:8px 0 0 20px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.din{font-family:DIN,Inter,sans-serif;font-weight:500;text-transform:uppercase}
+.tabs{position:sticky;bottom:0;display:flex;justify-content:space-around;padding:12px 0 22px;font-size:11px;z-index:5}
+img{display:block;max-width:100%}
+
+/* 1 ТАБЛО */
+.t{background:#0E0E0F;color:#EDEDED;min-height:100%}
+.t .bar{display:flex;justify-content:space-between;align-items:stretch;height:54px;border-bottom:1px solid #2a2a2c}
+.t .bar img{height:30px;margin:12px 14px;filter:invert(1) grayscale(1) brightness(1.6)}
+.t .bar a{background:var(--red);color:#fff;display:flex;align-items:center;padding:0 18px;font-weight:500}
+.t .hd{display:flex;justify-content:space-between;padding:14px 14px 8px;color:#8a8b8e}
+.flap{display:flex;gap:3px;padding:0 14px}
+.flap span{flex:1;height:64px;display:grid;place-items:center;background:#1D1D1F;border-radius:3px;font:500 44px/1 DIN,sans-serif;position:relative;color:#fff}
+.flap span::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#0E0E0F}
+.flap.red span{background:var(--red)}
+.t .board{margin:18px 0 0;border-top:1px solid #2a2a2c}
+.t .board div{display:grid;grid-template-columns:44px 1fr auto;gap:10px;padding:12px 14px;border-bottom:1px solid #2a2a2c;align-items:baseline}
+.t .board b{font-weight:400;font-size:16px}
+.t .board .n{font:500 18px DIN,sans-serif;color:#F2B233}
+.t .board .z{font:400 11px var(--mono);color:#8a8b8e;text-transform:uppercase}
+.t .board .on{background:var(--red)}.t .board .on .n,.t .board .on .z{color:#fff}
+.t .now{display:flex;justify-content:space-between;align-items:center;margin:18px 14px;padding:12px 14px;border:1px solid #F2B233;color:#F2B233}
+.t .tabs{background:#0E0E0F;color:#77797c;border-top:1px solid #2a2a2c}.t .tabs b{color:#fff;font-weight:500}
+.t .photo{position:relative}.t .photo img{width:100%;aspect-ratio:1.35;object-fit:cover;filter:grayscale(.2)}
+.t .params{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:14px}
+.t .params div span{display:block;font:500 34px/56px DIN,sans-serif;text-align:center;background:#1D1D1F;border-radius:3px;position:relative}
+.t .params div span::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#0E0E0F}
+.t .params small{display:block;margin-top:6px;color:#8a8b8e;font:400 11px var(--mono);text-transform:uppercase}
+.t .go{display:grid;grid-template-columns:2fr 1fr;gap:3px;padding:0 14px}
+.t .go a{padding:18px 14px;background:var(--red);font-weight:500}.t .go a+a{background:#1D1D1F}
+
+/* 2 КАТАЛОГ */
+.c{background:#ECECEC;min-height:100%}
+.c .sale{display:flex;gap:10px;padding:10px 14px;background:#fff;font:600 10px/1.2 Inter;text-transform:uppercase}.c .sale em{color:#E8513F;font-style:normal}
+.c .nav{display:grid;grid-template-columns:auto 1fr;align-items:center;background:#fff;border-top:1px solid #e3e3e3;padding:8px 14px}
+.c .nav img{height:30px}
+.c .nav div{display:flex;justify-content:flex-end;gap:6px;font:600 11px Inter;text-transform:uppercase}
+.c .nav div span{padding:12px 12px}.c .nav div .on{background:#E8513F;color:#fff;border-radius:50%/50%;padding:14px 18px}
+.c .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px}
+.c .filters span{background:#fff;padding:13px 12px;font:600 10px Inter;text-transform:uppercase;color:#8d8d8d;display:flex;justify-content:space-between;border-radius:4px}
+.c .filters .on{color:var(--ink);outline:1px solid #9a9a9a}
+.c .count{display:flex;align-items:baseline;gap:16px;padding:6px 14px 12px;background:#fff;margin:0 0 8px}
+.c .count b{font:600 38px Inter;letter-spacing:-.02em}.c .count span{font:600 10px Inter;text-transform:uppercase}.c .count .r{color:#E8513F}
+.c .feat{position:relative;margin:0 8px 8px;height:440px;background:#131313;overflow:hidden;border-radius:4px}
+.c .feat .big{position:absolute;left:-12px;bottom:-30px;font:400 250px/.8 DIN,sans-serif;color:#E9E2D9;letter-spacing:-.04em}
+.c .feat img{position:absolute;right:-60px;bottom:60px;width:330px;mix-blend-mode:screen;opacity:.55;filter:grayscale(1)}
+.c .card{position:absolute;left:12px;top:12px;width:210px;background:#fff;padding:12px;border-radius:3px}
+.c .card small{font:600 9px Inter;text-transform:uppercase}.c .card h3{margin:4px 0 10px;font:600 18px Inter;text-transform:uppercase}
+.c .card p{display:flex;justify-content:space-between;margin:0;padding:5px 0;border-bottom:1px solid #222;font:600 9px Inter;text-transform:uppercase}
+.c .card .no{display:flex;justify-content:flex-end;align-items:baseline;gap:6px;margin:10px 0}.c .card .no b{font:500 26px Inter}
+.c .pills{display:flex;gap:4px}.c .pills span{background:#E8513F;color:#fff;border-radius:20px;padding:5px 9px;font:600 9px Inter;text-transform:uppercase}
+.c .peach{margin:0 8px 8px;background:#F2D7BF;height:250px;position:relative;overflow:hidden;border-radius:4px}
+.c .peach .big{position:absolute;left:10px;bottom:-24px;font:500 190px/.8 DIN,sans-serif;letter-spacing:-.05em}
+.c .peach .card{left:auto;right:12px}
+.c .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 8px 8px}
+.c .cats a{background:#fff;border-radius:4px;padding:6px;height:104px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;position:relative;overflow:hidden}
+.c .cats a img{width:120%;max-width:none;margin-left:-10%}
+.c .cats .on{background:#E8513F;color:#fff}.c .cats .on img{filter:brightness(0) invert(1)}
+.c .tabs{background:#fff;color:#8d8d8d}.c .tabs b{color:#E8513F}
+.c .photo{margin:0 8px 8px;height:330px;background:#131313;position:relative;overflow:hidden;border-radius:4px}.c .photo>img{width:100%;height:100%;object-fit:cover;opacity:.9}
+
+/* 3 ПЛАКАТ */
+.p{background:var(--red);color:#fff;min-height:100%}
+.p .bar{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#fff;color:var(--ink)}
+.p .bar img{height:30px}.p .bar span{font:500 15px DIN;text-transform:uppercase;border-bottom:2px solid var(--red)}
+.p .rails{height:120px;background:repeating-linear-gradient(90deg,transparent 0 46px,#ffffff2e 46px 54px),linear-gradient(transparent 38px,#fff 38px 41px,transparent 41px 78px,#fff 78px 81px,transparent 81px)}
+.p .giant{font:500 128px/.8 DIN,sans-serif;text-transform:uppercase;letter-spacing:-.04em;margin:-70px 0 0 -6px;position:relative}
+.p .bw{margin-top:12px;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.25);width:100%}
+.p .say{font:500 30px/1 DIN,sans-serif;text-transform:uppercase;padding:18px 14px}
+.p .two{display:grid;grid-template-columns:1fr 1fr}
+.p .two a{padding:22px 14px;background:var(--ink);font:500 18px DIN;text-transform:uppercase}.p .two a+a{background:#fff;color:var(--ink)}
+.p .quest{background:var(--ink);padding:14px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:end}
+.p .quest b{font:500 180px/.75 DIN}
+.p .tabs{background:#fff;color:#888}.p .tabs b{color:var(--red)}
+.p.w{background:#fff;color:var(--ink)}
+.p .band{background:var(--red);color:#fff;position:relative;overflow:hidden;height:300px}
+.p .band .giant{position:absolute;right:-10px;bottom:-26px;margin:0;font-size:230px}
+.p .band img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.3)}
+.p .stats div{display:grid;grid-template-columns:150px 1fr;align-items:end;border-bottom:2px solid var(--ink);padding:12px 14px}
+.p .stats b{font:500 64px/.8 DIN}.p .stats span{font:400 11px var(--mono);text-transform:uppercase}
+
+/* 4 БИЛЕТ */
+.b{background:#E7E2D6;min-height:100%;padding-bottom:10px}
+.b .bar{display:flex;justify-content:space-between;align-items:center;padding:14px}.b .bar img{height:30px}
+.b .bar span{font:400 11px var(--mono);border:1px solid var(--ink);padding:6px 8px}
+.tk{margin:8px 12px;background:#FBF9F3;position:relative;box-shadow:0 1px 0 #0001}
+.tk .top{background:var(--red);color:#fff;padding:10px 14px;display:flex;justify-content:space-between}
+.tk .f{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #d8d2c4}
+.tk .f div{padding:10px 14px;border-bottom:1px solid #d8d2c4}.tk .f div:nth-child(odd){border-right:1px solid #d8d2c4}
+.tk .f small{display:block;font:400 10px var(--mono);text-transform:uppercase;color:#7c776b}
+.tk .f b{font-weight:400;font-size:18px;letter-spacing:-.01em}
+.tk .f .w{grid-column:1/-1;border-right:0!important}.tk .f .w b{font-size:44px;letter-spacing:-.05em;line-height:1}
+.tk .perf{height:20px;position:relative;background:radial-gradient(circle at 0 50%,#E7E2D6 10px,transparent 10.5px),radial-gradient(circle at 100% 50%,#E7E2D6 10px,transparent 10.5px)}
+.tk .perf::after{content:'';position:absolute;left:16px;right:16px;top:50%;border-top:2px dashed #cfc8b8}
+.tk .stub{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:8px 14px 14px}
+.code{height:46px;width:150px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px)}
+.tk .stub a{background:var(--ink);color:#fff;padding:12px 14px;font-weight:500}
+.stamp{position:absolute;right:16px;top:58px;width:92px;height:92px;border:2px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;transform:rotate(-12deg);font:500 12px/1.1 DIN;text-transform:uppercase}
+.stamp b{font-size:30px;display:block}
+.b .stack{margin:0 24px;height:16px;background:#F4F1E8;border-bottom:1px solid #d8d2c4}.b .stack+.stack{margin:0 36px;background:#EEEAE0}
+.b .old{margin:16px 12px;display:grid;grid-template-columns:120px 1fr;gap:12px;background:#FBF9F3;padding:10px}
+.b .old img{width:100%;height:100%;object-fit:cover}
+.b .tabs{background:#FBF9F3;color:#7c776b}.b .tabs b{color:var(--red)}
+.tk .ph-img{width:100%;aspect-ratio:1.6;object-fit:cover}
+
+/* 5 ЧЕРТЁЖ */
+.d{background:#DDE3E8;min-height:100%;color:#1E2A35;background-image:linear-gradient(#c6d0d9 1px,transparent 1px),linear-gradient(90deg,#c6d0d9 1px,transparent 1px);background-size:13px 13px}
+.d .bar{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#DDE3E8;border-bottom:1px solid #1E2A35}.d .bar img{height:30px;filter:grayscale(1)}
+.d .bar span{font:400 11px var(--mono);color:var(--red)}
+.d .sheet{position:relative;height:330px;margin:12px;border:1px solid #1E2A35}
+.d .sheet img{position:absolute;left:6%;top:16%;width:88%;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply}
+.d .sheet svg{position:absolute;inset:0;width:100%;height:100%}
+.d .sheet .lb{position:absolute;font:400 10px var(--mono);text-transform:uppercase;background:#DDE3E8;padding:2px 4px;border:1px solid #1E2A35}
+.d .poi{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--red)}
+.d h2{margin:6px 12px 0;font:200 64px/.9 Inter;letter-spacing:-.05em}
+.d .note{margin:8px 12px 0;font:400 12px var(--mono)}
+.d .block{margin:14px 12px;display:grid;grid-template-columns:1.3fr 1fr 1fr;border:1px solid #1E2A35;background:#E6EBEF}
+.d .block div{padding:7px 8px;border-right:1px solid #1E2A35;border-bottom:1px solid #1E2A35}
+.d .block div:nth-child(3n){border-right:0}
+.d .block small{display:block;font:400 9px var(--mono);text-transform:uppercase;color:#5c6b78}
+.d .block b{font:400 17px Inter}
+.d .block .r{background:var(--red);color:#fff}.d .block .r small{color:#ffffffb0}
+.d .act{display:grid;grid-template-columns:1fr 1fr;margin:0 12px;border:1px solid #1E2A35}
+.d .act a{padding:14px 10px;font:400 12px var(--mono);text-transform:uppercase}.d .act a:first-child{background:#1E2A35;color:#fff}
+.d .tabs{background:#DDE3E8;border-top:1px solid #1E2A35;color:#5c6b78}.d .tabs b{color:var(--red)}
+
+/* 6 ПАСПОРТ */
+.k{background:#E9E8E5;min-height:100%;position:relative}
+.k .top{display:flex;justify-content:space-between;align-items:center;padding:14px}
+.k .top i{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal}
+.k .title{padding:0 16px}.k .title b{display:block;font:400 40px/1 Inter;letter-spacing:-.045em}.k .title span{font:400 40px/1 Inter;letter-spacing:-.045em;color:#A4A3A0}
+.k .stage{position:relative;height:250px;overflow:hidden}
+.k .yr{position:absolute;left:-8px;top:6px;font:500 190px/.8 DIN;letter-spacing:-.04em;color:#D6D4CF;white-space:nowrap}
+.k .stage img{position:absolute;left:2%;bottom:6px;width:96%}
+.k .poi{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--red)}
+.k .sheet{background:#fff;border-radius:26px 26px 0 0;padding:18px 16px 120px;position:relative}
+.k .specs{display:grid;grid-template-columns:repeat(4,1fr)}
+.k .specs div{padding:0 8px;border-left:1px solid #e2e1dd}.k .specs div:first-child{padding-left:0;border:0}
+.k small{display:block;color:#A4A3A0;font-size:12px}
+.k .specs b{font:400 17px/1.15 Inter;letter-spacing:-.02em}
+.k .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.k .two b{font:400 17px/1.2 Inter}
+.k .hist{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 10px}.k .hist b{font:400 18px Inter}
+.k .chs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k .ch{background:#F1F0ED;border-radius:18px;padding:14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.k .ch b{font:500 26px/1 DIN}.k .ch p{margin:6px 0 0;color:#6b6a66;font-size:14px;line-height:1.25}
+.k .ch .src{font:400 10px var(--mono);text-transform:uppercase;color:#8d8c88}
+.k .dock{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 56px 140px;gap:8px;align-items:center;padding:12px 16px 26px;background:linear-gradient(transparent,#fff 30%)}
+.k .dock b{font:400 34px/1 Inter;letter-spacing:-.04em}.k .dock b span{font-size:15px;color:#8d8c88;letter-spacing:0}
+.k .dock i{height:52px;border-radius:14px;background:#F1F0ED;display:grid;place-items:center;font-style:normal;font-size:20px}
+.k .dock a{height:52px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:500}
+.k2{background:#262626;color:#EDEDED;min-height:100%}
+.k2 .card{background:#E9E8E5;color:var(--ink);border-radius:0 0 26px 26px;padding:0 0 18px;position:relative}
+.k2 .card .stage{height:190px}
+.k2 .card .yr{color:#D6D4CF}
+.k2 .notch{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);width:76px;height:34px;background:#E9E8E5;border-radius:0 0 22px 22px;display:grid;place-items:center;font-size:14px}
+.k2 .meta{display:grid;grid-template-columns:1fr 1fr;padding:0 16px;gap:8px}
+.k2 .meta small{color:#8d8c88}.k2 .meta b{font:400 16px var(--mono);letter-spacing:.02em}
+.k2 .story{padding:44px 16px 30px}
+.k2 .yr2{font:400 64px/.9 var(--mono);letter-spacing:-.03em}
+.k2 .ttl{font:400 22px/1.1 var(--mono);text-transform:uppercase;margin:8px 0 0}
+.k2 .lbl{display:grid;grid-template-columns:96px 1fr;gap:14px;margin-top:22px;align-items:start}
+.k2 .lbl small{color:#8d8c88;font-size:11px;line-height:1.3}
+.k2 .lbl p{margin:0;font-size:15px;line-height:1.45;color:#d9d9d9}
+.k2 .ring{width:96px;height:96px;border:1px solid #EDEDED;border-radius:50%;display:grid;place-items:center;font-size:13px;margin:24px 0 0 auto}
+.k2 .pc{margin-top:22px}.k2 .pc img{width:100%;border-radius:4px}
+.k2 .grey{color:#6f6f6f}
+</style></head><body><div class="page">
+<h1>Гид: шесть направлений</h1>
+<p>Один сценарий — главная и экспонат Эр-791-81, № 5 на плане — в шести разных языках. Фото и модели настоящие, номера и залы взяты из плана музея. Внутри каждого телефона можно прокручивать.</p>
+<p class="mono" style="color:#6b6d70">Текущее направление «Путь» → <a href="../mobile.html" style="text-decoration:underline">/put/mobile.html</a></p>
+
+<!-- 1 -->
+<section class="row"><header><b>01 Табло</b><span>Гид как вокзальное табло отправлений. Экспонаты — это рейсы от входа, номер на плане светится жёлтым, название набрано разрезными «перекидными» плитками. Тёмный экран хорошо работает в полутёмных залах.</span><i>Сильное: сразу «железная дорога». Риск: тёмный интерфейс в светлом корпусе.</i></header>
+<div class="pair"><div><div class="ph"><div class="sc t">
+<div class="bar"><img src="img/museum-logo.svg" alt=""><a>Билеты</a></div>
+<div class="hd mono"><span>Отправление от входа</span><span>23 экспоната</span></div>
+<div class="flap"><span>Э</span><span>р</span><span>-</span><span>7</span><span>9</span><span>1</span><span>-</span><span>8</span><span>1</span></div>
+<div class="hd mono" style="padding-top:10px"><span style="color:#F2B233">№ 05 · паровозное депо</span><span>паровоз в разрезе</span></div>
+<div class="go" style="margin-top:6px"><a>Маршрут к № 05 →</a><a>Слушать</a></div>
+<div class="board">
+<div><span class="n">01</span><b>Царскосельская дорога</b><span class="z">Вход</span></div>
+<div><span class="n">02</span><b>Вагон № 3249</b><span class="z">Истор.</span></div>
+<div><span class="n">03</span><b>С.68</b><span class="z">Истор.</span></div>
+<div><span class="n">04</span><b>Вагон-салон КВЖД</b><span class="z">Истор.</span></div>
+<div class="on"><span class="n">05</span><b>Эр-791-81</b><span class="z">Депо</span></div>
+<div><span class="n">13</span><b>Поворотный круг</b><span class="z">Круг</span></div>
+<div><span class="n">15</span><b>П36-0251</b><span class="z">Послевоен.</span></div>
+<div><span class="n">17</span><b>«Красная стрела»</b><span class="z">Пассаж.</span></div>
+</div>
+<div class="now mono"><span>Сейчас звучит · Внутри котла</span><span>▶</span></div>
+<div class="tabs"><b>Гид</b><span>Карта</span><span>Экспозиция</span><span>Аудио</span><span>Картотека</span></div>
+</div></div><p class="cap">главная</p></div>
+<div><div class="ph"><div class="sc t">
+<div class="bar"><img src="img/museum-logo.svg" alt=""><a>Билеты</a></div>
+<div class="photo"><img src="img/er-hall.webp" alt=""></div>
+<div class="hd mono"><span>На плане</span><span>Современный корпус · депо</span></div>
+<div class="flap red" style="width:60%"><span>№</span><span>0</span><span>5</span></div>
+<div style="padding:16px 14px 0"><div style="font:400 44px/.95 Inter;letter-spacing:-.05em">Эр-791-81</div><div class="mono" style="color:#8a8b8e;margin-top:8px">Грузовой паровоз в разрезе</div></div>
+<div class="params"><div><span>1955</span><small>построен в Познани</small></div><div><span>5</span><small>пар сцепных колёс</small></div><div><span>2012</span><small>сделан разрез</small></div></div>
+<div class="go"><a>Маршрут к № 05 →</a><a>3D</a></div>
+<div class="board" style="margin-top:14px">
+<div><span class="n">1955</span><b>Из Познани на Октябрьскую дорогу</b><span class="z">→</span></div>
+<div class="on"><span class="n">2012</span><b>Что скрывает обшивка</b><span class="z">→</span></div>
+<div><span class="n">2016</span><b>Как машина стала музейным портретом</b><span class="z">→</span></div></div>
+<div class="tabs"><span>Гид</span><span>Карта</span><b>Экспозиция</b><span>Аудио</span><span>Картотека</span></div>
+</div></div><p class="cap">экспонат</p></div></div></section>
+
+<!-- 2 -->
+<section class="row"><header><b>02 Каталог</b><span>По рефу ParaType: плотные поля-фильтры, крупный счётчик, витринные панели с огромным обрезанным названием и белой карточкой-паспортом поверх. Красный — только активные состояния и метки.</span><i>Сильное: каталог читается как витрина, легко масштабировать на 173 экспоната. Риск: меньше «железной дороги».</i></header>
+<div class="pair"><div><div class="ph"><div class="sc c">
+<div class="sale"><em>Демо</em><span>Аудиогид «Внутри котла» · 0:21</span></div>
+<div class="nav"><img src="img/museum-logo.svg" alt=""><div><span>Гид</span><span class="on">Каталог</span><span>Карта</span></div></div>
+<div class="filters"><span class="on">Весь музей <i>▾</i></span><span>Тип <i>▾</i></span><span>Есть 3D <i>▾</i></span><span>Аудио <i>▾</i></span></div>
+<div class="count"><b>23</b><span class="r">По номеру</span><span>По залам</span></div>
+<div class="feat"><img src="img/steam-locomotive.webp" alt=""><div class="big">С.68</div>
+<div class="card"><small>Пассажирский паровоз</small><h3>С.68</h3><p><span>Год постройки</span><span>1917</span></p><p><span>Зал</span><span>Историч.</span></p><p><span>Вид из прохода</span><span>есть</span></p><div class="no"><small>на плане</small><b>№ 3</b></div><div class="pills"><span>3D</span><span>Колёса</span><span>Квест</span></div></div></div>
+<div class="peach"><div class="big">ЭР</div><div class="card"><small style="color:#E8513F">В разрезе</small><h3>Эр-791-81</h3><p><span>Построен</span><span>1955</span></p><div class="no"><small>на плане</small><b>№ 5</b></div><div class="pills"><span>Аудио</span><span>3D</span></div></div></div>
+<div class="cats"><a><span>03 · 05 · 15</span><img src="img/steam-locomotive.webp" alt=""><span>Паровозы</span></a><a class="on"><span>02 · 04 · 17</span><img src="img/passenger-coach.webp" alt=""><span>Вагоны</span></a><a><span>11 · 14 · 20</span><img src="img/tank-wagon.webp" alt=""><span>Кабины</span></a><a><span>10 · 16 · 21</span><img src="img/museum-atlas.webp" alt=""><span>Инсталляции</span></a></div>
+<div class="tabs"><span>Гид</span><span>Карта</span><b>Экспозиция</b><span>Аудио</span><span>Картотека</span></div>
+</div></div><p class="cap">главная = витрина экспозиции</p></div>
+<div><div class="ph"><div class="sc c">
+<div class="nav"><img src="img/museum-logo.svg" alt=""><div><span>← Каталог</span></div></div>
+<div class="photo" style="margin-top:8px"><img src="img/er-hall.webp" alt="">
+<div class="card"><small>Грузовой паровоз в разрезе</small><h3>Эр-791-81</h3><p><span>Построен</span><span>1955 · Познань</span></p><p><span>Сцепных колёс</span><span>5 пар</span></p><p><span>Разрез</span><span>2012</span></p><div class="no"><small>на плане</small><b>№ 5</b></div><div class="pills"><span>Аудио</span><span>3D</span><span>Квест</span></div></div></div>
+<div class="filters"><span class="on" style="background:#E8513F;color:#fff;outline:0">Маршрут к № 5 <i>→</i></span><span class="on">Слушать <i>0:21</i></span></div>
+<div class="count"><span class="r">Описание</span><span>Параметры</span><span>В истории</span></div>
+<div style="background:#fff;margin:0 8px;padding:14px;border-radius:4px"><p class="mono" style="color:#E8513F;margin:0">2012</p><h3 style="font:600 24px/1.05 Inter;margin:6px 0 8px">Что скрывает обшивка</h3><p style="margin:0">У целого паровоза котёл выглядит как один большой цилиндр. Здесь часть стенки снята. За ней виден пучок труб.</p></div>
+<div class="cats" style="margin-top:8px"><a><span>№ 3</span><img src="img/steam-locomotive.webp" alt=""><span>С.68</span></a><a><span>№ 13</span><img src="img/steam-locomotive.webp" alt=""><span>Круг</span></a><a><span>№ 15</span><img src="img/steam-locomotive.webp" alt=""><span>П36</span></a><a><span>№ 17</span><img src="img/passenger-coach.webp" alt=""><span>Стрела</span></a></div>
+<div class="tabs"><span>Гид</span><span>Карта</span><b>Экспозиция</b><span>Аудио</span><span>Картотека</span></div>
+</div></div><p class="cap">экспонат</p></div></div></section>
+
+<!-- 3 -->
+<section class="row"><header><b>03 Плакат</b><span>Фрейм РЖД на максимум: экран целиком красный, огромный DIN прописными вылетает за край, чёрно-белое фото впечатано в красный, «рельсы и шпалы» как графика. Графит и белый — два действия.</span><i>Сильное: самый узнаваемый и смелый, хорош для юбилея. Риск: усталость от красного при долгом чтении — текст рассказа лучше вынести на белое.</i></header>
+<div class="pair"><div><div class="ph"><div class="sc p">
+<div class="bar"><img src="img/museum-logo.svg" alt=""><span>Билеты</span></div>
+<div class="rails"></div>
+<div class="giant">ЭР-<br>791-81</div>
+<img class="bw" src="img/er-hall.webp" alt="">
+<div class="say">Котёл открыт.<br><span style="opacity:.6">Смотрите, как огонь становится движением</span></div>
+<div class="two"><a>Как дойти →</a><a>Слушать</a></div>
+<div class="quest"><b>3</b><div><p class="mono" style="color:#ffffffa0;margin:0">Квест прототипа</p><p class="din" style="font-size:26px;margin:6px 0">Как устроено депо</p><p class="mono" style="margin:0">С.68 → Эр-791-81 → круг</p></div></div>
+<div class="tabs"><b>Гид</b><span>Карта</span><span>Экспозиция</span><span>Аудио</span><span>Картотека</span></div>
+</div></div><p class="cap">главная</p></div>
+<div><div class="ph"><div class="sc p w">
+<div class="bar"><img src="img/museum-logo.svg" alt=""><span>← Экспозиция</span></div>
+<div class="band"><img src="img/er-front.webp" alt=""><div class="giant">№5</div><p class="mono" style="position:absolute;left:14px;top:14px;margin:0">Современный корпус · паровозное депо</p></div>
+<div style="padding:16px 14px"><div class="din" style="font-size:64px;line-height:.85">Эр-791-81</div><p class="mono" style="margin:10px 0 0">Грузовой паровоз в разрезе</p></div>
+<div class="two"><a>Как дойти →</a><a style="background:var(--red);color:#fff">Слушать</a></div>
+<div class="stats"><div><b>1955</b><span>построен в Познани</span></div><div><b>5</b><span>пар сцепных колёс</span></div><div><b>2012</b><span>сделан разрез</span></div></div>
+<div style="padding:18px 14px"><p class="din" style="font-size:30px;line-height:1;margin:0;color:var(--red)">2012 — Что скрывает обшивка</p><p>Здесь часть стенки котла снята. За ней виден пучок труб: по ним горячие газы идут от топки к дымовой коробке.</p></div>
+<div class="tabs"><span>Гид</span><span>Карта</span><b>Экспозиция</b><span>Аудио</span><span>Картотека</span></div>
+</div></div><p class="cap">экспонат: рассказ на белом</p></div></div></section>
+
+<!-- 4 -->
+<section class="row"><header><b>04 Билет</b><span>Каждый экспонат — билет: красная шапка, поля «Отправление / Прибытие», перфорация и корешок со штрихкодом. Картотека — стопка собранных билетов. Прямая связь с архивным билетом «Красной стрелы» 1978 года.</span><i>Сильное: тёплая метафора, объединяет маршрут, архив и картотеку. Риск: много «бумажных» деталей — держать их плоскими.</i></header>
+<div class="pair"><div><div class="ph"><div class="sc b">
+<div class="bar"><img src="img/museum-logo.svg" alt=""><span>Купить билет</span></div>
+<div class="tk"><div class="top mono"><span>Гид по музею</span><span>№ 05</span></div>
+<img class="ph-img" src="img/er-platform.webp" alt="" style="background:#F1EFE8;object-fit:contain;padding:10px">
+<div class="f"><div><small>Отправление</small><b>Вход</b></div><div><small>Прибытие</small><b>№ 5 · депо</b></div><div class="w"><small>Экспонат</small><b>Эр-791-81</b></div><div><small>Корпус</small><b>Современный</b></div><div><small>Класс</small><b>В разрезе</b></div></div>
+<div class="perf"></div>
+<div class="stub"><div><div class="code"></div><p class="mono" style="margin:6px 0 0">Аудио · Внутри котла</p></div><a>Маршрут →</a></div>
+<div class="stamp"><span>на плане<b>№ 5</b></span></div></div>
+<div class="stack"></div><div class="stack"></div>
+<p class="mono" style="margin:22px 14px 6px">Экскурсии</p>
+<div class="old"><img src="img/1283-0.jpg" alt=""><div><p class="mono" style="margin:0;color:var(--red)">Билет 1978 года</p><p style="font-size:20px;line-height:1.1;margin:6px 0">Пять минут до полуночи</p><p class="mono" style="margin:0">«Красная стрела»</p></div></div>
+<div class="old"><img src="img/depot.webp" alt=""><div><p class="mono" style="margin:0;color:var(--red)">Паровозное депо</p><p style="font-size:20px;line-height:1.1;margin:6px 0">Внутри депо</p></div></div>
+<div class="tabs"><b>Гид</b><span>Карта</span><span>Экспозиция</span><span>Аудио</span><span>Картотека</span></div>
+</div></div><p class="cap">главная</p></div>
+<div><div class="ph"><div class="sc b">
+<div class="bar"><img src="img/museum-logo.svg" alt=""><span>← Картотека</span></div>
+<div class="tk"><div class="top mono"><span>Грузовой паровоз в разрезе</span><span>№ 05</span></div>
+<img class="ph-img" src="img/er-hall.webp" alt="">
+<div class="f"><div class="w"><small>Экспонат</small><b>Эр-791-81</b></div><div><small>Построен</small><b>1955, Познань</b></div><div><small>Сцепных колёс</small><b>5 пар</b></div><div><small>Разрез</small><b>2012</b></div><div><small>Зал</small><b>Паровозное депо</b></div></div>
+<div class="perf"></div>
+<div class="stub"><div><div class="code"></div><p class="mono" style="margin:6px 0 0">Сохранён в картотеку</p></div><a style="background:var(--red)">Как дойти →</a></div></div>
+<div class="tk" style="padding:14px"><p class="mono" style="margin:0;color:var(--red)">Оборот билета · 2012</p><p style="font-size:22px;line-height:1.1;margin:8px 0">Что скрывает обшивка</p><p style="margin:0">У целого паровоза котёл выглядит как один большой цилиндр. Здесь часть стенки снята.</p></div>
+<div class="tabs"><span>Гид</span><span>Карта</span><span>Экспозиция</span><span>Аудио</span><b>Картотека</b></div>
+</div></div><p class="cap">экспонат = билет в картотеке</p></div></div></section>
+
+<!-- 5 -->
+<section class="row"><header><b>05 Чертёж</b><span>Технический лист: миллиметровка, выноски моноширинным шрифтом, «точки интереса» из приложения музея, штамп чертежа как паспорт экспоната. Отсылка к штриховым чертежам в App Store.</span><i>Сильное: умно, учит устройству машины, связывает 3D и рассказ. Риск: холоднее и сложнее для детей — нужен крупный главный путь.</i></header>
+<div class="pair"><div><div class="ph"><div class="sc d">
+<div class="bar"><img src="img/museum-logo.svg" alt=""><span>● билеты</span></div>
+<div class="sheet"><img src="img/er-platform.webp" alt="">
+<svg viewBox="0 0 350 330" aria-hidden="true"><g stroke="#1E2A35" fill="none" stroke-width="1"><path d="M170 150 L240 70 H330"/><path d="M120 230 L90 290 H10"/><path d="M40 310 H310 M40 304 v12 M310 304 v12"/></g></svg>
+<span class="poi" style="left:163px;top:143px"></span><span class="lb" style="right:10px;top:56px">Котёл · разрез</span>
+<span class="poi" style="left:113px;top:223px"></span><span class="lb" style="left:10px;top:276px">5 пар колёс</span>
+<span class="lb" style="left:44%;bottom:28px;border:0;background:transparent">ЛИСТ 05 / 23</span></div>
+<h2>Эр-791-81</h2><p class="note">Грузовой паровоз · разрез котла открыт</p>
+<div class="block"><div><small>Изделие</small><b>Эр-791-81</b></div><div class="r"><small>Позиция</small><b>№ 5</b></div><div><small>Год</small><b>1955</b></div><div><small>Зал</small><b>Паровозное депо</b></div><div><small>Корпус</small><b>Соврем.</b></div><div><small>Лист</small><b>05/23</b></div></div>
+<div class="act"><a>→ Как дойти</a><a>▶ Слушать</a></div>
+<div class="tabs"><b>Гид</b><span>Карта</span><span>Экспозиция</span><span>Аудио</span><span>Картотека</span></div>
+</div></div><p class="cap">главная</p></div>
+<div><div class="ph"><div class="sc d">
+<div class="bar"><img src="img/museum-logo.svg" alt=""><span>← лист 05</span></div>
+<div class="sheet" style="height:250px"><img src="img/er-boiler.webp" alt="" style="left:0;top:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;filter:grayscale(.3)">
+<span class="poi" style="left:120px;top:100px"></span><span class="lb" style="left:142px;top:96px">Торцы труб</span>
+<span class="poi" style="left:250px;top:170px"></span><span class="lb" style="left:200px;top:196px">Дымогарные трубы</span></div>
+<div class="block" style="grid-template-columns:repeat(3,1fr)"><div><small>Построен</small><b>1955</b></div><div><small>Сцепных колёс</small><b>5 пар</b></div><div class="r"><small>Разрез</small><b>2012</b></div></div>
+<svg viewBox="0 0 366 120" style="display:block;margin:0 12px;width:calc(100% - 24px)" aria-hidden="true"><path d="M20 92V58q0-8 8-8h160l13-14h44v64h-47l-10-10H28q-8 0-8-6" fill="#E6EBEF" stroke="#1E2A35"/><path d="M200 60H50m150 10H50m150 10H50" stroke="#5c6b78" stroke-width="4"/><g stroke="#C60C30" fill="none" stroke-width="1.5"><path d="M236 70h-28M170 70H70M44 70H34V40"/></g><g font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#1E2A35"><text x="10" y="114">ДЫМ. КОРОБКА</text><text x="110" y="114">ТРУБЫ КОТЛА</text><text x="220" y="114">ТОПКА</text></g></svg>
+<p class="note" style="margin-top:10px">Газы отдают тепло воде. Пар двигает поршень, тяги передают движение ведущим колёсам.</p>
+<div class="act" style="margin-top:12px"><a>→ Маршрут к № 5</a><a>◎ В 3D</a></div>
+<div class="tabs"><span>Гид</span><span>Карта</span><b>Экспозиция</b><span>Аудио</span><span>Картотека</span></div>
+</div></div><p class="cap">экспонат</p></div></div></section>
+
+<!-- 6 -->
+<section class="row"><header><b>06 Паспорт</b><span>Карточка экспоната по рефам авто-каталогов: имя и год серым, вырезанная модель на огромном годе, паспортные поля, нижняя панель «№ на плане · в картотеку · как дойти». Вторым экраном шторка с язычком открывает историю именно этой машины — по годам, с источниками.</span><i>Сильное: карточка сразу отвечает «что, где, хочу ли дойти», а история — главная ценность. Риск: скругления в рефе — можно сделать прямыми, как в «Пути».</i></header>
+<div class="pair"><div><div class="ph"><div class="sc k">
+<div class="top"><i>←</i><span class="mono">Экспонат · № 5</span><i>♡</i></div>
+<div class="title"><b>Эр-791-81</b><span>1955</span></div>
+<div class="stage"><div class="yr">1955</div><img src="img/er-platform.webp" alt=""><span class="poi" style="left:47%;top:44%"></span></div>
+<div class="sheet">
+<div class="specs"><div><small>серия</small><b>Эр</b></div><div><small>тип</small><b>грузовой</b></div><div><small>колёса</small><b>5 пар</b></div><div><small>разрез</small><b>2012</b></div></div>
+<div class="two"><div><small>где построен</small><b>Познань, Польша</b></div><div><small>где стоит</small><b>Паровозное депо, современный корпус</b></div></div>
+<div class="hist"><b>История этой машины</b><span class="mono">4 главы</span></div>
+<div class="chs">
+<div class="ch"><div><b>1955</b><p>Из Познани — на Октябрьскую дорогу</p></div><span class="src">railgallery.ru</span></div>
+<div class="ch"><div><b>2012</b><p>Часть обшивки сняли: котёл открыт</p></div><span class="src">Дорожный экспер. завод</span></div>
+<div class="ch"><div><b>2016</b><p>Перевозка в музей у Балтийского вокзала</p></div><span class="src">фото 26.08.2016</span></div>
+<div class="ch"><div><b>2019</b><p>Паровоз попал на почтовую карточку</p></div><span class="src">АО «Марка»</span></div>
+</div></div>
+<div class="dock"><b>№ 5 <span>депо</span></b><i>♡</i><a>Как дойти</a></div>
+</div></div><p class="cap">карточка экспоната</p></div>
+<div><div class="ph"><div class="sc k k2">
+<div class="card"><div class="top"><i>←</i><span class="mono">История · № 5</span><i>▶</i></div>
+<div class="stage"><div class="yr" style="font-size:150px">1955/</div><img src="img/er-platform.webp" alt="" style="width:80%;left:10%"></div>
+<div class="meta"><div><small>серия / номер</small><b>ЭР-791-81</b></div><div style="text-align:right"><small>статус</small><b>В РАЗРЕЗЕ</b></div></div>
+<div class="notch">⌄</div></div>
+<div class="story">
+<div class="yr2">1955</div><p class="ttl">Из Познани на<br>Октябрьскую дорогу</p>
+<div class="lbl"><small>Глава 1 из 4<br>Источник: railgallery.ru</small><p>Этот Эр построили в польском городе Познань. Пять пар сцепленных колёс под котлом выдавали назначение — тянуть тяжёлые грузовые составы.</p></div>
+<div class="yr2" style="margin-top:34px">2012</div><p class="ttl">Что скрывает<br>обшивка</p>
+<div class="lbl"><small>Глава 2 из 4<br>Дорожный экспериментальный завод</small><p>В августе машину переоборудовали в демонстрационный экспонат. <span class="grey">Разрез открывает детали в их рабочем положении: за стенкой котла виден пучок труб.</span></p></div>
+<div class="ring">— Слушать</div>
+<div class="yr2" style="margin-top:20px">2019</div><p class="ttl">Портрет<br>на открытке</p>
+<div class="pc"><img src="img/er-postcard.webp" alt=""></div>
+<div class="lbl"><small>Глава 4 из 4<br>Почтовая карточка № 2019-303/1</small><p>Три года спустя после перевозки паровоз появился на почтовой карточке — на ней видно, какую часть машины открыли для посетителей.</p></div>
+</div></div></div><p class="cap">шторка «История» открыта</p></div></div></section>
+</div></body></html>

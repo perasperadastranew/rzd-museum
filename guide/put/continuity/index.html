@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Приложение музея: было → стало</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Inter;src:url(img/inter-cyrillic-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Inter;src:url(img/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
+@font-face{font-family:DIN;src:url(img/din-pt-medium.otf);font-weight:500}
+@font-face{font-family:DIN;src:url(img/din-pt-regular.otf);font-weight:400}
+:root{--r:#D72E2E;--rd:#B82323;--ink:#1C1C1E;--g1:#F4F4F5;--g2:#E9E9EB;--mute:#6E6E73;--line:#E3E3E6;--mono:ui-monospace,'SF Mono',Menlo,monospace;--paper:#FBF8F2}
+*{box-sizing:border-box}body{margin:0;background:#E6E6E8;color:var(--ink);font:400 15px/1.4 Inter,Arial,sans-serif}
+img{display:block;max-width:100%}
+.page{max-width:1100px;margin:auto;padding:40px 24px 100px}
+.page>h1{font:500 64px/.9 DIN,sans-serif;text-transform:uppercase;margin:0 0 14px}
+.lead{max-width:720px;color:#4a4a4f;font-size:17px;margin:0 0 10px}
+.anchors{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:26px 0 0}
+.anchors div{background:#fff;border-radius:14px;padding:14px}
+.anchors b{display:block;font:500 15px DIN;text-transform:uppercase;margin-bottom:6px}
+.anchors span{font-size:13px;color:#4a4a4f}
+h2.sec{font:500 40px/.95 DIN;text-transform:uppercase;margin:80px 0 6px;padding-top:16px;border-top:2px solid var(--ink)}
+.sub{color:#4a4a4f;max-width:760px;margin:0 0 24px}
+.cmp{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start;margin-top:34px}
+.cmp>.notes{flex:1 1 300px;min-width:280px}
+.lbl{font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 8px 14px}
+.ph{width:390px;height:844px;border:9px solid #111;border-radius:48px;overflow:hidden;position:relative;background:#fff}
+.sc{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
+.old img.f{width:100%;height:100%;object-fit:cover;object-position:top}
+.mk{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--r);color:#fff;font:500 14px/28px DIN;text-align:center;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--r);transform:translate(-50%,-50%);z-index:3}
+.notes{display:grid;gap:10px}
+.notes>div{display:grid;grid-template-columns:30px 1fr;gap:10px;background:#fff;border-radius:14px;padding:12px 14px}
+.notes i{font:500 15px/24px DIN;font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--r);color:#fff;text-align:center}
+.notes b{font-weight:600}.notes p{margin:2px 0 0;font-size:14px;color:#4a4a4f}
+.notes .keep i{background:var(--ink)}
+.legend{font-size:13px;color:var(--mute)}
+/* ---- система «стало» ---- */
+.n{font-family:Inter,Arial,sans-serif;background:#fff;min-height:100%;position:relative}
+.st{height:50px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px}
+.hd img{height:36px}.hd .btns{display:flex;gap:8px}
+.rb{width:42px;height:42px;border-radius:50%;background:var(--g1);display:grid;place-items:center;font-size:17px}
+.sw{display:grid;grid-template-columns:1fr 1fr;margin:0 16px;padding:3px;background:var(--g1);border-radius:14px}
+.sw span{text-align:center;padding:10px;border-radius:11px;font-size:15px;color:var(--mute)}
+.sw .on{background:var(--r);color:#fff;font-weight:500}
+.din{font-family:DIN,sans-serif;font-weight:500;text-transform:uppercase}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.hero{padding:26px 16px 8px}.hero h1{margin:0;font:500 38px/.95 DIN;text-transform:uppercase;letter-spacing:.005em}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px 6px}
+.act{background:var(--g1);border-radius:18px;padding:12px;display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center}
+.act img{width:52px;border-radius:12px}.act b{display:block;font-size:15px;font-weight:600;line-height:1.15}.act small{color:var(--mute);font-size:12px;line-height:1.2;display:block;margin-top:3px}
+.secth{display:flex;justify-content:space-between;align-items:baseline;padding:24px 16px 12px}
+.secth b{font:500 22px DIN;text-transform:uppercase}.secth span{font-size:13px;color:var(--r);font-weight:500}
+.rail{display:flex;gap:10px;overflow:hidden;padding:0 16px}
+/* билет-карточка экскурсии */
+.tk{flex:none;width:272px;border-radius:20px;background:var(--paper);position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #ece6da}
+.tk .art{position:relative;height:156px;overflow:hidden}.tk .art img{width:100%;height:100%;object-fit:cover}
+.tk .perf{position:relative;height:16px}
+.tk .perf::before{content:'';position:absolute;left:14px;right:14px;top:7px;border-top:2px dashed #d9d1c1}
+.tk .perf::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0 50%,#fff 9px,transparent 9.5px),radial-gradient(circle at 100% 50%,#fff 9px,transparent 9.5px)}
+.tk .tx{padding:2px 16px 16px}.tk .tx small{color:var(--mute);font-size:12px}
+.tk .tx b{display:block;font:500 21px/1.02 DIN;text-transform:uppercase;margin-top:4px}
+.dur{position:absolute;left:12px;top:12px;width:48px;height:48px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;text-align:center;font:500 17px/0.9 DIN;box-shadow:0 0 0 3px #fff}
+.dur small{display:block;font:400 9px Inter}
+.tabs{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px 24px;background:#fff;border-top:1px solid var(--line);font-size:10.5px;color:var(--mute);text-align:center}
+.tabs span::before{content:'';display:block;width:24px;height:22px;margin:0 auto 3px;border-radius:6px;background:currentColor;opacity:.22}
+.tabs .on{color:var(--r)}.tabs .on::before{opacity:1;-webkit-mask:radial-gradient(circle,#000 5px,transparent 6px);background:var(--r)}
+.mini{position:sticky;bottom:78px;z-index:6;margin:0 10px;display:grid;grid-template-columns:40px 1fr 30px 40px;gap:10px;align-items:center;padding:8px 10px;background:#2B2B2E;color:#fff;border-radius:18px}
+.mini .pp{width:40px;height:40px;border-radius:50%;background:var(--r);display:grid;place-items:center}
+.mini b{display:block;font-size:14px;font-weight:500}.mini small{font:400 11px var(--mono);color:#a7a7ad}
+.mini .bar{grid-column:1/-1;height:3px;border-radius:2px;background:#4a4a4f;margin-top:-2px;overflow:hidden}.mini .bar i{display:block;width:36%;height:100%;background:var(--r)}
+.pop{display:flex;gap:10px;padding:0 16px 120px}
+.pop div{flex:1;background:var(--g1);border-radius:18px;padding:10px;position:relative}
+.pop img{border-radius:12px}.pop b{display:block;font:500 16px DIN;text-transform:uppercase;margin-top:6px}.pop small{color:var(--mute);font-size:12px}
+.ar{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;font:600 10px Inter;box-shadow:0 0 0 2px #fff}
+/* экспонат */
+.photo{position:relative;height:340px}.photo img{width:100%;height:100%;object-fit:cover}
+.photo .top{position:absolute;left:16px;right:16px;top:58px;display:flex;justify-content:space-between}
+.photo .top span{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.dots{position:absolute;left:0;right:0;bottom:36px;display:flex;justify-content:center;gap:6px}.dots i{width:22px;height:4px;border-radius:2px;background:#ffffff80}.dots i.on{background:#fff}
+.poi{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--r);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--r)}
+.sheet{position:relative;margin-top:-24px;background:#fff;border-radius:24px 24px 0 0;padding:20px 16px 0}
+.kick{color:var(--mute);font:500 14px DIN;text-transform:uppercase}
+.big{font:500 64px/.85 DIN;text-transform:uppercase;margin:6px 0 12px;letter-spacing:-.01em}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:20px;background:var(--g1);font-size:13px}
+.chip.no{background:var(--ink);color:#fff;font-family:DIN;font-weight:500}
+.btnr{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 8px;height:54px;border-radius:16px;background:var(--r);color:#fff;font:500 18px DIN;text-transform:uppercase}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.trio span{background:var(--g1);border-radius:14px;padding:10px 8px;font-size:12.5px;text-align:center;line-height:1.15}
+.trio span i{display:block;font-style:normal;font-size:17px;margin-bottom:3px}
+.ttabs{position:sticky;top:0;z-index:4;display:flex;gap:22px;margin:18px -16px 0;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+.ttabs span{padding:12px 0;color:var(--mute);font-size:15px}.ttabs .on{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px var(--r)}
+.txt{padding:14px 0 6px;font-size:15.5px;line-height:1.5}
+/* параметры */
+.pt{display:flex;align-items:center;gap:10px;padding:56px 16px 10px}.pt b{font:500 20px DIN;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:1fr 1fr;margin:0 16px}
+.grid2 div{padding:14px 12px 16px 0;border-bottom:1px solid var(--line);position:relative}
+.grid2 div:nth-child(odd){border-right:1px solid var(--line)}.grid2 div:nth-child(even){padding-left:14px}
+.grid2 small{display:block;color:var(--mute);font-size:12.5px;line-height:1.2;min-height:30px}
+.grid2 b{display:block;font:500 40px/1 DIN;margin-top:8px;font-variant-numeric:tabular-nums}.grid2 b em{font:400 15px Inter;font-style:normal;color:var(--mute);margin-left:4px}
+.ruler{height:8px;margin-top:10px;background:repeating-linear-gradient(90deg,#c9c9ce 0 1px,transparent 1px 8px)}
+.dock{position:sticky;bottom:0;display:grid;grid-template-columns:1.4fr 1fr;gap:8px;padding:12px 16px 28px;background:linear-gradient(transparent,#fff 26%)}
+.dock span{height:54px;border-radius:16px;display:grid;place-items:center;font:500 17px DIN;text-transform:uppercase}
+.dock .p{background:var(--r);color:#fff}.dock .s{background:var(--g1);color:var(--ink)}
+/* каталог */
+.fch{display:flex;gap:6px;padding:4px 16px 0}.fch span{white-space:nowrap;padding:9px 14px;border-radius:20px;background:var(--g1);font-size:14px}.fch .on{background:var(--ink);color:#fff}
+.cnt{display:flex;align-items:flex-end;justify-content:space-between;padding:18px 16px 10px}.cnt b{font:500 26px DIN;text-transform:uppercase}.cnt span{font:500 44px/.8 DIN;color:#c9c9ce}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 120px}
+.cg div{background:#ECECEC;border-radius:20px;padding:10px 10px 12px;position:relative}
+.cg img{width:100%;border-radius:14px;mix-blend-mode:multiply}
+.cg .num{position:absolute;left:12px;top:12px;font:400 11px var(--mono);background:#fff;border-radius:8px;padding:3px 6px}
+.cg small{display:block;color:var(--mute);font-size:12px;margin-top:6px}.cg b{display:block;font:500 22px/1 DIN;text-transform:uppercase}
+.track{height:6px;margin:6px 0 0;background:linear-gradient(#bdbdc2,#bdbdc2) 0 0/100% 1px no-repeat,linear-gradient(#bdbdc2,#bdbdc2) 0 5px/100% 1px no-repeat,repeating-linear-gradient(90deg,#bdbdc2 0 2px,transparent 2px 7px)}
+/* карта */
+.map{position:relative;height:560px;overflow:hidden;background:#EDE7DA}
+.map img{width:115%;max-width:none;margin:-10px 0 0 -6%;filter:saturate(.95)}
+.map .ttl{position:absolute;left:16px;top:58px;font:500 26px DIN;text-transform:uppercase}
+.zoom{position:absolute;right:14px;top:220px;display:grid;gap:6px}.zoom span{width:42px;height:42px;border-radius:50%;background:#ffffffe6;display:grid;place-items:center;font-size:20px}
+.pin{position:absolute;padding:6px 10px 6px 26px;border-radius:14px;background:#fff;font-size:13px;font-weight:600;box-shadow:0 2px 10px #0002}
+.pin::before{content:'';position:absolute;left:8px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--r);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--r)}
+.svc{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:6px;padding:0 16px}.svc span{padding:9px 13px;border-radius:20px;background:#fffffff0;font-size:14px}
+.rs{position:relative;margin-top:-18px;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px 110px}
+.leg{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:6px 0}
+.leg .d{width:12px;height:12px;border-radius:50%;margin-left:5px;background:#fff;box-shadow:0 0 0 2px var(--ink)}.leg .d.r{background:var(--r);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--r)}
+.leg small{color:var(--mute);font-size:12px;display:block}.leg b{font-size:17px;font-weight:500}
+.vline{margin-left:10px;height:18px;border-left:2px dashed #c9c9ce}
+/* карточки экскурсий: идеи */
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:20px}
+.idea{background:#fff;border-radius:22px;padding:14px}
+.idea h3{margin:0 0 4px;font:500 20px DIN;text-transform:uppercase}.idea p{margin:0 0 12px;font-size:13.5px;color:#4a4a4f}
+.ratio{display:inline-block;margin-top:10px;font:500 12px var(--mono);padding:4px 8px;border-radius:8px;background:#E3F1E6;color:#1d6b33}.ratio.bad{background:#FBE4E4;color:#9b1c1c}
+.cardbox{width:100%;border-radius:20px;overflow:hidden;position:relative}
+.cardbox .art{height:150px;position:relative;overflow:hidden}.cardbox .art img{width:100%;height:100%;object-fit:cover}
+.win{margin:12px;border-radius:26px 26px 14px 14px;overflow:hidden;height:136px;box-shadow:0 0 0 5px #ffffff26}
+.plate{margin:0 12px 12px;border-radius:8px;background:#1C1C1E;color:#fff;padding:10px 12px;border:2px solid #3a3a3e;display:flex;justify-content:space-between;align-items:center}
+.scale{display:flex;justify-content:space-between;margin:8px 0 0;font:400 10px var(--mono);color:var(--mute)}
+.scaleb{height:10px;background:linear-gradient(90deg,var(--r) 0 100%) 0 4px/100% 2px no-repeat,repeating-linear-gradient(90deg,var(--r) 0 2px,transparent 2px 25%)}
+.punch{position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:inset 0 1px 2px #0003}
+/* сцепка */
+.cp{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:20px}
+.cp .idea{min-height:330px}
+.train{display:flex;align-items:flex-end;gap:0;margin:16px 0 8px}
+.car{height:34px;flex:1;border-radius:8px 8px 4px 4px;background:var(--g2);position:relative}
+.car.done{background:var(--r)}.car.loco{flex:1.3;background:var(--ink);border-radius:14px 8px 4px 4px}
+.cpl{width:10px;height:6px;background:#9a9aa0;margin-bottom:8px}
+.wheels{display:flex;gap:0;margin-top:-2px}
+.split{position:relative;height:190px;border-radius:16px;overflow:hidden}
+.split img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .a{clip-path:inset(0 52% 0 0);background:#EFE7D6}
+.handle{position:absolute;left:48%;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff}
+.handle i{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--r);border:3px solid #fff;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.buf{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.buf span{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#fff 0 9px,var(--ink) 10px 26px,#5a5a5e 27px);box-shadow:0 2px 0 #0002}
+
+/* ---- смелая версия ---- */
+.bold-cap{font-size:13px;color:#4a4a4f;margin:8px 14px 0;max-width:370px}
+.x{background:#F2F1EE;min-height:100%;position:relative;font-family:Inter,sans-serif}
+.x .h2{font:500 34px/.95 DIN;letter-spacing:-.01em;margin:0}
+.x .plate{display:inline-grid;place-items:center;padding:6px 12px;border-radius:10px;background:#2A2A2D;color:#F2F2F3;font:500 22px DIN;box-shadow:inset 0 0 0 2px #2A2A2D,inset 0 0 0 4px #8a8a8f}
+.x .imp{margin:10px 12px;background:#1C1C1E;padding:4px;border-radius:24px;display:grid;grid-template-columns:120px 1fr;grid-template-rows:auto 1fr;gap:4px}
+.x .imp>div{border-radius:8px;background:#F2F2F3;padding:12px;position:relative;overflow:hidden}
+.x .imp .r{background:var(--r);color:var(--ink)}
+.x .hatch{height:58px;margin:-12px -12px 10px;background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 9px);border-bottom:2px solid var(--ink)}
+.x .buffer{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#fafafa 0 3px,#cfcfd3 4px,#f2f2f3 7px,#a5a5aa 11px,#e9e9eb 14px,#8d8d92 15px);display:inline-block;vertical-align:middle}
+.x .clk{position:absolute;right:12px;top:12px;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--r) 0 var(--a),#ffffffd9 var(--a));display:grid;place-items:center}
+.x .clk::after{content:'';position:absolute;inset:6px;border-radius:50%;background:#fff}
+.x .clk b{position:relative;z-index:1;font:500 18px/0.9 DIN;text-align:center}.x .clk small{display:block;font:400 9px Inter;color:var(--mute)}
+.x .pack{padding:0 12px}
+.x .tkb{background:var(--paper);border-radius:22px;margin-bottom:-26px;position:relative;box-shadow:0 -6px 18px #0000001a;overflow:hidden}
+.x .tkb .art{height:170px;position:relative}.x .tkb .art img{width:100%;height:100%;object-fit:cover}
+.x .tkb .fld{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding:10px 16px 40px}
+.x .tkb small{display:block;font:400 10px var(--mono);text-transform:uppercase;color:var(--mute)}.x .tkb .fld b{font:500 17px DIN}
+.x .tkb .ttl{padding:4px 16px 0;font:500 26px/1 DIN}
+.x .tkb .stub{writing-mode:vertical-rl;transform:rotate(180deg);font:500 12px var(--mono);color:var(--r);border-left:2px dashed #d9d1c1;padding-left:8px}
+.x .win{margin:58px 12px 0;height:250px;border-radius:120px 120px 22px 22px;overflow:hidden;box-shadow:0 0 0 8px #fff,0 0 0 9px #ddd}
+.x .win img{width:100%;height:100%;object-fit:cover}
+.x .console{margin:14px 12px;border-radius:22px;background:#1C1C1E;color:#fff;padding:12px;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.x .console .play{width:64px;height:64px;border-radius:50%;background:var(--r);display:grid;place-items:center;font-size:22px}
+.x .wave{display:flex;gap:2px;align-items:center;height:30px;margin-top:6px}.x .wave i{flex:1;background:#4a4a4f;border-radius:1px}.x .wave i.on{background:var(--r)}
+.x .hallnav{display:flex;justify-content:space-between;align-items:center;margin:0 12px;padding:10px 12px;border-radius:18px;background:#fff;font:400 12px var(--mono)}
+.x .board{background:#111;color:#fff;margin:12px;border-radius:22px;padding:14px}
+.x .board .cell{border-bottom:1px solid #2a2a2c;padding:10px 0;display:flex;justify-content:space-between;align-items:baseline}
+.x .board small{color:#9a9aa0;font-size:12px}
+.x .flp{display:flex;gap:2px}.x .flp span{min-width:26px;height:38px;padding:0 4px;border-radius:4px;background:#26262a;display:grid;place-items:center;font:500 24px DIN;position:relative}.x .flp span::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
+.x .train{display:flex;gap:0;overflow:hidden;padding:0 12px;align-items:flex-end}
+.x .wag{flex:none;width:250px;height:260px;border-radius:26px 26px 10px 10px;background:#fff;position:relative;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.x .wag.red{background:var(--r);color:#fff}
+.x .wag img{width:100%;mix-blend-mode:multiply;border-radius:14px}
+.x .wag::after{content:'';position:absolute;left:30px;right:30px;bottom:-12px;height:24px;background:radial-gradient(circle,#1C1C1E 9px,transparent 10px) 0 0/48px 24px repeat-x}
+.x .cpl2{flex:none;width:12px;height:8px;background:#8a8a8f;margin-bottom:40px}
+.x .rails{height:16px;margin:16px 0 0;background:linear-gradient(#8a8a8f,#8a8a8f) 0 3px/100% 2px no-repeat,linear-gradient(#8a8a8f,#8a8a8f) 0 11px/100% 2px no-repeat,repeating-linear-gradient(90deg,#b9b9bd 0 5px,transparent 5px 16px)}
+.x .metro{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:16px 16px 100px}
+.x .st{display:grid;grid-template-columns:28px 1fr;gap:10px;position:relative;padding-bottom:16px}
+.x .st::before{content:'';position:absolute;left:13px;top:18px;bottom:-2px;width:3px;background:var(--ink)}.x .st:last-child::before{display:none}
+.x .st i{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 4px var(--ink);margin:2px 0 0 6px;position:relative;z-index:1}
+.x .st i.r{background:var(--r);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--r)}
+.x .sign{position:absolute;left:12px;right:12px;top:58px;height:52px;background:#1C5FA8;color:#fff;border-radius:12px;clip-path:polygon(0 0,90% 0,100% 50%,90% 100%,0 100%);display:flex;align-items:center;padding-left:16px;font:500 19px DIN}
+
+/* марка */
+.stamp{position:relative;background:#FBF8F2;padding:16px;--h:7px;-webkit-mask:radial-gradient(circle at var(--h) var(--h),transparent 5.5px,#000 6px) -7px -7px/14px 14px round,linear-gradient(#000,#000) 7px 7px/calc(100% - 14px) calc(100% - 14px) no-repeat;mask:radial-gradient(circle at var(--h) var(--h),transparent 5.5px,#000 6px) -7px -7px/14px 14px round,linear-gradient(#000,#000) 7px 7px/calc(100% - 14px) calc(100% - 14px) no-repeat}
+.stampwrap{filter:drop-shadow(0 10px 18px #0000004d)}
+.stamp .top,.stamp .bot{display:flex;justify-content:space-between;align-items:flex-end;color:#B8262A}
+.stamp .top b{font:500 15px/1 DIN;text-transform:uppercase}.stamp .top small{display:block;font:400 10px DIN;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+.stamp .yr{font:400 38px/.85 'Times New Roman',serif}
+.stamp img{width:100%;margin:10px 0;display:block}
+.stamp .bot>div{position:relative;z-index:2;min-width:0}
+.stamp .bot b,.stamp .bot small{color:#B8262A;white-space:nowrap}
+.stamp .bot b{font:500 13px/1 DIN;text-transform:uppercase}.stamp .bot small{display:block;font:400 9px DIN;margin-top:2px}.stamp .bot .val{font:400 34px/.8 'Times New Roman',serif}.stamp .bot .val em{font:400 11px DIN;font-style:normal}
+.reward{min-height:100%;background:var(--r);color:#fff;position:relative;padding:60px 18px 110px;overflow:hidden}
+.reward .glow{position:absolute;left:50%;top:330px;width:520px;height:520px;margin-left:-260px;border-radius:50%;background:repeating-conic-gradient(#ffffff14 0 6deg,transparent 6deg 12deg)}
+.reward .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.reward .cta span{height:54px;border-radius:16px;display:grid;place-items:center;font:500 16px DIN}
+.album{background:#F2F1EE;min-height:100%;padding:58px 14px 110px}
+.album .slots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.album .stamp{padding:10px}.album .stamp .yr{font-size:24px}.album .stamp .top b{font-size:11px}
+.slot-empty{border-radius:10px;border:2px dashed #cfcac0;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:12px;min-height:250px;padding:10px;background:repeating-linear-gradient(-45deg,#e9e6df 0 2px,transparent 2px 9px)}
+
+.stamp .bl{font:500 11px/1.2 DIN;text-transform:uppercase;color:#B8262A}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:20px}
+.more .idea{min-height:300px}
+.tt{position:relative;height:170px;margin-top:10px}
+.tt .disc{position:absolute;left:50%;bottom:10px;width:96%;height:64px;transform:translateX(-50%);border-radius:50%;background:repeating-conic-gradient(#d9d9dd 0 3deg,#ececee 3deg 9deg);box-shadow:inset 0 0 0 6px #cfcfd3}
+.tt .disc::after{content:'';position:absolute;left:10%;right:10%;top:50%;height:6px;margin-top:-3px;background:linear-gradient(#8a8a8f,#8a8a8f) 0 0/100% 1.5px no-repeat,linear-gradient(#8a8a8f,#8a8a8f) 0 4.5px/100% 1.5px no-repeat}
+.tt img{position:absolute;left:50%;bottom:30px;width:88%;transform:translateX(-50%);mix-blend-mode:multiply}
+.tt .arr{position:absolute;bottom:0;font:400 11px var(--mono);color:var(--mute)}
+.oldc{width:120px;height:120px;border-radius:50%;background:#ECECEC;overflow:hidden;display:grid;place-items:center}.oldc img{width:120px}
+.load{height:40px;position:relative;margin-top:24px;background:linear-gradient(#8a8a8f,#8a8a8f) 0 30px/100% 2px no-repeat,linear-gradient(#8a8a8f,#8a8a8f) 0 36px/100% 2px no-repeat,repeating-linear-gradient(90deg,#c9c9ce 0 4px,transparent 4px 14px) 0 28px/100% 12px no-repeat}
+.load i{position:absolute;left:0;bottom:12px;height:18px;width:58%;border-radius:4px;background:linear-gradient(90deg,transparent,var(--r) 70%)}
+.load b{position:absolute;left:58%;bottom:12px;width:34px;height:20px;margin-left:-4px;border-radius:8px 4px 2px 2px;background:var(--ink)}
+.sem{display:grid;gap:8px;margin-top:16px}.sem div{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 10px;background:var(--g1);border-radius:12px;font-size:14px}
+.sem span{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 3px #2a2a2d}.sem .gg{background:#2EB872}.sem .rr{background:var(--r)}.sem .yy{background:#F2C230}
+.switch{position:relative;height:110px;margin-top:10px}
+.switch svg{width:100%;height:100%}
+.hole{display:flex;gap:10px;align-items:center;margin-top:20px}
+.hole .t{flex:1;height:110px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px #e5dece;position:relative;padding:12px}
+.hole .t i{position:absolute;right:16px;top:16px;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:inset 0 2px 4px #0003;display:grid;place-items:center;font:500 22px DIN;color:#cfc8b8;font-style:normal}
+.stampok{display:inline-grid;place-items:center;width:120px;height:120px;margin:18px 0 0 40px;border:3px solid #2E7D4F;border-radius:50%;color:#2E7D4F;transform:rotate(-14deg);font:500 14px/1.1 DIN;text-transform:uppercase;text-align:center;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px #2E7D4F}
+.boardx{margin-top:16px;background:#111;border-radius:14px;padding:10px;color:#fff}
+.boardx div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #2a2a2c;font-size:13px}.boardx div:last-child{border:0}
+.fl{display:flex;gap:2px}.fl span{width:20px;height:28px;border-radius:3px;background:#26262a;display:grid;place-items:center;font:500 18px DIN;position:relative}.fl span::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
+.whistle{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.whistle .h{width:16px;height:46px;border-radius:8px;background:var(--ink);position:relative}.whistle .h::before{content:'';position:absolute;left:-10px;right:-10px;top:-4px;height:10px;border-radius:5px;background:var(--r)}
+.steam{position:relative;height:90px;margin-top:20px}.steam span{position:absolute;border-radius:50%;background:#ECECEF}
+.flag{display:flex;gap:90px;margin-top:22px}.flag div{width:8px;height:96px;background:#6e6e73;position:relative;border-radius:4px}.flag div::after{content:'';position:absolute;left:8px;top:4px;width:62px;height:40px;background:var(--c);clip-path:polygon(0 0,100% 10%,92% 50%,100% 90%,0 100%)}
+.sleep{display:flex;gap:6px;margin-top:22px}.sleep span{flex:1;height:58px;border-radius:6px;background:#e4e4e7}.sleep span.on{background:var(--ink)}
+
+/* 9–13 */
+.coach{position:absolute;padding:10px 12px;border-radius:14px;background:#1C1C1E;color:#fff;font-size:13px;line-height:1.3;max-width:220px;box-shadow:0 6px 20px #0004}
+.coach::after{content:'';position:absolute;left:18px;top:-6px;width:12px;height:12px;background:#1C1C1E;transform:rotate(45deg)}
+.pulse{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--r);box-shadow:0 0 0 4px #fff,0 0 0 12px #D72E2E40,0 0 0 22px #D72E2E1f}
+.poisheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px 140px}
+.grab{width:40px;height:5px;border-radius:3px;background:#d4d4d8;margin:0 auto 12px}
+.set{padding:58px 16px 120px;background:#F4F4F5;min-height:100%}
+.grp{background:#fff;border-radius:18px;margin-top:12px;overflow:hidden}
+.grp>div{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}.grp>div:last-child{border:0}
+.grp small{color:var(--mute);font-size:12px}
+.tog{width:46px;height:28px;border-radius:14px;background:var(--r);position:relative}.tog::after{content:'';position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.tog.off{background:#d4d4d8}.tog.off::after{right:auto;left:3px}
+.lang{display:flex;gap:6px}.lang span{padding:7px 11px;border-radius:12px;background:var(--g1);font-size:13px}.lang .on{background:var(--ink);color:#fff}
+.cam{position:absolute;inset:0;background:#000}.cam img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.vf{position:absolute;left:50px;right:50px;top:230px;height:260px;--c:#fff;background:linear-gradient(var(--c),var(--c)) 0 0/34px 3px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/3px 34px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/34px 3px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/3px 34px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/34px 3px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/3px 34px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/34px 3px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/3px 34px no-repeat}
+.camsheet{position:absolute;left:10px;right:10px;bottom:90px;background:#fff;border-radius:22px;padding:14px}
+.numin{display:flex;gap:6px;margin-top:10px}.numin span{flex:1;height:50px;border-radius:12px;background:var(--g1);display:grid;place-items:center;font:500 24px DIN}.numin span.f{box-shadow:inset 0 0 0 2px var(--ink)}
+.clu{position:absolute;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;font:500 16px DIN;box-shadow:0 2px 10px #0003,inset 0 0 0 3px var(--r)}
+.clu small{position:absolute;top:42px;white-space:nowrap;font:500 11px Inter;color:var(--ink);background:#ffffffd9;padding:2px 6px;border-radius:8px}
+</style></head><body><div class="page">
+<h1>Приложение музея:<br>было → стало</h1>
+<p class="lead">Ключевые экраны из записи приложения слева, редизайн с сохранением каркаса посередине и смелая версия справа. Структура, порядок блоков, слова и знаки остаются на своих местах. Меняются читаемость, иерархия и то, что раньше ломалось. Номера на кадрах слева совпадают с пояснениями справа.</p>
+<p class="lead legend">● чёрный номер — сохраняем как было, ● красный — исправили или улучшили.</p>
+<div class="anchors">
+<div><b>Каркас</b><span>Те же вкладки, переключатель «В музее / Вне музея», порядок блоков на главной и в карточке.</span></div>
+<div><b>Знаки</b><span>Красная «точка интереса» в белом кольце, круг длительности, значок AR, скругления.</span></div>
+<div><b>Слова</b><span>«Аудиогид», «Смотреть в 3D», «Доп. реальность», «Маршрут», «Построить маршрут», «Описание · Параметры · В истории».</span></div>
+<div><b>Новое — про поезд</b><span>Билет: надрезы и перфорация. Вагонное окно. Рельс-линейка. Компостер вместо галочек.</span></div>
+</div>
+
+<!-- 1 ГЛАВНАЯ -->
+<h2 class="sec">1. Главная «Вне музея»</h2><p class="sub">Самый узнаваемый экран: оставляем шапку, переключатель, крупный заголовок и экскурсии недели. Убираем розовую заливку и две загадочные плитки.</p>
+<div class="cmp">
+<div><p class="lbl">Было · 00:20</p><div class="ph old"><img class="f" src="img/frame-20.webp" alt=""><span class="mk" style="left:52%;top:10.5%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">1</span><span class="mk" style="left:50%;top:17%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">2</span><span class="mk" style="left:12%;top:31%">3</span><span class="mk" style="left:50%;top:49%">4</span><span class="mk" style="left:10%;top:63%">5</span><span class="mk" style="left:50%;top:94%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">6</span></div></div>
+<div><p class="lbl">Стало</p><div class="ph"><div class="sc n">
+<div class="st"></div><div class="hd"><img src="img/museum-logo.svg" alt=""><div class="btns"><span class="rb">♡</span><span class="rb">⋯</span></div></div>
+<div class="sw"><span>В музее</span><span class="on">Вне музея</span></div>
+<div class="hero"><p class="mono" style="color:var(--mute);margin:0 0 8px">Музей железных дорог России</p><h1>Исследуй музей<br>онлайн</h1></div>
+<div class="acts"><div class="act"><img src="img/icon-ar.webp" alt=""><div><b>Фото в&nbsp;форме</b><small>Дополненная реальность</small></div></div><div class="act"><img src="img/icon-360.webp" alt=""><div><b>Музей 360°</b><small>Панорамы залов</small></div></div></div>
+<div class="secth"><b>Экскурсии недели</b><span>Все</span></div>
+<div class="rail">
+<div class="tk"><div class="art"><img src="img/exc-obzor.webp" alt=""><span class="dur">12<small>мин</small></span></div><div class="perf"></div><div class="tx"><small>Исторические залы</small><b>Обзорная. Исторические залы</b></div></div>
+<div class="tk"><div class="art"><img src="img/exc-byt.webp" alt=""><span class="dur">7<small>мин</small></span></div><div class="perf"></div><div class="tx"><small>Экскурсия</small><b>Развитие быта на железной дороге</b></div></div>
+</div>
+<div class="secth"><b>Популярные экспонаты</b><span>Все</span></div>
+<div class="pop"><div><img src="img/cat-s68.webp" alt=""><span class="ar">AR</span><small>Пассажирский паровоз</small><b>С.68</b></div><div><img src="img/cat-er.webp" alt=""><span class="ar">AR</span><small>Грузовой паровоз</small><b>Эр-791-81</b></div></div>
+<div class="mini"><span class="pp">❚❚</span><div><b>Внутри котла</b><small>Эр-791-81 · 0:08</small></div><span class="mono" style="color:#a7a7ad">1x</span><span class="rb" style="background:#3a3a3e;width:40px;height:40px">⌃</span><span class="bar"><i></i></span></div>
+<div class="tabs"><span class="on">Главная</span><span>Экскурсии</span><span>Музей 360°</span><span>Экспонаты</span><span>Архив</span></div>
+</div></div></div>
+<div><p class="lbl" style="color:var(--r)">Смелее</p><div class="ph"><div class="sc n x"><div style="height:50px"></div><div class="hd"><img src="img/museum-logo.svg" alt=""><div class="btns"><span class="rb">♡</span><span class="rb">⋯</span></div></div>
+<div class="sw"><span>В музее</span><span class="on">Вне музея</span></div>
+<div style="padding:18px 14px 4px"><p class="h2">Исследуй музей онлайн</p></div>
+<div class="imp"><div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center"><span class="mono" style="color:var(--mute)">Экспонат дня</span><span class="buffer"></span></div>
+<div class="r"><div class="hatch"></div><span class="mono">на плане</span><div style="font:500 64px/.8 DIN;letter-spacing:-.04em">05</div></div>
+<div><img src="img/cat-er.webp" alt="" style="mix-blend-mode:multiply;border-radius:10px"><p style="margin:6px 0 0;font:500 22px/1 DIN">Эр-791-81</p><p style="margin:4px 0 0;font-size:12px;color:var(--mute)">Котёл открыт с 2012 года</p></div></div>
+<div class="secth"><b style="text-transform:none;font-size:24px">Экскурсии недели</b><span>Все</span></div>
+<div class="rail"><div class="tk" style="width:230px"><div class="art" style="height:130px"><img src="img/exc-obzor.webp" alt=""><span class="clk" style="--a:144deg"><b>12<small>мин</small></b></span></div><div class="perf"></div><div class="tx"><b style="text-transform:none">Обзорная. Исторические залы</b></div></div><div class="tk" style="width:230px"><div class="art" style="height:130px"><img src="img/exc-byt.webp" alt=""><span class="clk" style="--a:84deg"><b>7<small>мин</small></b></span></div><div class="perf"></div><div class="tx"><b style="text-transform:none">Развитие быта на железной дороге</b></div></div></div>
+<div style="height:120px"></div><div class="tabs"><span class="on">Главная</span><span>Экскурсии</span><span>Музей 360°</span><span>Экспонаты</span><span>Архив</span></div></div></div><p class="bold-cap">Экспонат дня — модуль Impact с номерной «05», буфером и штриховкой. Минуты — вокзальные часы с сектором. Заголовки строчными.</p></div>
+<div class="notes">
+<div class="keep"><i>1</i><div><b>Шапка — без изменений</b><p>Логотип, «избранное» и меню на тех же местах, круглые кнопки остаются.</p></div></div>
+<div class="keep"><i>2</i><div><b>Переключатель — тот же</b><p>«В музее / Вне музея», красный активный сегмент. Тоньше и без розового фона под ним.</p></div></div>
+<div><i>3</i><div><b>Убрали розовый градиент</b><p>Белый фон. Цвет бренда остаётся в акцентах, а не в заливке экрана.</p></div></div>
+<div><i>4</i><div><b>Плитки получили названия</b><p>Те же иконки приложения, но с подписями «Фото в форме» и «Музей 360°». В записи их смысл становится понятен только после нажатия.</p></div></div>
+<div><i>5</i><div><b>Экскурсии — карточка-билет</b><p>Иллюстрация отдельно, название на своём поле. Контраст вырос с 1,3:1 до 17,8:1. Подробно — в разделе 2.</p></div></div>
+<div class="keep"><i>6</i><div><b>Меню и мини-плеер</b><p>Те же пять вкладок. Мини-плеер из приложения с «1x» больше не пропадает при смене экрана.</p></div></div>
+</div></div>
+
+<!-- 2 ЭКСКУРСИИ -->
+<h2 class="sec">2. Карточка экскурсии</h2><p class="sub">Главная проблема приложения. Белое название лежит прямо на светлой бежевой иллюстрации и сливается с ней, а подпись почти не видна. Замер по кадрам записи: в светлых местах контраст 1,3:1, по медиане 2,0–2,7:1, а для текста нужно не меньше 4,5:1. Иллюстрации — сильная сторона приложения, их оставляем, но убираем из-под текста.</p>
+<div class="cmp">
+<div><p class="lbl">Было · 00:08</p><div class="ph old"><img class="f" src="img/frame-8.webp" alt=""><span class="mk" style="left:12%;top:33%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">1</span><span class="mk" style="left:40%;top:41%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">2</span><span class="mk" style="left:76%;top:51%">3</span><span class="mk" style="left:68%;top:59%">4</span><span class="mk" style="left:96%;top:50%">5</span></div></div>
+<div><p class="lbl">Стало</p><div class="ph"><div class="sc n">
+<div class="st"></div><div class="hd"><img src="img/museum-logo.svg" alt=""><div class="btns"><span class="rb">♡</span><span class="rb">⋯</span></div></div>
+<div class="sw"><span>В музее</span><span class="on">Вне музея</span></div>
+<div class="secth" style="padding-top:22px"><b>Экскурсии недели</b><span>Все экскурсии</span></div>
+<div class="rail">
+<div class="tk" style="width:318px"><div class="art" style="height:200px"><img src="img/exc-obzor.webp" alt=""><span class="dur">12<small>мин</small></span></div><div class="perf"></div><div class="tx"><small>Исторические залы</small><b style="font-size:26px">Обзорная. Исторические залы</b><p class="mono" style="color:var(--mute);margin:10px 0 0">Аудио · можно слушать дома</p></div></div>
+<div class="tk" style="width:318px"><div class="art" style="height:200px"><img src="img/exc-byt.webp" alt=""><span class="dur">7<small>мин</small></span></div><div class="perf"></div><div class="tx"><small>Экскурсия</small><b style="font-size:26px">Развитие быта на железной дороге</b></div></div>
+</div>
+<div style="display:flex;gap:6px;justify-content:center;margin:14px 0"><i style="width:22px;height:4px;border-radius:2px;background:var(--r)"></i><i style="width:8px;height:4px;border-radius:2px;background:#d4d4d8"></i><i style="width:8px;height:4px;border-radius:2px;background:#d4d4d8"></i></div>
+<div class="secth"><b>Популярные экспонаты</b><span>Показать все</span></div>
+<div class="pop"><div><img src="img/cat-s68.webp" alt=""><span class="ar">AR</span><small>Пассажирский паровоз</small><b>С.68</b></div><div><img src="img/cat-er.webp" alt=""><span class="ar">AR</span><small>Грузовой паровоз</small><b>Эр-791-81</b></div></div>
+<div class="tabs"><span class="on">Главная</span><span>Экскурсии</span><span>Музей 360°</span><span>Экспонаты</span><span>Архив</span></div>
+</div></div></div>
+<div><p class="lbl" style="color:var(--r)">Смелее</p><div class="ph"><div class="sc n x"><div style="height:50px"></div><div class="hd"><img src="img/museum-logo.svg" alt=""><div class="btns"><span class="rb">♡</span><span class="rb">⋯</span></div></div>
+<div style="padding:6px 14px 14px"><p class="h2">Экскурсии недели</p><p class="mono" style="color:var(--mute);margin:8px 0 0">2 билета · листайте стопку</p></div>
+<div class="pack">
+<div class="tkb"><div class="art"><img src="img/exc-obzor.webp" alt=""><span class="clk" style="--a:144deg"><b>12<small>мин</small></b></span></div><div class="perf" style="position:relative;height:16px"></div><p class="ttl">Обзорная. Исторические залы</p><div class="fld"><div><small>Отправление</small><b>Вход</b></div><div><small>В пути</small><b>12 мин</b></div><span class="stub">Начать →</span></div></div>
+<div class="tkb" style="margin-top:0"><div class="art"><img src="img/exc-byt.webp" alt=""><span class="clk" style="--a:84deg"><b>7<small>мин</small></b></span></div><p class="ttl" style="padding-top:12px">Развитие быта на железной дороге</p><div class="fld"><div><small>Отправление</small><b>Вход</b></div><div><small>В пути</small><b>7 мин</b></div><span class="stub">Начать →</span></div></div>
+</div><div style="height:130px"></div><div class="tabs"><span class="on">Главная</span><span>Экскурсии</span><span>Музей 360°</span><span>Экспонаты</span><span>Архив</span></div></div></div><p class="bold-cap">Экскурсии — стопка билетов. Поля «Отправление · В пути», корешок «Начать» отрывается. Часы показывают длительность сектором.</p></div>
+<div class="notes">
+<div class="keep"><i>1</i><div><b>Круг длительности</b><p>Знак приложения сохраняем: красный круг «12 мин» в белом кольце.</p></div></div>
+<div class="keep"><i>2</i><div><b>Иллюстрация</b><p>Тот же рисунок, теперь не закрытый текстом и крупнее.</p></div></div>
+<div><i>3</i><div><b>Название на своём поле</b><p>Тёмный DIN на бумажном фоне. Было 1,3–2,0:1, стало 17,8:1. Так же приложение уже показывает карточку С.68 на 02:44 — мы распространяем его удачный приём.</p></div></div>
+<div><i>4</i><div><b>Подпись читается</b><p>«Исторические залы» были 1,3–1,4:1. Теперь это серая строка над названием, 5,2:1.</p></div></div>
+<div><i>5</i><div><b>Название не обрезается</b><p>Соседняя карточка в приложении обрывалась на «ВЕЩИ ВЕЗУТ…». Теперь название занимает до трёх строк, следующая карточка выглядывает только краем.</p></div></div>
+<div><i>+</i><div><b>Отсылка к поезду</b><p>Надрезы по краям и перфорация между картинкой и текстом: карточка экскурсии — это билет.</p></div></div>
+</div></div>
+
+<h2 class="sec" style="margin-top:56px;font-size:30px">Карточка экскурсии: шесть способов стилизовать</h2>
+<p class="sub">Все варианты на тех же иллюстрациях приложения. Под каждым — контраст названия с фоном.</p>
+<div class="ideas">
+<div class="idea"><h3>A. Как у С.68</h3><p>Минимальная правка: картинка сверху, название на белом. Приём уже есть в самом приложении.</p>
+<div class="cardbox" style="background:#fff;box-shadow:inset 0 0 0 1px #e6e6e8"><div class="art"><img src="img/exc-obzor.webp" alt=""><span class="dur">12<small>мин</small></span></div><div style="padding:12px 14px 14px"><b class="din" style="font-size:22px;line-height:1">Обзорная. Исторические залы</b></div></div><span class="ratio">17,8:1</span></div>
+<div class="idea"><h3>B. Билет</h3><p>Надрезы и перфорация, а длительность — пробитая компостером отметка. Самая «железнодорожная» и всё ещё спокойная.</p>
+<div class="tk" style="width:100%"><div class="art" style="height:150px"><img src="img/exc-byt.webp" alt=""></div><div class="perf"></div><div class="tx" style="display:flex;justify-content:space-between;gap:10px"><div><small>Экскурсия</small><b>Развитие быта на железной дороге</b></div><div style="text-align:center;min-width:52px;border-left:2px dashed #d9d1c1;padding-left:10px"><b style="font-size:30px;margin:0">7</b><small>мин</small></div></div></div><span class="ratio">17,8:1</span></div>
+<div class="idea"><h3>C. Вагонное окно</h3><p>Иллюстрация в раме окна со скруглённым верхом, карточка — бок красного вагона. Белый текст на красном.</p>
+<div class="cardbox" style="background:var(--r);color:#fff"><div class="win"><img src="img/exc-obzor.webp" alt="" style="width:100%;height:100%;object-fit:cover"></div><div style="padding:0 14px 14px;display:flex;justify-content:space-between;align-items:end;gap:10px"><b class="din" style="font-size:22px;line-height:1">Обзорная. Исторические залы</b><span class="mono" style="white-space:nowrap">12 мин</span></div></div><span class="ratio">6,0:1</span></div>
+<div class="idea"><h3>D. Маршрутная табличка</h3><p>Под картинкой — тёмная табличка, как на борту вагона: название и время в пути.</p>
+<div class="cardbox" style="background:#F1EDE4"><div class="art" style="margin:12px;border-radius:12px;height:130px"><img src="img/exc-byt.webp" alt=""></div><div class="plate"><b class="din" style="font-size:17px;line-height:1">Развитие быта<br>на железной дороге</b><span class="mono">7 мин</span></div></div><span class="ratio">17,8:1</span></div>
+<div class="idea"><h3>E. Шкала пути</h3><p>Длительность — не круг, а рельс-линейка с делениями. Пройденная часть краснеет, если экскурсия начата.</p>
+<div class="cardbox" style="background:#fff;box-shadow:inset 0 0 0 1px #e6e6e8"><div class="art"><img src="img/exc-obzor.webp" alt=""></div><div style="padding:12px 14px 14px"><b class="din" style="font-size:22px;line-height:1">Обзорная. Исторические залы</b><div class="scaleb" style="margin-top:12px"></div><div class="scale"><span>0</span><span>начато · 4 мин</span><span>12 мин</span></div></div></div><span class="ratio">17,8:1</span></div>
+<div class="idea"><h3>F. Затемнение снизу</h3><p>Если иллюстрация должна быть на всю карточку: снизу графитовое затемнение 65%. Вариант-страховка.</p>
+<div class="cardbox" style="height:260px"><img src="img/exc-byt.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div style="position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(0,0,0,.65) 45%)"></div><span class="dur">7<small>мин</small></span><b class="din" style="position:absolute;left:14px;right:14px;bottom:14px;color:#fff;font-size:22px;line-height:1">Развитие быта на железной дороге</b></div><span class="ratio">≈8:1</span> <span class="ratio bad">было 1,3:1</span></div>
+</div>
+
+<!-- 3 ЭКСПОНАТ -->
+<h2 class="sec">3. Карточка экспоната</h2><p class="sub">Каркас приложения хорош: фото, белый лист со скруглением, крупное название, красная кнопка «Аудиогид». Добавляем то, чего не хватало: где экспонат стоит и как к нему дойти.</p>
+<div class="cmp">
+<div><p class="lbl">Было · 02:45</p><div class="ph old"><img class="f" src="img/frame-165.webp" alt=""><span class="mk" style="left:50%;top:15%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">1</span><span class="mk" style="left:90%;top:33%">2</span><span class="mk" style="left:50%;top:41%">3</span><span class="mk" style="left:96%;top:48%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">4</span><span class="mk" style="left:92%;top:56%">5</span><span class="mk" style="left:96%;top:93%">6</span></div></div>
+<div><p class="lbl">Стало</p><div class="ph"><div class="sc n">
+<div class="photo"><img src="img/s68-photo.webp" alt=""><div class="top"><span>←</span><span>♡</span></div><span class="poi" style="left:73%;top:58%"></span><div class="dots"><i></i><i class="on"></i><i></i><i></i></div></div>
+<div class="sheet">
+<p class="kick" style="margin:0">Пассажирский паровоз</p><p class="big">С.68</p>
+<div class="chips"><span class="chip no">№ 3 на плане</span><span class="chip">Историческая экспозиция</span></div>
+<div class="btnr">▶ Аудиогид</div>
+<div class="trio"><span><i>◎</i>Смотреть в 3D</span><span><i>◉</i>Доп. реальность</span><span><i>↝</i>Маршрут</span></div>
+<div class="ttabs"><span class="on">Описание</span><span>Параметры</span><span>В истории</span></div>
+<p class="txt">Музей датирует постройку этой машины 1917 годом. Пассажирские паровозы серии С водили поезда до начала 1960-х. К 1997 году, когда музей принял С.68, он остался единственным сохранившимся паровозом серии.</p>
+<div class="secth" style="padding:10px 0"><b style="font-size:19px">Экскурсии с экспонатом</b></div>
+<div class="tk" style="width:100%;display:grid;grid-template-columns:96px 1fr;align-items:center"><div class="art" style="height:96px"><img src="img/exc-korpus.webp" alt=""></div><div class="tx" style="padding:12px"><small>10 мин · корпус Р</small><b style="font-size:18px">Обзорная. Основной корпус</b></div></div>
+<div style="height:110px"></div></div>
+<div class="tabs"><span>Главная</span><span>Экскурсии</span><span>Музей 360°</span><span class="on">Экспонаты</span><span>Архив</span></div>
+</div></div></div>
+<div><p class="lbl" style="color:var(--r)">Смелее</p><div class="ph"><div class="sc n x"><div class="win"><img src="img/s68-photo.webp" alt=""></div>
+<div style="position:absolute;left:24px;right:24px;top:70px;display:flex;justify-content:space-between"><span class="rb" style="background:#fff">←</span><span class="rb" style="background:#fff">♡</span></div>
+<div style="padding:18px 14px 6px;display:flex;justify-content:space-between;align-items:flex-end"><div><span style="color:var(--mute)">Пассажирский паровоз</span><p class="h2" style="font-size:56px;margin-top:4px">С.68</p></div><span class="plate">№ 03</span></div>
+<div class="console"><span class="play">▶</span><div><b style="font-weight:500">Аудиогид</b><div class="wave"><i class="on" style="height:40%"></i><i class="on" style="height:70%"></i><i class="on" style="height:55%"></i><i class="on" style="height:90%"></i><i class="on" style="height:35%"></i><i class="on" style="height:60%"></i><i class="on" style="height:80%"></i><i class="on" style="height:45%"></i><i class="on" style="height:65%"></i><i style="height:30%"></i><i style="height:75%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:40%"></i><i style="height:60%"></i><i style="height:35%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:30%"></i><i style="height:60%"></i></div></div></div>
+<div class="trio" style="margin:0 12px"><span><i>◎</i>Смотреть в 3D</span><span><i>◉</i>Доп. реальность</span><span style="background:var(--ink);color:#fff"><i>↝</i>Маршрут</span></div>
+<div class="hallnav" style="margin-top:12px"><span class="buffer"></span><span>зал: 03 / 04 · Историческая экспозиция</span><span class="buffer"></span></div>
+<div style="height:120px"></div><div class="tabs"><span>Главная</span><span>Экскурсии</span><span>Музей 360°</span><span class="on">Экспонаты</span><span>Архив</span></div></div></div><p class="bold-cap">Фото в вагонном окне, номер — бортовая табличка «№ 03». Аудиогид — пульт с волной. Буфера листают соседние экспонаты зала.</p></div>
+<div class="notes">
+<div class="keep"><i>1</i><div><b>Фото с точками-листалкой</b><p>Как в приложении. На фото появляется красная «точка интереса» — тот же знак, что в дополненной реальности.</p></div></div>
+<div><i>2</i><div><b>Тип и номер разделены</b><p>«Пассажирский паровоз» — подпись, «С.68» — крупно. Серию легко найти взглядом, на 320 px ничего не переносится посреди номера.</p></div></div>
+<div><i>3</i><div><b>Вместо «Экспонат» — где он стоит</b><p>«№ 3 на плане» и зал. Это слово ничего не сообщало, номер связывает карточку с картой и табличкой в зале.</p></div></div>
+<div class="keep"><i>4</i><div><b>Красная «Аудиогид»</b><p>Главная кнопка приложения остаётся на месте, со значком воспроизведения.</p></div></div>
+<div><i>5</i><div><b>«Маршрут» рядом с 3D и AR</b><p>Раньше в режиме «Вне музея» действия для карты не было вовсе. Три равных кнопки, «Доп. реальность» больше не переносится в две строки.</p></div></div>
+<div><i>6</i><div><b>Вкладки поднялись</b><p>«Описание · Параметры · В истории» были в самом низу экрана. Теперь сразу под действиями и прилипают при прокрутке.</p></div></div>
+</div></div>
+
+<!-- 4 ПАРАМЕТРЫ -->
+<h2 class="sec">4. Параметры</h2><p class="sub">Сетка параметров в приложении — уже готовая инфографика. Чиним подписи, единицы и две равные кнопки внизу.</p>
+<div class="cmp">
+<div><p class="lbl">Было · 03:52</p><div class="ph old"><img class="f" src="img/frame-232.webp" alt=""><span class="mk" style="left:50%;top:15%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">1</span><span class="mk" style="left:12%;top:26%">2</span><span class="mk" style="left:12%;top:35%">3</span><span class="mk" style="left:50%;top:94%">4</span></div></div>
+<div><p class="lbl">Стало</p><div class="ph"><div class="sc n">
+<div class="pt"><span class="rb">←</span><b>Товарный паровоз Тк3-1105</b></div>
+<div class="ttabs" style="margin:0;padding:0 16px"><span>Описание</span><span class="on">Параметры</span><span>В истории</span></div>
+<div class="grid2">
+<div><small>Мощность на ободе колеса</small><b>600<em>л. с.</em></b></div>
+<div><small>Порожний вес паровоза</small><b>47,4<em>т</em></b></div>
+<div><small>Сцепной вес</small><b>42,8<em>т</em></b></div>
+<div><small>Тип тендера</small><b style="font-size:28px;line-height:40px">Трёхосный</b></div>
+<div><small>Колёсная база с тендером</small><b>13 720<em>мм</em></b><div class="ruler"></div></div>
+<div><small>Длина по буферам</small><b>16 720<em>мм</em></b><div class="ruler"></div></div>
+</div>
+<p class="mono" style="color:var(--mute);margin:14px 16px 140px">Данные — из приложения музея</p>
+<div class="dock"><span class="p">Маршрут</span><span class="s">Сканировать</span></div>
+</div></div></div>
+<div><p class="lbl" style="color:var(--r)">Смелее</p><div class="ph"><div class="sc n x"><div class="pt" style="padding-top:58px"><span class="rb">←</span><b style="text-transform:none;font:500 20px DIN">Тк3-1105</b><span class="plate" style="margin-left:auto;font-size:15px">Товарный</span></div>
+<div class="win" style="margin-top:6px;height:170px;border-radius:80px 80px 18px 18px"><img src="img/tk3-photo.webp" alt=""></div>
+<div class="board"><p class="mono" style="color:#9a9aa0;margin:0 0 4px">Параметры</p>
+<div class="cell"><small>Мощность на ободе, л. с.</small><span class="flp"><span>6</span><span>0</span><span>0</span></span></div>
+<div class="cell"><small>Порожний вес, т</small><span class="flp"><span>4</span><span>7</span><span>,</span><span>4</span></span></div>
+<div class="cell"><small>Сцепной вес, т</small><span class="flp"><span>4</span><span>2</span><span>,</span><span>8</span></span></div>
+<div class="cell"><small>Длина по буферам, мм</small><span class="flp"><span>1</span><span>6</span><span>&nbsp;</span><span>7</span><span>2</span><span>0</span></span></div>
+<div class="cell" style="border:0"><small>Тендер</small><b style="font:500 20px DIN">Трёхосный</b></div></div>
+<div class="dock"><span class="p" style="text-transform:none">Маршрут</span><span class="s" style="text-transform:none">Сканировать</span></div></div></div><p class="bold-cap">Параметры — вокзальное табло с перекидными цифрами. Фото в окне, тип — на табличке.</p></div>
+<div class="notes">
+<div class="keep"><i>1</i><div><b>Шапка и вкладки</b><p>Название вверху, те же три вкладки с красным подчёркиванием.</p></div></div>
+<div><i>2</i><div><b>Подписи короче и не обрезаются</b><p>«Максимальная мощность на ободе колеса, л.с.» обрезалась на «колеса, л.с.». Теперь подпись в одну-две строки, единица стоит рядом с числом.</p></div></div>
+<div><i>3</i><div><b>Числа выровнены</b><p>Табличные цифры DIN, одинаковая высота. Под размерами — рельс-линейка как намёк на масштаб.</p></div></div>
+<div><i>4</i><div><b>Одно главное действие</b><p>«Маршрут» — красная, «Сканировать» — вторая. Сканирование нужно рядом с паровозом, маршрут — тому, кто его ещё ищет.</p></div></div>
+</div></div>
+
+<!-- 5 КАТАЛОГ -->
+<h2 class="sec">5. Каталог</h2><p class="sub">Вырезанные паровозы в кругах — визитная карточка приложения. Оставляем вырезки и значок AR, наводим порядок в подписях.</p>
+<div class="cmp">
+<div><p class="lbl">Было · 03:54</p><div class="ph old"><img class="f" src="img/frame-234.webp" alt=""><span class="mk" style="left:50%;top:15%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">1</span><span class="mk" style="left:92%;top:21.5%">2</span><span class="mk" style="left:83%;top:30%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">3</span><span class="mk" style="left:70%;top:49%">4</span></div></div>
+<div><p class="lbl">Стало</p><div class="ph"><div class="sc n">
+<div class="st"></div><div class="hd"><img src="img/museum-logo.svg" alt=""><div class="btns"><span class="rb">♡</span><span class="rb">⌕</span><span class="rb">⋯</span></div></div>
+<div class="fch"><span class="on">Паровозы</span><span>Тепловозы</span><span>Электровозы</span></div>
+<div class="cnt"><b>Паровозы</b><span>25</span></div>
+<div class="cg">
+<div><img src="img/cat-s68.webp" alt=""><span class="num">№ 3</span><span class="ar">AR</span><div class="track"></div><small>Пассажирский паровоз</small><b>С.68</b></div>
+<div><img src="img/cat-er.webp" alt=""><span class="num">№ 5</span><span class="ar">AR</span><div class="track"></div><small>Грузовой паровоз</small><b>Эр-791-81</b></div>
+<div><img src="img/cat-p36.webp" alt=""><span class="num">№ 15</span><span class="ar">AR</span><div class="track"></div><small>Пассажирский паровоз</small><b>П36-0251</b></div>
+<div><img src="img/cat-cherep.webp" alt=""><div class="track"></div><small>Паровоз</small><b>Черепановых</b></div>
+</div>
+<div class="tabs"><span>Главная</span><span>Экскурсии</span><span>Скан</span><span class="on">Экспонаты</span><span>Карта</span></div>
+</div></div></div>
+<div><p class="lbl" style="color:var(--r)">Смелее</p><div class="ph"><div class="sc n x"><div style="height:50px"></div><div class="hd"><img src="img/museum-logo.svg" alt=""><div class="btns"><span class="rb">⌕</span><span class="rb">⋯</span></div></div>
+<div class="fch"><span class="on">Паровозы · 25</span><span>Тепловозы</span><span>Электровозы</span></div>
+<div style="padding:16px 14px 10px"><p class="h2">Ваш состав из паровозов</p></div>
+<div class="train">
+<div class="wag red"><span class="plate" style="align-self:flex-start;font-size:15px">№ 05</span><img src="img/cat-er.webp" alt="" style="mix-blend-mode:normal;background:#fff"><div><span style="opacity:.8;font-size:12px">Грузовой</span><p style="margin:0;font:500 24px DIN">Эр-791-81</p></div></div>
+<span class="cpl2"></span>
+<div class="wag"><span class="plate" style="align-self:flex-start;font-size:15px">№ 03</span><img src="img/cat-s68.webp" alt=""><div><span style="color:var(--mute);font-size:12px">Пассажирский</span><p style="margin:0;font:500 24px DIN">С.68</p></div></div>
+</div><div class="rails" style="margin:22px 12px 0"></div>
+<div class="train" style="margin-top:28px">
+<div class="wag" style="height:220px"><span class="plate" style="align-self:flex-start;font-size:15px">№ 15</span><img src="img/cat-p36.webp" alt=""><p style="margin:0;font:500 24px DIN">П36-0251</p></div><span class="cpl2"></span>
+<div class="wag" style="height:220px"><img src="img/cat-cherep.webp" alt=""><p style="margin:0;font:500 22px DIN">Паровоз Черепановых</p></div></div>
+<div class="rails" style="margin:22px 12px 0"></div><div style="height:110px"></div>
+<div class="tabs"><span>Главная</span><span>Экскурсии</span><span>Скан</span><span class="on">Экспонаты</span><span>Карта</span></div></div></div><p class="bold-cap">Каталог — составы на рельсах. Карточка — вагон с колёсами и бортовым номером, листается вбок. Выбранный вагон красный.</p></div>
+<div class="notes">
+<div class="keep"><i>1</i><div><b>Фильтры-чипы</b><p>«Паровозы · Тепловозы · Электровозы» остаются.</p></div></div>
+<div><i>2</i><div><b>Счётчик стал заметным</b><p>«25» крупно рядом с названием раздела.</p></div></div>
+<div class="keep"><i>3</i><div><b>Вырезки и AR</b><p>Те же модели и красный значок AR. Под машиной — отрезок рельса, в углу — номер на плане.</p></div></div>
+<div><i>4</i><div><b>Подписи в одном порядке</b><p>Тип мелко, серия крупно. Исправлено «Эᴾ 791-81» → «Эр-791-81». В режиме «В музее» меню — со «Скан» и «Карта», как в приложении.</p></div></div>
+</div></div>
+
+<!-- 6 КАРТА -->
+<h2 class="sec">6. Карта и маршрут</h2><p class="sub">Серый технический план меняем на печатную 3D-карту. Нашу текущую версию ты справедливо назвал перегруженной: рамка у карты, у «Комплекса», у зума, у каждой подписи, у формы, у кнопки обмена. Здесь рамок почти нет.</p>
+<div class="cmp">
+<div><p class="lbl">Было · 04:06</p><div class="ph old"><img class="f" src="img/frame-246.webp" alt=""><span class="mk" style="left:50%;top:40%">1</span><span class="mk" style="left:12%;top:80%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">2</span><span class="mk" style="left:50%;top:89%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">3</span></div></div>
+<div><p class="lbl">Стало</p><div class="ph"><div class="sc n">
+<div class="map"><img src="img/map-clean.webp" alt="" style="width:100%;height:100%;object-fit:cover;margin:0"><span class="ttl">Карта музея</span>
+<div class="zoom"><span>+</span><span>−</span></div>
+<span class="pin" style="left:150px;top:330px">Эр-791-81 · № 5</span>
+<div class="svc"><span>☕ Кафе</span><span>Туалет</span><span>Магазин</span></div></div>
+<div class="rs">
+<p class="mono" style="color:var(--mute);margin:0 0 4px">Маршрут · 3 ориентира</p><p class="din" style="font-size:26px;margin:0 0 12px">До Эр-791-81</p>
+<div class="leg"><span class="d"></span><div><small>Откуда</small><b>Вход в музей</b></div><span class="rb" style="width:36px;height:36px">⇅</span></div>
+<div class="vline"></div>
+<div class="leg"><span class="d" style="box-shadow:0 0 0 2px #c9c9ce"></span><div><small>Через</small><b>Соединительную галерею</b></div><span></span></div>
+<div class="vline"></div>
+<div class="leg"><span class="d r"></span><div><small>Куда · № 5</small><b>Эр-791-81, паровозное депо</b></div><span></span></div>
+<div class="btnr" style="margin-top:18px">Построить маршрут</div>
+</div>
+<div class="tabs"><span>Главная</span><span>Экскурсии</span><span>Скан</span><span>Экспонаты</span><span class="on">Карта</span></div>
+</div></div></div>
+<div><p class="lbl" style="color:var(--r)">Смелее</p><div class="ph"><div class="sc n x"><div style="position:absolute;inset:0"><img src="img/mapc-3.webp" alt="" style="width:100%;height:68%;object-fit:cover"></div>
+<div class="sign">→ Галерея, затем депо</div>
+<span class="pin" style="left:130px;top:330px">Эр-791-81 · № 5</span>
+<div class="zoom" style="top:250px"><span>+</span><span>−</span></div>
+<div class="metro"><p class="mono" style="color:var(--mute);margin:0 0 10px">Маршрут · 3 остановки</p>
+<div class="st"><i></i><div><b style="font-weight:500">Вход в музей</b><br><small style="color:var(--mute)">вы здесь</small></div></div>
+<div class="st"><i></i><div><b style="font-weight:500">Соединительная галерея</b><br><small style="color:var(--mute)">крытый переход</small></div></div>
+<div class="st"><i class="r"></i><div><b style="font:500 20px DIN">Эр-791-81</b><br><small style="color:var(--mute)">паровозное депо · № 5</small></div></div></div>
+<div class="tabs"><span>Главная</span><span>Экскурсии</span><span>Скан</span><span>Экспонаты</span><span class="on">Карта</span></div></div></div><p class="bold-cap">Карта «фокус»: район серый, корпус в цвете. Сверху — вокзальный указатель следующего шага, снизу — маршрут как ветка метро.</p></div>
+<div class="notes">
+<div><i>1</i><div><b>Печатная карта вместо схемы</b><p>Корпуса и техника узнаются сразу. Выбранный экспонат подписан на карте — в записи после перехода название Тк3-1105 пропадало.</p></div></div>
+<div class="keep"><i>2</i><div><b>Чипы сервисов</b><p>«Кафе · Туалет · Магазин» на том же месте, внизу карты.</p></div></div>
+<div class="keep"><i>3</i><div><b>«Построить маршрут»</b><p>Красная кнопка внизу остаётся. Над ней — откуда, через что и куда, одним списком с пунктиром пути.</p></div></div>
+<div><i>−</i><div><b>Минус линии</b><p>Карта на всю ширину без рамки. Зум — две круглые кнопки. Подписи — белые таблички с тенью, без обводки. Форма маршрута — не коробка в коробке, а три строки.</p></div></div>
+</div></div>
+
+
+<!-- 8 НАГРАДА -->
+<h2 class="sec">8. Награда: марка за квест</h2><p class="sub">Нового экрана в приложении нет. Квест заканчивается маркой: гравюра волнистыми линиями по фотографии экспоната, красная краска на бумаге, зубцы перфорации. Это не имитация почтовой марки: нет «Почты России» и цены в рублях. «Номинал» — номер на плане, подпись — музей. Марки собираются в коллекцию в профиле. Связь с историей: Эр-791-81 в 2019 году попал на почтовую карточку.</p>
+<div class="cmp">
+<div><p class="lbl">Квест пройден</p><div class="ph"><div class="sc n reward"><span class="glow"></span>
+<p class="mono" style="margin:0;opacity:.85;position:relative">Квест «Как устроено депо» · 3 / 3</p>
+<p style="font:500 40px/.95 DIN;margin:10px 0 18px;position:relative">Марка ваша</p>
+<div class="stampwrap" style="transform:rotate(-3deg)"><div class="stamp"><div class="top"><div><b>Эр-791-81</b><small>Паровоз в разрезе</small></div><span class="yr">1955</span></div><img src="img/stamp-er.webp" alt="Гравюра паровоза Эр-791-81"><div class="bot"><span class="bl">Музей железных дорог<br>России · 2026</span><span class="val">№5<em> пл.</em></span></div></div></div>
+<div class="cta" style="position:relative"><span style="background:#fff;color:var(--ink)">В альбом</span><span style="background:#ffffff26;color:#fff">Поделиться</span></div>
+</div></div></div>
+<div><p class="lbl">Профиль · Моя коллекция</p><div class="ph"><div class="sc n album">
+<div style="display:flex;justify-content:space-between;align-items:center;margin:-8px 0 14px"><span class="rb">←</span><span class="mono" style="color:var(--mute)">Профиль</span><span class="rb">⋯</span></div>
+<p style="font:500 34px/.95 DIN;margin:0">Моя коллекция</p>
+<div class="fch" style="padding:14px 0 0;flex-wrap:wrap"><span class="on">Марки · 2/23</span><span>Билеты · 1</span><span>Состав · 4</span></div>
+<p class="mono" style="color:var(--mute);margin:12px 0 0">Марка открывается у экспоната в музее</p>
+<div class="slots">
+<div class="stamp"><div class="top"><div><b>Эр-791-81</b></div><span class="yr">1955</span></div><img src="img/stamp-er.webp" alt=""><div class="bot"><div><b>№ 5</b></div></div></div>
+<div class="stamp"><div class="top"><div><b>С.68</b></div><span class="yr">1917</span></div><img src="img/stamp-s68.webp" alt=""><div class="bot"><div><b>№ 3</b></div></div></div>
+<div class="slot-empty"><div><b style="font:500 18px DIN;color:var(--ink)">№ 15</b><br>П36-0251<br>откроется у экспоната</div></div>
+<div class="slot-empty"><div><b style="font:500 18px DIN;color:var(--ink)">№ 13</b><br>Поворотный круг<br>откроется у экспоната</div></div>
+</div></div>
+<div class="tabs"><span>Главная</span><span>Экскурсии</span><span>Музей 360°</span><span>Экспонаты</span><span>Архив</span></div></div></div>
+<div class="notes">
+<div><i>1</i><div><b>Гравюра по фото экспоната</b><p>Тот же приём, что на рефе, но на настоящем снимке Эр-791-81: колёса, труба и котёл читаются в линиях. Красная краска — цвет бренда.</p></div></div>
+<div><i>2</i><div><b>Перфорация и наклон</b><p>Зубцы марки — тот же язык, что у билета-экскурсии. Марка чуть повёрнута, будто её только что положили на ладонь.</p></div></div>
+<div><i>3</i><div><b>Год постройки и номер</b><p>Вместо цены — номер на плане, вместо города — паровоз и год. Марку легко связать с местом в зале.</p></div></div>
+<div><i>4</i><div><b>Коллекция в профиле</b><p>Три полки: марки за квесты и экспонаты, билеты пройденных экскурсий с отметкой компостера, «состав» — сохранённые экспонаты, сцепленные вагонами. Пустые места заштрихованы, марка открывается у экспоната — повод дойти до него в музее.</p></div></div>
+<div><i>5</i><div><b>Вход в профиль</b><p>В приложении профиля нет, есть «♡» в шапке. Он и ведёт в коллекцию — шапка остаётся прежней.</p></div></div>
+</div></div>
+
+
+<!-- 9 ТОЧКИ ИНТЕРЕСА -->
+<h2 class="sec">9. «Точки интереса»: инструкция</h2><p class="sub">В приложении перед панорамой идёт цепочка модальных окон «Подробнее об экспонате → Точки интереса → Панорама» с кнопками «Дальше». Учим жесту там, где он нужен: одна подсказка прямо на фото, и она исчезает после первого нажатия.</p>
+<div class="cmp">
+<div><p class="lbl">Было · 00:40</p><div class="ph old"><img class="f" src="img/frame-40.webp" alt=""><span class="mk" style="left:50%;top:32%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">1</span><span class="mk" style="left:50%;top:62%">2</span><span class="mk" style="left:50%;top:88%">3</span></div></div>
+<div><p class="lbl">Стало</p><div class="ph"><div class="sc n">
+<div class="photo" style="height:844px"><img src="img/er-front.webp" alt=""><div class="top"><span>←</span><span>♡</span></div>
+<span class="pulse" style="left:46%;top:40%"></span><div class="coach" style="left:calc(46% - 12px);top:calc(40% + 30px)">Нажмите на красную точку — расскажем, что это за деталь</div>
+<span class="poi" style="left:30%;top:62%"></span><span class="poi" style="left:72%;top:58%"></span>
+<div class="dots" style="bottom:110px"><i class="on"></i><i></i><i></i></div></div>
+<div class="tabs"><span>Главная</span><span>Экскурсии</span><span class="on">Музей 360°</span><span>Экспонаты</span><span>Архив</span></div>
+</div></div></div>
+<div class="notes">
+<div class="keep"><i>1</i><div><b>Красная точка интереса</b><p>Тот же знак, что в приложении. Теперь он сам и есть подсказка — пульсирует, пока на него не нажали.</p></div></div>
+<div><i>2</i><div><b>Объяснение на месте</b><p>Вместо отдельного экрана с иллюстрацией — одна строка у самой точки. Читается за секунду.</p></div></div>
+<div><i>3</i><div><b>Без «Дальше»</b><p>Нет цепочки модальных окон: сразу видно панораму. Подсказка уходит после первого нажатия и больше не появляется.</p></div></div>
+</div></div>
+
+<!-- 10 ПАНОРАМА -->
+<h2 class="sec">10. Панорама и карточка детали</h2><p class="sub">Карточка «Баки» — лучшее в приложении: деталь отвечает на конкретный вопрос о поезде. Делаем её шторкой, а мини-плеер — постоянным, с теми же «1x» и сворачиванием.</p>
+<div class="cmp">
+<div><p class="lbl">Было · 02:20</p><div class="ph old"><img class="f" src="img/frame-140.webp" alt=""><span class="mk" style="left:50%;top:52%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">1</span><span class="mk" style="left:50%;top:76%">2</span><span class="mk" style="left:50%;top:92%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">3</span><span class="mk" style="left:10%;top:4%">4</span></div></div>
+<div><p class="lbl">Стало</p><div class="ph"><div class="sc n" style="background:#222">
+<img src="img/pano.webp" alt="" style="width:100%;height:460px;object-fit:cover">
+<div style="position:absolute;left:16px;top:58px"><span class="rb" style="background:#fff">←</span></div>
+<span class="poi" style="left:38%;top:30%;box-shadow:0 0 0 3px #fff,0 0 0 8px #D72E2E66"></span><span class="poi" style="left:80%;top:40%"></span>
+<div class="poisheet"><div class="grab"></div>
+<div style="display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start"><img src="img/baki.webp" alt="" style="border-radius:14px;aspect-ratio:1;object-fit:cover"><div><p class="mono" style="color:var(--mute);margin:0">Деталь · танк-паровоз</p><p style="font:500 26px/1 DIN;margin:6px 0 0">Баки</p></div></div>
+<p style="margin:12px 0 0;font-size:15px;line-height:1.45">Танк — от английского tank, «бак». Вода хранилась не в тендере, а на самом локомотиве. Ближе к носу — вода, ближе к концу — топливо.</p>
+<div class="trio" style="margin-top:12px;grid-template-columns:1fr 1fr"><span>← Предыдущая точка</span><span>Следующая точка →</span></div></div>
+<div class="mini" style="position:absolute;left:0;right:0;bottom:86px"><span class="pp">❚❚</span><div><b>Танк-паровоз Ь, 2023</b><small>2:31 / 3:34</small></div><span class="mono" style="color:#a7a7ad">1x</span><span class="rb" style="background:#3a3a3e;width:40px;height:40px">⌃</span><span class="bar"><i style="width:70%"></i></span></div>
+<div class="tabs" style="position:absolute;left:0;right:0;bottom:0"><span>Главная</span><span>Экскурсии</span><span class="on">Музей 360°</span><span>Экспонаты</span><span>Архив</span></div>
+</div></div></div>
+<div class="notes">
+<div class="keep"><i>1</i><div><b>Карточка детали</b><p>Фото и короткое объяснение остаются — это ядро приложения. Название крупнее, перед ним — к чему относится деталь.</p></div></div>
+<div><i>2</i><div><b>Шторка вместо окна поверх</b><p>Панорама остаётся видна сверху, точка подсвечена. Можно перейти к соседней точке, не закрывая карточку.</p></div></div>
+<div class="keep"><i>3</i><div><b>Мини-плеер — тот же</b><p>Пауза, время, «1x», развернуть. Он над меню и не пропадает при выходе из экскурсии — в записи этого не хватало.</p></div></div>
+<div><i>4</i><div><b>Одна кнопка «назад»</b><p>Крестик внизу и стрелка вверху делали одно и то же. Остаётся стрелка.</p></div></div>
+</div></div>
+
+<!-- 11 НАСТРОЙКИ -->
+<h2 class="sec">11. Настройки</h2><p class="sub">Экран почти не меняем по составу: режим, избранное, язык, уведомления, кэш, о музее, соглашение, «Купить билет». Собираем в группы и добавляем то, что важно в музее.</p>
+<div class="cmp">
+<div><p class="lbl">Было · 03:00</p><div class="ph old"><img class="f" src="img/frame-180.webp" alt=""><span class="mk" style="left:92%;top:8.4%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">1</span><span class="mk" style="left:92%;top:22.5%">2</span><span class="mk" style="left:92%;top:34%">3</span><span class="mk" style="left:92%;top:47%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">4</span></div></div>
+<div><p class="lbl">Стало</p><div class="ph"><div class="sc n set">
+<div style="display:flex;justify-content:space-between;align-items:center"><p style="font:500 30px DIN;margin:0">Настройки</p><span class="rb" style="background:#fff">✕</span></div>
+<div class="sw" style="margin:14px 0 0;background:#fff"><span class="on">В музее</span><span>Вне музея</span></div>
+<div class="grp"><div><span>Язык</span><span class="lang"><span class="on">Русский</span><span>English</span><span>中文</span></span></div><div><span>Уведомления<br><small>Новости и события музея</small></span><span class="tog"></span></div><div><span>Крупный текст</span><span class="tog off"></span></div><div><span>Меньше анимации</span><span class="tog off"></span></div></div>
+<div class="grp"><div><span>Избранное</span><span style="color:var(--mute)">4 ›</span></div><div><span>Загруженные экскурсии<br><small>13,0 МБ · для просмотра без сети</small></span><span style="color:var(--r);font-size:14px">Очистить</span></div></div>
+<div class="grp"><div><span>О музее</span><span>›</span></div><div><span>Пользовательское соглашение</span><span>›</span></div></div>
+<div class="btnr" style="margin-top:16px">Купить билет ↗</div>
+</div></div></div>
+<div class="notes">
+<div class="keep"><i>1</i><div><b>Режим вверху</b><p>«В музее / Вне музея» остаётся первым — от него меняется всё приложение.</p></div></div>
+<div><i>2</i><div><b>Язык подписан словами</b><p>Флаги заменены названиями языков: флаг не равен языку, а подпись «中文» читают и те, кто ищет китайский.</p></div></div>
+<div><i>3</i><div><b>«Кэш» стал понятным</b><p>«Загруженные экскурсии · 13,0 МБ, для просмотра без сети» и кнопка «Очистить». Добавлены «Крупный текст» и «Меньше анимации».</p></div></div>
+<div class="keep"><i>4</i><div><b>«Купить билет»</b><p>Красная кнопка внизу остаётся, со стрелкой — откроется сайт билетов.</p></div></div>
+</div></div>
+
+<!-- 12 СКАН -->
+<h2 class="sec">12. Сканирование экспоната</h2><p class="sub">В записи после карты внезапно открывался чёрный экран с инструкцией «встаньте на обзорную точку и отсканируйте». Камера не видна, запасного пути нет. Даём видоискатель и ввод номера с таблички.</p>
+<div class="cmp">
+<div><p class="lbl">Было · 04:08</p><div class="ph old"><img class="f" src="img/frame-248.webp" alt=""><span class="mk" style="left:50%;top:40%">1</span><span class="mk" style="left:50%;top:78%">2</span><span class="mk" style="left:8%;top:7%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">3</span></div></div>
+<div><p class="lbl">Стало</p><div class="ph"><div class="sc n" style="background:#000">
+<div class="cam"><img src="img/er-front.webp" alt=""></div>
+<div style="position:absolute;left:16px;right:16px;top:58px;display:flex;justify-content:space-between;align-items:center"><span class="rb" style="background:#ffffffe6">←</span><span class="mono" style="color:#fff;background:#0008;padding:6px 10px;border-radius:10px">Паровозное депо</span><span class="rb" style="background:#ffffffe6">⚡</span></div>
+<div class="vf"></div><p class="mono" style="position:absolute;left:0;right:0;top:500px;text-align:center;color:#fff">Наведите на экспонат или его табличку</p>
+<div class="camsheet"><p style="margin:0;font:500 18px DIN">Или введите номер с таблички</p><div class="numin"><span class="f">0</span><span class="f">5</span><span style="color:#c9c9ce">—</span></div><p class="mono" style="color:var(--mute);margin:8px 0 0">№ 05 · Эр-791-81 · найден</p></div>
+<div class="tabs" style="position:absolute;left:0;right:0;bottom:0"><span>Главная</span><span>Экскурсии</span><span class="on">Скан</span><span>Экспонаты</span><span>Карта</span></div>
+</div></div></div>
+<div class="notes">
+<div><i>1</i><div><b>Видна камера</b><p>Вместо чёрного экрана — живой вид и рамка видоискателя. Сверху — где вы: зал из карты.</p></div></div>
+<div><i>2</i><div><b>Запасной путь — номер</b><p>Если камера не распознала или темно: ввести номер с таблички. Тот же номер, что на плане и в карточке.</p></div></div>
+<div class="keep"><i>3</i><div><b>Назад и вкладка «Скан»</b><p>Стрелка возврата и вкладка в меню «В музее» остаются на своих местах.</p></div></div>
+</div></div>
+
+<!-- 13 КАРТА С ТОЧКАМИ -->
+<h2 class="sec">13. План с точками</h2><p class="sub">На развёрнутом плане десятки красных и серых точек без подписей — трудно понять, куда нажать. Группируем по залам: в кружке число экспонатов зала, подпись под ним. Числа — по плану музея, положение кружков на эскизе условное.</p>
+<div class="cmp">
+<div><p class="lbl">Было · 01:24</p><div class="ph old"><img class="f" src="img/frame-84.webp" alt=""><span class="mk" style="left:50%;top:40%">1</span><span class="mk" style="left:84%;top:60%;background:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)">2</span><span class="mk" style="left:10%;top:93%">3</span></div></div>
+<div><p class="lbl">Стало</p><div class="ph"><div class="sc n">
+<img src="img/mapc-2.webp" alt="" style="width:100%;height:844px;object-fit:cover">
+<span class="ttl" style="position:absolute;left:16px;top:58px;font:500 26px DIN">Карта музея</span>
+<span class="clu" style="left:60px;top:300px">3<small>Историческая</small></span>
+<span class="clu" style="left:170px;top:230px">7<small>Начало XX века</small></span>
+<span class="clu" style="left:250px;top:380px">4<small>Пассажирские</small></span>
+<span class="clu" style="left:150px;top:420px;background:var(--r);color:#fff;box-shadow:0 2px 10px #0003,inset 0 0 0 3px #fff">1<small>Паровозное депо</small></span>
+<span class="clu" style="left:300px;top:240px">2<small>Послевоенные</small></span>
+<div class="zoom" style="top:500px"><span>+</span><span>−</span></div>
+<div class="svc" style="bottom:96px"><span>Кафе</span><span>Туалет</span><span>Гардероб</span></div>
+<div class="tabs" style="position:absolute;left:0;right:0;bottom:0"><span>Главная</span><span>Экскурсии</span><span>Скан</span><span>Экспонаты</span><span class="on">Карта</span></div>
+</div></div></div>
+<div class="notes">
+<div><i>1</i><div><b>Залы вместо россыпи точек</b><p>В кружке — число экспонатов зала по плану: историческая экспозиция — 3, первые десятилетия XX века — 7, пассажирские перевозки — 4. Приближение раскрывает номера.</p></div></div>
+<div class="keep"><i>2</i><div><b>Зум и положение</b><p>Кнопки масштаба остаются справа, круглые и без рамок.</p></div></div>
+<div><i>3</i><div><b>Сервисы — чипами</b><p>Красный крестик закрытия заменён теми же чипами сервисов, что на основной карте: «Кафе · Туалет · Гардероб».</p></div></div>
+</div></div>
+
+<!-- 7 СЦЕПКА -->
+<h2 class="sec">7. Сцепка: разгоняем идею заново</h2>
+<p class="sub">Почему не сработало: сцепка была орнаментом. Маленький знак между полями ничего не делал, и его приходилось объяснять. Чтобы сработала, она должна быть действием или состоянием: что-то соединяется, когда пользователь сам что-то соединил.</p>
+<div class="cp">
+<div class="idea"><h3>1. Тогда — сейчас</h3><p>Сравнение «архив / сегодня» шторкой. Ручка шторки — красная сцепка: тянешь и «расцепляешь» эпохи. Билет «Красной стрелы» 1978 года против вагона № 17 сегодня.</p>
+<div class="split"><img src="img/place-17.webp" alt=""><img class="a" src="img/1283-0.jpg" alt="" style="object-fit:contain"><div class="handle"><i>⇆</i></div></div><p class="mono" style="color:var(--mute);margin:8px 0 0">1978 · билет ⇆ сегодня · вагон № 17</p></div>
+<div class="idea"><h3>2. Состав-прогресс</h3><p>Квест и экскурсия как поезд: паровоз и вагоны-остановки. Пройденная остановка сцепляется и краснеет. Видно «3 из 5» без цифр.</p>
+<div class="train"><div class="car loco"></div><span class="cpl"></span><div class="car done"></div><span class="cpl"></span><div class="car done"></div><span class="cpl"></span><div class="car"></div><span class="cpl"></span><div class="car"></div></div>
+<div class="track"></div><p class="mono" style="color:var(--mute);margin:10px 0 0">С.68 ✓ · Эр-791-81 ✓ · Круг</p></div>
+<div class="idea"><h3>3. Картотека — ваш состав</h3><p>Сохранённые экспонаты не в списке, а сцеплены вагонами. «Ваш состав: 4 вагона». Можно поделиться им как маршрутом на следующий визит.</p>
+<div class="train" style="gap:0"><div class="car loco" style="background:var(--r)"></div><span class="cpl"></span><div class="car" style="background:#2B2B2E"></div><span class="cpl"></span><div class="car" style="background:#2B2B2E"></div><span class="cpl"></span><div class="car" style="background:#2B2B2E"></div></div>
+<p class="din" style="font-size:22px;margin:10px 0 0">Ваш состав · 4</p></div>
+<div class="idea"><h3>4. Щелчок сцепки</h3><p>Не рисунок, а ощущение: при добавлении в картотеку или переходе к следующей главе — короткое смещение карточки, тактильный отклик и звук сцепки СА-3. Ничего объяснять не надо.</p>
+<div style="display:flex;align-items:center;gap:0;margin-top:20px"><div style="flex:1;height:90px;border-radius:16px;background:var(--g1)"></div><div style="width:18px;height:18px;background:var(--r);border-radius:4px"></div><div style="flex:1;height:90px;border-radius:16px;background:var(--g1);transform:translateX(-4px)"></div></div><p class="mono" style="color:var(--mute);margin:10px 0 0">← 6 px · вибро 10 мс · «клац»</p></div>
+<div class="idea"><h3>5. Маршрут вагонами</h3><p>Отрезки пути — вагончики: «Вход», «Галерея», «Депо». Нажатие на вагон показывает этот отрезок на карте.</p>
+<div style="display:flex;align-items:center;margin-top:20px;font-size:12.5px"><span style="padding:10px 12px;border-radius:12px;background:var(--ink);color:#fff">Вход</span><span class="cpl" style="margin:0"></span><span style="padding:10px 12px;border-radius:12px;background:var(--g1)">Галерея</span><span class="cpl" style="margin:0"></span><span style="padding:10px 12px;border-radius:12px;background:var(--r);color:#fff">Депо · № 5</span></div></div>
+<div class="idea"><h3>6. Буфера</h3><p>Две круглые кнопки «назад / дальше» в рассказе — как вагонные буфера. Самый тихий вариант: форма, а не метафора в лоб.</p>
+<div class="buf"><span></span><p class="mono" style="color:var(--mute)">Глава 2 из 4</p><span></span></div></div>
+</div>
+<p class="sub" style="margin-top:18px">Моя рекомендация: 1 и 2 — сцепка, которая что-то значит. 4 — как общий характер движения во всём приложении. Знак между полями «Откуда / Куда» убираем.</p>
+<h2 class="sec" style="font-size:30px;margin-top:56px">Ещё приёмы: железная дорога в мелочах</h2>
+<p class="sub">Каждый приём — действие или состояние, а не украшение. Набор, из которого можно выбирать.</p>
+<div class="more">
+<div class="idea"><h3>7. Поворотный круг вместо кружка</h3><p>Вопрос «оставлять ли круглые картинки»: оставить круг, но дать ему смысл. Паровоз стоит на поворотном круге, свайп поворачивает его, как в 3D.</p>
+<div style="display:flex;align-items:flex-end;gap:8px"><div><div class="oldc"><img src="img/cat-er.webp" alt=""></div><p class="mono" style="color:var(--mute);margin:6px 0 0">было</p></div><div style="flex:1"><div class="tt"><span class="disc"></span><img src="img/er-platform.webp" alt=""><span class="arr" style="left:10px">⟲ свайп</span></div><p class="mono" style="color:var(--r);margin:0">стало · круг № 13</p></div></div></div>
+<div class="idea"><h3>8. Загрузка — поезд по рельсу</h3><p>Вместо крутилки — локомотив едет по рельсу, за ним красный «след». Загрузка 3D-модели и карты.</p><div class="load"><i></i><b></b></div><p class="mono" style="color:var(--mute);margin:12px 0 0">Модель Эр-791-81 · 58%</p></div>
+<div class="idea"><h3>9. Светофор у залов</h3><p>Состояние зала одним огнём: открыт, скоро экскурсия, закрыт на подготовку. Читается без слов.</p><div class="sem"><div><span class="gg"></span>Паровозное депо<small class="mono" style="color:var(--mute)">открыт</small></div><div><span class="yy"></span>Историческая экспозиция<small class="mono" style="color:var(--mute)">экскурсия</small></div><div><span class="rr"></span>Пример закрытого зала<small class="mono" style="color:var(--mute)">закрыт</small></div></div><p class="mono" style="color:var(--mute);margin:10px 0 0">статусы — из данных музея</p></div>
+<div class="idea"><h3>10. Стрелочный перевод</h3><p>Переключатель «В музее / Вне музея» — стрелка: при нажатии рельс переводится, и путь уходит в другую ветку.</p><div class="switch"><svg viewBox="0 0 300 110"><path d="M10 80 H120" stroke="#1C1C1E" stroke-width="6" fill="none"/><path d="M120 80 C170 80 190 30 290 30" stroke="#D72E2E" stroke-width="6" fill="none"/><path d="M120 80 H290" stroke="#d4d4d8" stroke-width="6" fill="none" stroke-dasharray="2 8"/><text x="200" y="20" font-family="Inter" font-size="13" fill="#D72E2E">В музее</text><text x="210" y="102" font-family="Inter" font-size="13" fill="#9a9aa0">Вне музея</text></svg></div></div>
+<div class="idea"><h3>11. Компостер</h3><p>Отметка «я здесь был» у экспоната — дырка пробивается в билете экскурсии. В пустом кружке проступает номер на плане.</p><div class="hole"><div class="t"><p class="mono" style="color:var(--mute);margin:0">Внутри депо</p><p style="font:500 20px DIN;margin:4px 0 0">Эр-791-81</p><i>5</i></div></div></div>
+<div class="idea"><h3>12. Штамп «Проверено»</h3><p>Успешное сканирование экспоната — штамп кассира, а не зелёная галочка. Приятный момент, его хочется повторить.</p><span class="stampok">Найден<br>№ 5<br>депо</span></div>
+<div class="idea"><h3>13. Табло ближайших экскурсий</h3><p>На главной «В музее»: время начала перекидными цифрами, как отправление поезда.</p><div class="boardx"><div><span class="fl"><span>1</span><span>2</span><span>:</span><span>0</span><span>0</span></span>Обзорная. Исторические залы</div><div><span class="fl"><span>1</span><span>4</span><span>:</span><span>3</span><span>0</span></span>Развитие быта</div></div><p class="mono" style="color:var(--mute);margin:10px 0 0">время условное — из расписания музея</p></div>
+<div class="idea"><h3>14. Гудок на обновление</h3><p>Тянешь экран вниз — как ручку гудка. Отпускаешь — короткий паровозный гудок и обновление.</p><div class="whistle"><div class="h"></div><p class="mono" style="color:var(--mute);margin:0">потяните · «ту-ту»</p></div></div>
+<div class="idea"><h3>15. Пар в пустых состояниях</h3><p>«Здесь пока пусто» — облачко пара над рельсом. Например, пустая коллекция или нет связи.</p><div class="steam"><span style="left:40px;top:40px;width:50px;height:50px"></span><span style="left:70px;top:16px;width:70px;height:70px"></span><span style="left:120px;top:30px;width:56px;height:56px"></span><span style="left:160px;top:6px;width:44px;height:44px;opacity:.6"></span></div><div class="rails" style="height:16px;background:linear-gradient(#8a8a8f,#8a8a8f) 0 3px/100% 2px no-repeat,linear-gradient(#8a8a8f,#8a8a8f) 0 11px/100% 2px no-repeat,repeating-linear-gradient(90deg,#b9b9bd 0 5px,transparent 5px 16px)"></div><p class="mono" style="color:var(--mute);margin:8px 0 0">Коллекция пока пуста</p></div>
+<div class="idea"><h3>16. Флажки дежурного</h3><p>Уведомления цветом флажка: красный — внимание, жёлтый — подсказка. Как у дежурного по станции.</p><div class="flag"><div style="--c:var(--r)"></div><div style="--c:#F2C230"></div></div></div>
+<div class="idea"><h3>17. Шпалы прокрутки</h3><p>Прогресс чтения рассказа — шпалы внизу экрана: прочитанные темнеют. Видно, сколько осталось до конца истории.</p><div class="sleep"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div><p class="mono" style="color:var(--mute);margin:10px 0 0">Глава 3 из 6</p></div>
+</div>
+
+</div></body></html>

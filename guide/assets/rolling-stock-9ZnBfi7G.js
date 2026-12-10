@@ -1,0 +1,1 @@
+import{o as m,j as a}from"./RoomEnvironment-8JQyXDDN.js";function u(r,c,o,i){const t=c.clone(!0),e=new m().setFromObject(t),n=e.getCenter(new a);t.scale.setScalar(o),t.position.set(-n.x*o,i-e.min.y*o,-n.z*o),t.traverse(s=>{s.isMesh&&(s.castShadow=!0)}),r.add(t)}export{u as m};
