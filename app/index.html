@@ -55,12 +55,12 @@ var TOC=[
  ['Map','3D-карта корпусов'],['App2Catalog','Экспонаты'],['AppExhibit6','Страница экспоната'],['App2Player','Аудиогид'],
  ['App2Stamp','Отметиться'],['App6Get','Новая марка'],['App6Album','Кляссер'],['App2Profile','Профиль'],['AppTicket','Билет'],['Museum360','Музей 360°'],['AppMenuTrain','Меню']
 ];
-var START='App2Onb',f=document.getElementById('f'),toc=document.getElementById('toc');
+var V='6',START='App2Onb',f=document.getElementById('f'),toc=document.getElementById('toc');
 TOC.forEach(function(x,i){var a=document.createElement('a');a.href='#'+x[0];a.dataset.id=x[0];a.innerHTML=x[1]+'<span>'+String(i+1).padStart(2,'0')+'</span>';toc.appendChild(a);});
 function cur(){return decodeURIComponent(location.hash.slice(1))||START;}
 function show(){
   var id=cur();f.classList.add('fade');
-  setTimeout(function(){f.contentWindow?f.contentWindow.location.replace('s/'+id+'.html'):f.src='s/'+id+'.html';},120);
+  setTimeout(function(){f.contentWindow?f.contentWindow.location.replace('s/'+id+'.html?v='+V):f.src='s/'+id+'.html?v='+V;},120);
   [].forEach.call(toc.children,function(a){a.classList.toggle('on',a.dataset.id===id);});
 }
 f.addEventListener('load',function(){f.classList.remove('fade');});
@@ -76,7 +76,7 @@ function fit(){
   }else{s.style.transform='';s.style.height='';f.style.height='';s.style.position='';s.style.left='';s.style.top='';}
 }
 addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,200)});fit();
-f.src='s/'+cur()+'.html';show();
+show();
 </script>
 </body>
 </html>
