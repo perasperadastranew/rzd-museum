@@ -16,7 +16,7 @@ body.idle #bar{opacity:0}
 <div class="nav" id="prev" aria-label="Назад"></div><div class="nav" id="next" aria-label="Вперёд"></div>
 <div id="bar"><button id="bp" aria-label="Назад">←</button><span id="cnt"></span><button id="bn" aria-label="Вперёд">→</button><button id="fs" aria-label="Во весь экран">⤢</button></div>
 <script>
-const N=59,src=i=>'s/'+String(i).padStart(2,'0')+'.jpg';
+const N=58,src=i=>'s/'+String(i).padStart(2,'0')+'.jpg';
 let i=Math.min(N,Math.max(1,parseInt(location.hash.slice(1))||1));
 const im=document.getElementById('im'),cnt=document.getElementById('cnt');
 function show(){im.src=src(i);cnt.textContent=i+' / '+N;history.replaceState(null,'','#'+i);[i+1,i+2,i-1].forEach(k=>{if(k>=1&&k<=N){const p=new Image();p.src=src(k)}})}
