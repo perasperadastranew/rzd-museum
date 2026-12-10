@@ -64,6 +64,16 @@
     })(h);
   }
 
+  function clipped(el) {
+    for (var p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      var c = getComputedStyle(p);
+      if (c.overflow !== 'visible' || c.overflowX !== 'visible' || c.overflowY !== 'visible') {
+        var r = p.getBoundingClientRect(), q = el.getBoundingClientRect();
+        if (q.top - r.top < 8) return true;
+      }
+    }
+    return false;
+  }
   function setup() {
     // шапка и меню
     var nav = document.querySelector('.topnav');
@@ -96,7 +106,7 @@
     });
     picked.forEach(function (el) {
       el.classList.add('mo-rv');
-      if (el.tagName === 'A' && !el.classList.contains('bt')) el.classList.add('mo-hv');
+      if (el.tagName === 'A' && !el.classList.contains('bt') && !el.querySelector('.tl') && !clipped(el)) el.classList.add('mo-hv');
     });
     // кнопки
     [].slice.call(document.querySelectorAll('button,a')).forEach(function (b) {
