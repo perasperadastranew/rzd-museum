@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Приложение-гид Музея железных дорог России — прототип</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'DIN PT';src:url(b/9b02ec9a5456e7adb3b714685abc40e6.otf) format('opentype');font-weight:500}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#E8E4DC;color:#1C1C1E;font-family:Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{min-height:100%;display:flex;align-items:center;justify-content:center;gap:64px;padding:32px}
+.side{width:300px}
+.eyebrow{font:600 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:#D72E2E}
+h1{font-family:'DIN PT',Inter,sans-serif;font-weight:500;text-transform:uppercase;font-size:34px;line-height:1.02;margin:10px 0 14px}
+.lead{font-size:14px;line-height:1.5;color:#5F6064;margin:0 0 22px}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;font:500 14px Inter;cursor:pointer}
+.toc a:hover{background:#fff}
+.toc a.on{background:#1C1C1E;color:#fff}
+.toc a span{font:500 11px Inter;color:#9A958C}
+.toc a.on span{color:#C9C4BB}
+.phone{position:relative;width:414px;height:868px;border-radius:58px;background:#111;padding:12px;box-shadow:0 40px 80px -30px rgba(40,25,10,.45),0 0 0 1px rgba(0,0,0,.2)}
+.screen{position:relative;width:390px;height:844px;border-radius:46px;overflow:hidden;background:#E8E6E1}
+#f{position:absolute;inset:0;width:390px;height:844px;border:0;transition:opacity .16s ease}
+#f.fade{opacity:0}
+.toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,10px);background:rgba(28,28,30,.92);color:#fff;font:500 13px Inter;padding:10px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hint{margin-top:22px;font-size:12px;line-height:1.5;color:#8A857C}
+@media (max-width:820px),(max-height:700px){
+  html,body{background:#000;overflow:hidden}
+  .wrap{padding:0;display:block}
+  .side{display:none}
+  .phone{width:auto;height:auto;border-radius:0;padding:0;box-shadow:none;background:none}
+  .screen{border-radius:0;transform-origin:0 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="side">
+    <div class="eyebrow">Прототип · приложение-гид</div>
+    <h1>Музей железных дорог России</h1>
+    <p class="lead">Кликабельный прототип приложения: онбординг, главная в музее и вне музея, экскурсии, маршрут по станциям, экспонат, скан таблички и марки, 3D-карта корпусов.</p>
+    <nav class="toc" id="toc"></nav>
+    <p class="hint">Нажимайте на кнопки прямо в экране. Квадратные скобки [ ] — данные, которые уточним у музея.</p>
+  </div>
+  <div class="phone"><div class="screen" id="scr"><iframe id="f" title="Экран приложения"></iframe><div class="toast" id="t"></div></div></div>
+</div>
+<script>
+var TOC=[
+ ['App2Onb','Старт'],['AppOnbRoute','Выбор маршрута'],['AppHomeBevel','Главная · в музее'],['HomeOut','Главная · вне музея'],
+ ['App10Excursions','Экскурсии'],['App2Map','Маршрут по станциям'],['App4Routes','Маршруты на карте'],['App4Nav','Ведение по маршруту'],
+ ['Map','3D-карта корпусов'],['App2Catalog','Экспонаты'],['AppExhibit6','Страница экспоната'],['App2Player','Аудиогид'],
+ ['App2Stamp','Отметиться'],['App6Get','Новая марка'],['App6Album','Кляссер'],['App2Profile','Профиль'],['AppTicket','Билет'],['Museum360','Музей 360°'],['AppMenuTrain','Меню']
+];
+var START='App2Onb',f=document.getElementById('f'),toc=document.getElementById('toc');
+TOC.forEach(function(x,i){var a=document.createElement('a');a.href='#'+x[0];a.dataset.id=x[0];a.innerHTML=x[1]+'<span>'+String(i+1).padStart(2,'0')+'</span>';toc.appendChild(a);});
+function cur(){return decodeURIComponent(location.hash.slice(1))||START;}
+function show(){
+  var id=cur();f.classList.add('fade');
+  setTimeout(function(){f.contentWindow?f.contentWindow.location.replace('s/'+id+'.html'):f.src='s/'+id+'.html';},120);
+  [].forEach.call(toc.children,function(a){a.classList.toggle('on',a.dataset.id===id);});
+}
+f.addEventListener('load',function(){f.classList.remove('fade');});
+window.appGo=function(t){if(t==='back'){history.length>1?history.back():(location.hash=START);return;}if(t===cur()){show();return;}location.hash=t;};
+var tt;window.appToast=function(m){var e=document.getElementById('t');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('show');},1600);};
+addEventListener('hashchange',show);
+function fit(){
+  var s=document.getElementById('scr');
+  if(matchMedia('(max-width:820px),(max-height:700px)').matches){
+    var k=innerWidth/390;s.style.transform='scale('+k+')';s.style.height=(innerHeight/k)+'px';f.style.height=(innerHeight/k)+'px';
+  }else{s.style.transform='';s.style.height='';f.style.height='';}
+}
+addEventListener('resize',fit);fit();
+f.src='s/'+cur()+'.html';show();
+</script>
+</body>
+</html>
