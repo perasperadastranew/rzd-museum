@@ -2,6 +2,8 @@
    Конфиг — JSON в data-cfg у .s3d: {glb, hide:[], chapters:[{a:'overview|wheels|rods|chimney|cab|tender|front|roof|bogie', t, h, p}]} */
 (function () {
   const T = window.T3; if (!T) return; const { THREE, GLTFLoader, OrbitControls, RoomEnvironment } = T;
+  const MOURL = new URL('meshopt_decoder.module.js', (document.currentScript && document.currentScript.src) || location.href).href;
+  const withMO = fn => import(MOURL).then(m => m.M.ready.then(() => { const l = new GLTFLoader(); l.setMeshoptDecoder(m.M); fn(l); })).catch(() => fn(new GLTFLoader()));
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   document.querySelectorAll('.s3d').forEach(init);
   function init(box) {
@@ -28,9 +30,9 @@
       addEventListener('resize', size); size();
       const A = {}; let L = new THREE.Vector3(0, 0, 1), S = new THREE.Vector3(1, 0, 0), U = new THREE.Vector3(0, 1, 0), len = 20, ready = false;
       const onErr = () => { load.textContent = 'Модель не загрузилась'; };
-      const loadGLB = (url, ok) => { if (!/\.js$/.test(url)) return new GLTFLoader().load(url, ok, undefined, onErr);
+      const loadGLB = (url, ok) => { if (!/\.js$/.test(url)) return withMO(l => l.load(url, ok, undefined, onErr));
         const k = url.split('/').pop().replace(/\.glb\.js$/, ''), sc = document.createElement('script'); sc.src = url; sc.onerror = onErr;
-        sc.onload = () => { const s = atob(window.GLB64[k]), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); new GLTFLoader().parse(u.buffer, '', ok, onErr); }; document.head.appendChild(sc); };
+        sc.onload = () => { const s = atob(window.GLB64[k]), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); withMO(l => l.parse(u.buffer, '', ok, onErr)); }; document.head.appendChild(sc); };
       loadGLB(cfg.glb, g => {
         const m = g.scene; scene.add(m);
         m.traverse(o => { if (cfg.hide && cfg.hide.some(h => o.name.startsWith(h))) o.visible = false; if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
