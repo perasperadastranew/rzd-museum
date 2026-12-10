@@ -24,12 +24,12 @@ if(here==='excursions.html'){
    var q=byText('Квесты','h2,div,span').filter(function(e){return e.offsetHeight>30&&!row.contains(e)})[0];if(q){var qs=q.closest('section')||q.parentElement;qs.style.transition='opacity .25s';qs.style.opacity=(!re||re.test('Квест'))?'':'.25'}
 })}}
 if(here==='trainer.html'){
- var bar=byText('12:00 · 1 место','div')[0];
+ var bar=byText('12:00 / 1 место','div')[0];
  byText('Выбрать','span').forEach(function(b){var r=b.parentElement;r.style.cursor='pointer';
   r.onclick=function(){var tm=r.firstElementChild.textContent.replace(/\s/g,''),stat=r.children[1].textContent.trim();
    if(/Мест нет/.test(stat)){toast('На '+tm+' мест нет — выберите другой сеанс');return}
    [].slice.call(r.parentElement.children).forEach(function(x){x.style.boxShadow=''});r.style.boxShadow='inset 0 0 0 2px #D72E2E';
-   if(bar)bar.textContent=tm+' · 1 место'}})}
+   if(bar)bar.textContent=tm+' / 1 место'}})}
 if(here==='app.html'){
  var a=byText('В музее','span').filter(function(e){return e.parentElement.children.length===2})[0];
  if(a){chips(a.parentElement,function(t){[].slice.call(st.querySelectorAll('div')).filter(function(d){var c=d.firstElementChild;return c&&c.children.length===0&&/^(В музее|Вне музея)$/.test(c.textContent.trim())&&d.offsetHeight>100}).forEach(function(d){d.style.transition='opacity .25s';d.style.opacity=d.firstElementChild.textContent.trim()===t?'':'.3'})})}}
