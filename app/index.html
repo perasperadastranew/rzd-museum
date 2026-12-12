@@ -55,7 +55,7 @@ var TOC=[
  ['Map','3D-карта корпусов'],['CatalogAir','Экспонаты'],['ExhibitAir','Страница экспоната'],['AudioAir','Аудиогид'],
  ['App2Stamp','Отметиться'],['App6Get','Новая марка'],['App6Album','Кляссер'],['App2Profile','Профиль'],['AppTicket','Билет'],['Museum360','Музей 360°'],['OnbMap','Онбординг — карта'],['OnbModels','Онбординг — экспонаты'],['OnbStamps','Онбординг — марки'],['Kids1','Детский квест'],['Kids2','Детям — задание'],['Kids3','Детям — станция пройдена'],['AppMenuTrain','Меню']
 ];
-var V='40',START='App2Onb',f=document.getElementById('f'),toc=document.getElementById('toc');
+var V='41',START='App2Onb',f=document.getElementById('f'),toc=document.getElementById('toc');
 TOC.forEach(function(x,i){var a=document.createElement('a');a.href='#'+x[0];a.dataset.id=x[0];a.innerHTML=x[1]+'<span>'+String(i+1).padStart(2,'0')+'</span>';toc.appendChild(a);});
 function cur(){return decodeURIComponent(location.hash.slice(1))||START;}
 function show(){

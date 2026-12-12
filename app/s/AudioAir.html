@@ -5,13 +5,22 @@
 .ch:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
 .chn{font:500 12px Inter;color:rgba(255,255,255,.45);width:22px}.cht{flex:1;font:500 16px Inter}.chd{font:500 12px Inter;color:rgba(255,255,255,.45)}
 .ch.on .chn{color:#D72E2E}.ch.on .cht::after{content:"";display:inline-block;width:6px;height:6px;border-radius:3px;background:#D72E2E;margin-left:8px;vertical-align:middle}
-.ch.done .cht{color:rgba(255,255,255,.5)}</style></head><body>
+.ch.done .cht{color:rgba(255,255,255,.5)}
+.slp{position:absolute;left:0;right:0;top:20px;height:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 2px,transparent 2px 8px)}
+.slp.on{right:auto;width:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.42) 0 2px,transparent 2px 8px)}
+.loco{position:absolute;top:6px;left:0;width:30px;height:17px;margin-left:-27px;transition:left .25s linear}
+.loco svg{display:block}.playing .loco svg{animation:chug .5s steps(2) infinite}
+@keyframes chug{50%{transform:translateY(-.6px)}}
+.sm{position:absolute;left:20px;top:-1px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55);opacity:0}
+.playing .sm{animation:puff 1.5s ease-out infinite}.playing .s2{animation-delay:.5s}.playing .s3{animation-delay:1s}
+@keyframes puff{0%{opacity:.7;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-14px,-9px) scale(1.7)}}
+@media (prefers-reduced-motion:reduce){.playing .loco svg,.playing .sm{animation:none}}</style></head><body>
 <div class="scr"><div class="top"><a class="rb" data-go="back" aria-label="Свернуть"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l5 5 5-5"/></svg></a><span style="font:500 13px Inter;color:rgba(255,255,255,.6)">Станция 3 из [ ]</span><button class="rb" id="tx" aria-label="Текст главы"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4h12M3 8h12M3 12h8"/></svg></button></div>
 <div class="eye" style="color:rgba(255,255,255,.6)"><i style="background:#D72E2E"></i>Аудиогид / обзорная экскурсия</div>
 <h1 class="din h1" style="font-size:50px">СО17-2286</h1>
 <p class="sub" id="cht" style="color:rgba(255,255,255,.75)">Глава 1 / Знакомство</p>
 <div class="circ" style="width:260px;height:260px;margin-top:26px"><img src="../b/ph_so17.o.webp" alt="" style="filter:grayscale(1) contrast(1.1)"></div>
-<div style="margin-top:22px"><div id="bar" style="position:relative;height:28px;cursor:pointer"><div style="position:absolute;left:0;right:0;top:13px;height:2px;background:rgba(255,255,255,.18)"></div><div id="fill" style="position:absolute;left:0;top:13px;height:2px;width:0;background:#fff"></div><div id="knob" style="position:absolute;top:7px;left:0;width:14px;height:14px;margin-left:-7px;border-radius:7px;background:#fff"></div>
+<div style="margin-top:22px"><div id="bar" style="position:relative;height:34px;cursor:pointer"><div class="slp"></div><div class="slp on" id="slpf"></div><div style="position:absolute;left:0;right:0;top:22px;height:2px;border-radius:1px;background:rgba(255,255,255,.22)"></div><div id="fill" style="position:absolute;left:0;top:22px;height:2px;width:0;border-radius:1px;background:#fff"></div><div id="knob" class="loco"><i class="sm s1"></i><i class="sm s2"></i><i class="sm s3"></i><svg viewBox="0 0 30 17" width="30" height="17" aria-hidden="true"><g fill="#fff"><rect x="2" y="2" width="9" height="9.5" rx="1.2"/><rect x="0.5" y="1" width="12" height="1.8" rx=".9"/><rect x="10" y="5" width="15" height="6.5" rx="3.2"/><rect x="19.5" y="1.6" width="3.2" height="4.4" rx=".6"/><path d="M24.5 8.4h2.2l2.6 3.6h-4.8z"/><rect x="1.5" y="11" width="25" height="1.6" rx=".8"/></g><g fill="#fff" stroke="#1C1C1E" stroke-width="1.1"><circle cx="6" cy="13.8" r="2.4"/><circle cx="13.5" cy="13.8" r="2.4"/><circle cx="19.5" cy="13.8" r="2.4"/></g><rect x="4.5" y="13.3" width="16.5" height="1" rx=".5" fill="#1C1C1E"/><rect x="3.4" y="4" width="4" height="3.4" rx=".6" fill="#1C1C1E"/></svg></div>
 <div id="marks"></div></div>
 <div style="display:flex;justify-content:space-between;font:500 12px Inter;color:rgba(255,255,255,.55)"><span id="cur">0:00</span><span>[ ]</span></div></div>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:18px">
@@ -34,7 +43,7 @@ var NAMES=['Знакомство','Серия СО','Как устроен','Л�
 var LEN=180,t=24,ch=0,playing=true,spd=[1,1.25,1.5,0.75],si=0;
 var pp=document.getElementById('pp'),fill=document.getElementById('fill'),knob=document.getElementById('knob'),cur=document.getElementById('cur'),bar=document.getElementById('bar');
 function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
-function draw(){var p=t/LEN*100;fill.style.width=p+'%';knob.style.left=p+'%';cur.textContent=fmt(t);pp.innerHTML=playing?Z:P;pp.setAttribute('aria-label',playing?'Пауза':'Слушать');
+function draw(){var p=t/LEN*100;fill.style.width=p+'%';knob.style.left=p+'%';document.getElementById('slpf').style.width=p+'%';bar.classList.toggle('playing',playing);cur.textContent=fmt(t);pp.innerHTML=playing?Z:P;pp.setAttribute('aria-label',playing?'Пауза':'Слушать');
  document.querySelectorAll('.ch').forEach(function(b,i){b.classList.toggle('on',i===ch);b.classList.toggle('done',i<ch)});
  document.getElementById('cht').textContent='Глава '+(ch+1)+' / '+NAMES[ch];}
 function go(i){ch=Math.max(0,Math.min(NAMES.length-1,i));t=0;draw()}
